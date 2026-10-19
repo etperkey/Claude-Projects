@@ -84,7 +84,7 @@ DepMap: https://depmap.org/
 FILES IN PROJECT
 ================================================================================
 
-C:\Users\ericp\onedrive\desktop\claude-projects\claude-project-18\
+(original project folder)/
 - cell_line_accessions_complete.csv
 - cell_line_accessions_complete.txt
 - README_ACCESSIONS.md

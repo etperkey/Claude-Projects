@@ -3,261 +3,163 @@ import { useData } from '../../context/DataContext';
 import { useFilter } from '../../context/FilterContext';
 import './GeneSelector.css';
 
+const formatCategoryName = (name) => name.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
 function GeneSelector() {
   const { genes, getPanelList, getPanel, getCategoryColor, getGeneInfo } = useData();
   const { selectedGenes, selectedPanels, addGene, removeGene, resetGenes, togglePanel, setGenes } = useFilter();
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedCategory, setExpandedCategory] = useState(null);
-  const [showAllGenes, setShowAllGenes] = useState(false);
 
-  // Get list of available panels
   const panelList = useMemo(() => getPanelList(), [getPanelList]);
+  const selectedSet = useMemo(() => new Set(selectedGenes), [selectedGenes]);
 
-  // Build merged categories from all selected panels (first-panel-wins for shared genes)
+  // Categories of the selected panels (first panel wins for shared genes)
   const mergedCategories = useMemo(() => {
     const result = {};
-    const assignedGenes = new Set();
-
+    const assigned = new Set();
     selectedPanels.forEach(panelId => {
       const panel = getPanel(panelId);
       if (!panel?.categories) return;
       Object.entries(panel.categories).forEach(([category, geneList]) => {
         geneList.forEach(g => {
-          if (!assignedGenes.has(g)) {
-            assignedGenes.add(g);
-            const key = category;
-            if (!result[key]) result[key] = [];
-            result[key].push(g);
+          if (!assigned.has(g)) {
+            assigned.add(g);
+            (result[category] = result[category] || []).push(g);
           }
         });
       });
     });
-
     return result;
   }, [selectedPanels, getPanel]);
 
-  // Filter merged categories by search
-  const filteredGenesByCategory = useMemo(() => {
-    const result = {};
-    Object.entries(mergedCategories).forEach(([category, geneList]) => {
-      const filtered = geneList.filter(g =>
-        g.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      if (filtered.length > 0) {
-        result[category] = filtered;
-      }
+  // Search every gene the app has data for, by symbol or alias (e.g. BIM, PU.1, HIST1H1E)
+  const searchIndex = useMemo(() => {
+    const all = new Set(Object.keys(genes.geneInfo || {}));
+    Object.values(genes.panels || {}).forEach(p => (p.allGenes || []).forEach(g => all.add(g)));
+    return [...all].map(g => {
+      const info = genes.geneInfo?.[g];
+      const aliases = [...(info?.aliases || []), info?.displayName || ''].filter(Boolean).map(a => a.toLowerCase());
+      return { gene: g, lower: g.toLowerCase(), aliases, mutated: info?.mutatedLines || 0 };
     });
-    return result;
-  }, [mergedCategories, searchTerm]);
+  }, [genes]);
 
-  // Search all genes across all panels
-  const allMatchingGenes = useMemo(() => {
-    if (!searchTerm || searchTerm.length < 2) return [];
-    if (!genes.geneInfo) return [];
+  const term = searchTerm.trim().toLowerCase();
+  const results = useMemo(() => {
+    if (!term) return [];
+    const scored = [];
+    searchIndex.forEach(e => {
+      let score = null;
+      if (e.lower === term) score = 0;
+      else if (e.aliases.some(a => a === term)) score = 1;
+      else if (e.lower.startsWith(term)) score = 2;
+      else if (e.aliases.some(a => a.includes(term))) score = 3;
+      else if (e.lower.includes(term)) score = 4;
+      if (score !== null) scored.push({ ...e, score });
+    });
+    return scored.sort((a, b) => a.score - b.score || b.mutated - a.mutated || a.gene.localeCompare(b.gene));
+  }, [term, searchIndex]);
 
-    return Object.keys(genes.geneInfo)
-      .filter(g => g.toLowerCase().includes(searchTerm.toLowerCase()))
-      .sort((a, b) => {
-        const infoA = genes.geneInfo[a];
-        const infoB = genes.geneInfo[b];
-        return (infoB?.mutatedLines || 0) - (infoA?.mutatedLines || 0);
-      })
-      .slice(0, 50);  // Limit results
-  }, [searchTerm, genes.geneInfo]);
+  const toggleGene = (gene) => (selectedSet.has(gene) ? removeGene(gene) : addGene(gene));
 
-  // Check if a gene is selected
-  const isSelected = (gene) => selectedGenes.includes(gene);
-
-  // Toggle gene selection
-  const toggleGene = (gene) => {
-    if (isSelected(gene)) {
-      removeGene(gene);
-    } else {
-      addGene(gene);
-    }
-  };
-
-  // Add/remove all genes in a category
   const toggleCategory = (category) => {
     const categoryGenes = mergedCategories[category] || [];
-    const allSelected = categoryGenes.every(g => isSelected(g));
-
-    if (allSelected) {
-      categoryGenes.forEach(g => removeGene(g));
-    } else {
-      categoryGenes.forEach(g => addGene(g));
-    }
+    if (categoryGenes.every(g => selectedSet.has(g))) categoryGenes.forEach(g => removeGene(g));
+    else categoryGenes.forEach(g => addGene(g));
   };
 
-  // Clear all genes
-  const clearAll = () => {
-    setGenes([]);
+  const geneRow = (gene) => {
+    const info = getGeneInfo(gene);
+    const alias = info?.aliases?.filter(a => a !== gene).join(', ');
+    return (
+      <label key={gene} className="gene-option">
+        <input type="checkbox" checked={selectedSet.has(gene)} onChange={() => toggleGene(gene)} />
+        <span className="gene-name">{gene}{alias ? <span className="gene-alias"> ({alias})</span> : null}</span>
+        {info && (
+          <span className="gene-freq" title={`Mutated in ${info.mutatedLines} cell lines`}>{info.mutatedLines}</span>
+        )}
+      </label>
+    );
   };
-
-  // Format category name for display
-  const formatCategoryName = (name) => {
-    return name
-      .split('_')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-  };
-
-  const activePanelCount = selectedPanels.length;
 
   return (
     <div className="control-section gene-selector">
       <h3>Gene Panels</h3>
 
-      {/* Panel checkbox list */}
-      <div className="panel-checkbox-list">
+      <fieldset className="panel-checkbox-list">
+        <legend className="visually-hidden">Gene panels</legend>
         {panelList.map(panel => {
           const isActive = selectedPanels.includes(panel.id);
-          const isOnly = isActive && activePanelCount === 1;
+          const isOnly = isActive && selectedPanels.length === 1;
           return (
             <label
               key={panel.id}
               className={`panel-option${isActive ? ' active' : ''}`}
               title={isOnly ? 'At least one panel must remain selected' : panel.description || ''}
             >
-              <input
-                type="checkbox"
-                checked={isActive}
-                disabled={isOnly}
-                onChange={() => togglePanel(panel.id)}
-              />
+              <input type="checkbox" checked={isActive} disabled={isOnly} onChange={() => togglePanel(panel.id)} />
               <span className="panel-option-name">{panel.name}</span>
               <span className="panel-option-count">({panel.geneCount})</span>
             </label>
           );
         })}
-        <div className="panel-summary">
-          {activePanelCount} panel{activePanelCount !== 1 ? 's' : ''} active
-        </div>
-      </div>
+      </fieldset>
 
-      {/* Gene search */}
       <div className="gene-search">
         <input
-          type="text"
-          placeholder="Search genes..."
+          type="search"
+          aria-label="Search all genes by symbol or alias"
+          placeholder="Search all genes (e.g. EZH2, BIM)…"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        {searchTerm.length >= 2 && (
-          <button
-            className="btn btn-small search-all-toggle"
-            onClick={() => setShowAllGenes(!showAllGenes)}
-          >
-            {showAllGenes ? 'Show Panel' : 'Search All'}
-          </button>
-        )}
       </div>
 
-      {/* Gene list - either panel categories or all genes search */}
-      {showAllGenes && searchTerm.length >= 2 ? (
+      {term ? (
         <div className="all-genes-search">
-          <p className="search-info">
-            {allMatchingGenes.length} genes found (showing top 50)
+          <p className="search-info" role="status">
+            {results.length === 0 ? 'No gene matches.' : `${results.length} gene${results.length === 1 ? '' : 's'}${results.length > 50 ? ' (showing 50)' : ''} · number = mutated lines`}
           </p>
-          <div className="gene-list">
-            {allMatchingGenes.map(gene => {
-              const info = getGeneInfo(gene);
-              return (
-                <label key={gene} className="gene-option">
-                  <input
-                    type="checkbox"
-                    checked={isSelected(gene)}
-                    onChange={() => toggleGene(gene)}
-                  />
-                  <span className="gene-name">{gene}</span>
-                  {info && (
-                    <span className="gene-freq" title={`Mutated in ${info.mutatedLines} cell lines`}>
-                      ({info.mutatedLines})
-                    </span>
-                  )}
-                </label>
-              );
-            })}
-          </div>
+          <div className="gene-list">{results.slice(0, 50).map(r => geneRow(r.gene))}</div>
         </div>
       ) : (
         <div className="gene-categories">
-          {Object.entries(filteredGenesByCategory).map(([category, categoryGenes]) => (
-            <div key={category} className="gene-category">
-              <div
-                className="category-header"
-                onClick={() => setExpandedCategory(
-                  expandedCategory === category ? null : category
+          {Object.entries(mergedCategories).map(([category, categoryGenes]) => {
+            const open = expandedCategory === category;
+            return (
+              <div key={category} className="gene-category">
+                <button
+                  type="button"
+                  className="category-header"
+                  aria-expanded={open}
+                  onClick={() => setExpandedCategory(open ? null : category)}
+                >
+                  <span className="category-color" style={{ backgroundColor: getCategoryColor(category) }} aria-hidden="true" />
+                  <span className="category-name">{formatCategoryName(category)}</span>
+                  <span className="category-count">
+                    {categoryGenes.filter(g => selectedSet.has(g)).length}/{categoryGenes.length}
+                  </span>
+                  <span className="expand-icon" aria-hidden="true">{open ? '−' : '+'}</span>
+                </button>
+                {open && (
+                  <div className="category-genes">
+                    <button type="button" className="btn btn-small btn-secondary toggle-all" onClick={() => toggleCategory(category)}>
+                      {categoryGenes.every(g => selectedSet.has(g)) ? 'Remove all' : 'Add all'}
+                    </button>
+                    {categoryGenes.map(geneRow)}
+                  </div>
                 )}
-              >
-                <span
-                  className="category-color"
-                  style={{ backgroundColor: getCategoryColor(category) }}
-                />
-                <span className="category-name">
-                  {formatCategoryName(category)}
-                </span>
-                <span className="category-count">
-                  ({categoryGenes.filter(g => isSelected(g)).length}/{categoryGenes.length})
-                </span>
-                <span className="expand-icon">
-                  {expandedCategory === category ? '−' : '+'}
-                </span>
               </div>
-
-              {expandedCategory === category && (
-                <div className="category-genes">
-                  <button
-                    className="btn btn-small btn-secondary toggle-all"
-                    onClick={() => toggleCategory(category)}
-                  >
-                    {categoryGenes.every(g => isSelected(g)) ? 'Remove All' : 'Add All'}
-                  </button>
-                  {categoryGenes.map(gene => {
-                    const info = getGeneInfo(gene);
-                    return (
-                      <label key={gene} className="gene-option">
-                        <input
-                          type="checkbox"
-                          checked={isSelected(gene)}
-                          onChange={() => toggleGene(gene)}
-                        />
-                        <span className="gene-name">{gene}</span>
-                        {info && (
-                          <span className="gene-freq" title={`Mutated in ${info.mutatedLines} cell lines`}>
-                            ({info.mutatedLines})
-                          </span>
-                        )}
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
-      {/* Actions */}
       <div className="gene-actions">
-        <span className="selected-count">
-          {selectedGenes.length} genes selected
-        </span>
+        <span className="selected-count">{selectedGenes.length} genes shown</span>
         <div className="action-buttons">
-          <button
-            className="btn btn-small btn-secondary"
-            onClick={clearAll}
-            title="Clear all genes"
-          >
-            Clear
-          </button>
-          <button
-            className="btn btn-small btn-secondary"
-            onClick={resetGenes}
-            title="Reset to panel defaults"
-          >
-            Reset
-          </button>
+          <button type="button" className="btn btn-small btn-secondary" onClick={() => setGenes([])} title="Remove all genes">Clear</button>
+          <button type="button" className="btn btn-small btn-secondary" onClick={resetGenes} title="Back to the selected panels' genes">Reset</button>
         </div>
       </div>
     </div>

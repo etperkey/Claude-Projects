@@ -27,9 +27,8 @@ import urllib.request
 from pathlib import Path
 
 # Paths
+from config import CACHE_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
 SCRIPT_DIR = Path(__file__).parent
-PROJECT_DIR = SCRIPT_DIR.parent
-OUTPUT_DIR = PROJECT_DIR / "public" / "data"
 CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 GENES_JSON = OUTPUT_DIR / "genes.json"
 
@@ -37,8 +36,8 @@ GENES_JSON = OUTPUT_DIR / "genes.json"
 EFFECT_URL = "https://ndownloader.figshare.com/files/16718888"    # gene_effect.csv (~169 MB)
 DEP_URL = "https://ndownloader.figshare.com/files/16718885"       # gene_dependency.csv (~176 MB)
 
-EFFECT_CACHE = SCRIPT_DIR / "D2_gene_effect.csv"
-DEP_CACHE = SCRIPT_DIR / "D2_gene_dependency.csv"
+EFFECT_CACHE = CACHE_DIR / "D2_gene_effect.csv"
+DEP_CACHE = CACHE_DIR / "D2_gene_dependency.csv"
 
 
 def download_if_needed(url, local_path, label):
@@ -56,13 +55,13 @@ def download_if_needed(url, local_path, label):
 
 
 def load_our_cell_lines():
-    with open(CELL_LINES_JSON, "r") as f:
+    with open(CELL_LINES_JSON, "r", encoding="utf-8") as f:
         cell_lines = json.load(f)
     return {cl["id"]: cl["name"] for cl in cell_lines}
 
 
 def load_panel_genes():
-    with open(GENES_JSON, "r") as f:
+    with open(GENES_JSON, "r", encoding="utf-8") as f:
         genes_data = json.load(f)
     all_genes = set()
     for panel_id, panel in genes_data.get("panels", {}).items():
@@ -201,6 +200,10 @@ def build_rnai_data():
     output = {
         "meta": {
             "source": "DEMETER2 Combined RNAi",
+            "release": RELEASES["rnai"]["label"],
+            "doi": RELEASES["rnai"]["doi"],
+            "license": RELEASES["rnai"]["license"],
+            "units": "DEMETER2 gene effect; dependency probability 0-1",
             "description": "RNAi gene knockdown effect (DEMETER2). Negative=essential, Positive=loss may promote growth. Dep. prob. 0-1.",
             "nhlLinesTotal": len(our_lines),
             "nhlLinesScreened": len(screened_lines),
@@ -212,7 +215,7 @@ def build_rnai_data():
     }
 
     output_path = OUTPUT_DIR / "rnai_dependency.json"
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(output, f, separators=(",", ":"))
 
     size_kb = output_path.stat().st_size / 1024

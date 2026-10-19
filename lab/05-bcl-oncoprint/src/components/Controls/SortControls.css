@@ -1,37 +1,46 @@
 .sort-controls .sort-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin-bottom: 6px;
 }
 
-.sort-controls .sort-row:last-child {
+.sort-controls .sort-row:last-of-type {
   margin-bottom: 0;
 }
 
-.sort-controls label {
-  font-size: 0.65rem;
+.sort-controls label,
+.sort-controls .sort-label {
+  font-size: 0.6875rem;
   color: var(--text-secondary);
-  min-width: 45px;
+  min-width: 48px;
 }
 
 .sort-controls select {
   flex: 1;
+  min-width: 0;
   padding: 4px 6px;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 3px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
   color: var(--text-primary);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
 }
 
-.sort-controls select:focus {
-  outline: none;
-  border-color: var(--accent-blue);
+.sort-controls select:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 1px;
 }
 
 .sort-controls .direction-btn {
   flex: 1;
   text-align: center;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
+}
+
+.sort-controls .sort-hint {
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
 }

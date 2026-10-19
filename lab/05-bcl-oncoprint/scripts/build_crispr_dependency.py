@@ -21,9 +21,8 @@ import urllib.request
 from pathlib import Path
 
 # Paths
+from config import CACHE_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
 SCRIPT_DIR = Path(__file__).parent
-PROJECT_DIR = SCRIPT_DIR.parent
-OUTPUT_DIR = PROJECT_DIR / "public" / "data"
 CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 GENES_JSON = OUTPUT_DIR / "genes.json"
 
@@ -31,7 +30,7 @@ GENES_JSON = OUTPUT_DIR / "genes.json"
 # Gene-level dependency probability (Chronos)
 # File ID 51064631 from Figshare article 27993248 (DepMap 24Q4 Public)
 DEPMAP_URL = "https://ndownloader.figshare.com/files/51064631"
-LOCAL_CACHE = SCRIPT_DIR / "CRISPRGeneDependency.csv"
+LOCAL_CACHE = CACHE_DIR / "CRISPRGeneDependency.csv"
 
 
 def download_if_needed():
@@ -52,7 +51,7 @@ def download_if_needed():
 
 def load_our_cell_lines():
     """Load our NHL cell line IDs from the existing cell_lines.json."""
-    with open(CELL_LINES_JSON, "r") as f:
+    with open(CELL_LINES_JSON, "r", encoding="utf-8") as f:
         cell_lines = json.load(f)
     # Map ModelID -> cell line name
     return {cl["id"]: cl["name"] for cl in cell_lines}
@@ -60,7 +59,7 @@ def load_our_cell_lines():
 
 def load_panel_genes():
     """Load all genes from our gene panels."""
-    with open(GENES_JSON, "r") as f:
+    with open(GENES_JSON, "r", encoding="utf-8") as f:
         genes_data = json.load(f)
 
     all_genes = set()
@@ -154,6 +153,10 @@ def build_crispr_data():
     output = {
         "meta": {
             "source": "DepMap 24Q4 Chronos",
+            "release": RELEASES["depmap"]["label"],
+            "doi": RELEASES["depmap"]["doi"],
+            "license": RELEASES["depmap"]["license"],
+            "units": "probability of dependency (0-1)",
             "description": "Gene-level CRISPR knockout dependency probability",
             "nhlLinesTotal": len(our_lines),
             "nhlLinesScreened": len(screened_lines),
@@ -165,7 +168,7 @@ def build_crispr_data():
 
     # Write output
     output_path = OUTPUT_DIR / "crispr_dependency.json"
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(output, f, separators=(",", ":"))
 
     size_kb = output_path.stat().st_size / 1024

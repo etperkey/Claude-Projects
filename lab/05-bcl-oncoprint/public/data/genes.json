@@ -1,0 +1,6698 @@
+{
+  "panels": {
+    "gc_trafficking": {
+      "name": "GC B-cell Trafficking",
+      "description": "Germinal-centre confinement (Gα13 pathway), positioning receptors and egress",
+      "categories": {
+        "retention": [
+          "GNA13",
+          "S1PR2",
+          "P2RY8",
+          "ARHGEF1",
+          "RHOA",
+          "GGT5"
+        ],
+        "positioning": [
+          "CXCR4",
+          "CXCR5",
+          "GPR183"
+        ],
+        "egress": [
+          "S1PR1",
+          "KLF2",
+          "GNAI2",
+          "RAC1",
+          "RAC2",
+          "CDC42"
+        ]
+      },
+      "allGenes": [
+        "ARHGEF1",
+        "CDC42",
+        "CXCR4",
+        "CXCR5",
+        "GGT5",
+        "GNA13",
+        "GNAI2",
+        "GPR183",
+        "KLF2",
+        "P2RY8",
+        "RAC1",
+        "RAC2",
+        "RHOA",
+        "S1PR1",
+        "S1PR2"
+      ]
+    },
+    "lymphgen_drivers": {
+      "name": "LymphGen Drivers",
+      "description": "Top defining features of each LymphGen class (Wright et al., Cancer Cell 2020, Fig. 2). Copy-number and arm-level features are not shown.",
+      "categories": {
+        "MCD": [
+          "MYD88",
+          "CD79B",
+          "PIM1",
+          "HLA-B",
+          "BTG1",
+          "CDKN2A",
+          "ETV6",
+          "SPIB",
+          "OSBPL10",
+          "TOX",
+          "KLHL14",
+          "TBL1XR1",
+          "PRDM1",
+          "BTG2"
+        ],
+        "BN2": [
+          "BCL6",
+          "NOTCH2",
+          "TNFAIP3",
+          "DTX1",
+          "CD70",
+          "BCL10",
+          "UBE2A",
+          "SPEN",
+          "CCND3",
+          "KLF2",
+          "PRKCB"
+        ],
+        "N1": [
+          "NOTCH1",
+          "IRF2BP2",
+          "ID3",
+          "BCOR",
+          "IKBKB"
+        ],
+        "EZB": [
+          "BCL2",
+          "EZH2",
+          "TNFRSF14",
+          "KMT2D",
+          "CREBBP",
+          "REL",
+          "IRF8",
+          "EP300",
+          "MEF2B",
+          "ARID1A",
+          "GNA13",
+          "STAT6",
+          "S1PR2"
+        ],
+        "ST2": [
+          "SGK1",
+          "TET2",
+          "DUSP2",
+          "ZFP36L1",
+          "ITPKB",
+          "NFKBIA",
+          "STAT3",
+          "JUNB",
+          "SOCS1",
+          "P2RY8"
+        ],
+        "A53": [
+          "TP53",
+          "B2M",
+          "TP53BP1"
+        ]
+      },
+      "allGenes": [
+        "ARID1A",
+        "B2M",
+        "BCL10",
+        "BCL2",
+        "BCL6",
+        "BCOR",
+        "BTG1",
+        "BTG2",
+        "CCND3",
+        "CD70",
+        "CD79B",
+        "CDKN2A",
+        "CREBBP",
+        "DTX1",
+        "DUSP2",
+        "EP300",
+        "ETV6",
+        "EZH2",
+        "GNA13",
+        "HLA-B",
+        "ID3",
+        "IKBKB",
+        "IRF2BP2",
+        "IRF8",
+        "ITPKB",
+        "JUNB",
+        "KLF2",
+        "KLHL14",
+        "KMT2D",
+        "MEF2B",
+        "MYD88",
+        "NFKBIA",
+        "NOTCH1",
+        "NOTCH2",
+        "OSBPL10",
+        "P2RY8",
+        "PIM1",
+        "PRDM1",
+        "PRKCB",
+        "REL",
+        "S1PR2",
+        "SGK1",
+        "SOCS1",
+        "SPEN",
+        "SPIB",
+        "STAT3",
+        "STAT6",
+        "TBL1XR1",
+        "TET2",
+        "TNFAIP3",
+        "TNFRSF14",
+        "TOX",
+        "TP53",
+        "TP53BP1",
+        "UBE2A",
+        "ZFP36L1"
+      ]
+    },
+    "chromatin_epigenetic": {
+      "name": "Chromatin & Epigenetic",
+      "description": "Chromatin remodeling and epigenetic modifiers",
+      "categories": {
+        "writers": [
+          "EZH2",
+          "KMT2D",
+          "KMT2C",
+          "KMT2A",
+          "SETD2",
+          "NSD2",
+          "DOT1L"
+        ],
+        "erasers": [
+          "KDM6A",
+          "KDM5C",
+          "TET2"
+        ],
+        "swi_snf": [
+          "ARID1A",
+          "ARID1B",
+          "SMARCA4",
+          "SMARCB1",
+          "PBRM1"
+        ],
+        "readers": [
+          "BRD4"
+        ],
+        "acetyltransferases": [
+          "CREBBP",
+          "EP300",
+          "KAT6A"
+        ],
+        "deacetylases": [
+          "HDAC1",
+          "HDAC2",
+          "HDAC7"
+        ],
+        "histones": [
+          "H1-4",
+          "H1-2",
+          "H1-3",
+          "H3-3A",
+          "H3-3B"
+        ]
+      },
+      "allGenes": [
+        "ARID1A",
+        "ARID1B",
+        "BRD4",
+        "CREBBP",
+        "DOT1L",
+        "EP300",
+        "EZH2",
+        "H1-2",
+        "H1-3",
+        "H1-4",
+        "H3-3A",
+        "H3-3B",
+        "HDAC1",
+        "HDAC2",
+        "HDAC7",
+        "KAT6A",
+        "KDM5C",
+        "KDM6A",
+        "KMT2A",
+        "KMT2C",
+        "KMT2D",
+        "NSD2",
+        "PBRM1",
+        "SETD2",
+        "SMARCA4",
+        "SMARCB1",
+        "TET2"
+      ]
+    },
+    "immune_evasion": {
+      "name": "Immune Evasion",
+      "description": "Genes involved in immune recognition and evasion",
+      "categories": {
+        "mhc_class_i": [
+          "B2M",
+          "HLA-A",
+          "HLA-B",
+          "HLA-C",
+          "TAP1",
+          "TAP2",
+          "NLRC5"
+        ],
+        "mhc_class_ii": [
+          "CIITA",
+          "HLA-DRA",
+          "HLA-DRB1",
+          "HLA-DRB5",
+          "CD74"
+        ],
+        "checkpoints": [
+          "CD274",
+          "PDCD1LG2",
+          "CD58",
+          "CD70",
+          "FAS",
+          "FASLG"
+        ],
+        "cytokines": [
+          "IL10",
+          "IL6",
+          "TGFB1",
+          "IFNG"
+        ]
+      },
+      "allGenes": [
+        "B2M",
+        "CD274",
+        "CD58",
+        "CD70",
+        "CD74",
+        "CIITA",
+        "FAS",
+        "FASLG",
+        "HLA-A",
+        "HLA-B",
+        "HLA-C",
+        "HLA-DRA",
+        "HLA-DRB1",
+        "HLA-DRB5",
+        "IFNG",
+        "IL10",
+        "IL6",
+        "NLRC5",
+        "PDCD1LG2",
+        "TAP1",
+        "TAP2",
+        "TGFB1"
+      ]
+    },
+    "bcr_nfkb_signaling": {
+      "name": "BCR/TLR/NF-kB Signaling",
+      "description": "B-cell receptor, Toll-like receptor (MYD88) and NF-kB pathway components",
+      "categories": {
+        "bcr_proximal": [
+          "CD79A",
+          "CD79B",
+          "SYK",
+          "BTK",
+          "BLNK",
+          "PLCG2",
+          "PRKCB"
+        ],
+        "tlr_myd88": [
+          "MYD88",
+          "IRAK1",
+          "IRAK4",
+          "TNIP1"
+        ],
+        "card_bcl10_malt1": [
+          "CARD11",
+          "BCL10",
+          "MALT1"
+        ],
+        "nfkb": [
+          "IKBKB",
+          "NFKBIA",
+          "NFKBIE",
+          "NFKBIZ",
+          "TNFAIP3",
+          "REL",
+          "RELA",
+          "RELB",
+          "NFKB1",
+          "NFKB2"
+        ],
+        "traf": [
+          "TRAF2",
+          "TRAF3",
+          "TRAF6",
+          "BIRC3"
+        ]
+      },
+      "allGenes": [
+        "BCL10",
+        "BIRC3",
+        "BLNK",
+        "BTK",
+        "CARD11",
+        "CD79A",
+        "CD79B",
+        "IKBKB",
+        "IRAK1",
+        "IRAK4",
+        "MALT1",
+        "MYD88",
+        "NFKB1",
+        "NFKB2",
+        "NFKBIA",
+        "NFKBIE",
+        "NFKBIZ",
+        "PLCG2",
+        "PRKCB",
+        "REL",
+        "RELA",
+        "RELB",
+        "SYK",
+        "TNFAIP3",
+        "TNIP1",
+        "TRAF2",
+        "TRAF3",
+        "TRAF6"
+      ]
+    },
+    "jak_stat": {
+      "name": "JAK/STAT Signaling",
+      "description": "JAK/STAT pathway and regulators",
+      "categories": {
+        "jaks": [
+          "JAK1",
+          "JAK2",
+          "JAK3",
+          "TYK2"
+        ],
+        "stats": [
+          "STAT3",
+          "STAT5A",
+          "STAT5B",
+          "STAT6"
+        ],
+        "regulators": [
+          "SOCS1",
+          "SOCS3",
+          "PTPN1",
+          "PTPN6",
+          "PTPN11"
+        ]
+      },
+      "allGenes": [
+        "JAK1",
+        "JAK2",
+        "JAK3",
+        "PTPN1",
+        "PTPN11",
+        "PTPN6",
+        "SOCS1",
+        "SOCS3",
+        "STAT3",
+        "STAT5A",
+        "STAT5B",
+        "STAT6",
+        "TYK2"
+      ]
+    },
+    "cell_cycle_apoptosis": {
+      "name": "Cell Cycle & Apoptosis",
+      "description": "Cell cycle regulators and apoptosis machinery",
+      "categories": {
+        "tumor_suppressors": [
+          "TP53",
+          "RB1",
+          "CDKN2A",
+          "CDKN2B",
+          "CDKN1A",
+          "CDKN1B"
+        ],
+        "cyclins_cdks": [
+          "CCND1",
+          "CCND2",
+          "CCND3",
+          "CCNE1",
+          "CDK4",
+          "CDK6"
+        ],
+        "apoptosis": [
+          "BCL2",
+          "BCL2L1",
+          "MCL1",
+          "BAX",
+          "BAK1",
+          "BCL2L11",
+          "BBC3",
+          "PMAIP1"
+        ],
+        "dna_damage": [
+          "ATM",
+          "ATR",
+          "CHEK1",
+          "CHEK2",
+          "MDM2",
+          "MDM4"
+        ]
+      },
+      "allGenes": [
+        "ATM",
+        "ATR",
+        "BAK1",
+        "BAX",
+        "BBC3",
+        "BCL2",
+        "BCL2L1",
+        "BCL2L11",
+        "CCND1",
+        "CCND2",
+        "CCND3",
+        "CCNE1",
+        "CDK4",
+        "CDK6",
+        "CDKN1A",
+        "CDKN1B",
+        "CDKN2A",
+        "CDKN2B",
+        "CHEK1",
+        "CHEK2",
+        "MCL1",
+        "MDM2",
+        "MDM4",
+        "PMAIP1",
+        "RB1",
+        "TP53"
+      ]
+    },
+    "pi3k_akt_mtor": {
+      "name": "PI3K/AKT/mTOR",
+      "description": "PI3K/AKT/mTOR signaling pathway",
+      "categories": {
+        "pi3k": [
+          "PIK3CA",
+          "PIK3CB",
+          "PIK3CD",
+          "PIK3R1",
+          "PIK3R2"
+        ],
+        "pten": [
+          "PTEN",
+          "INPP4B"
+        ],
+        "akt_mtor": [
+          "AKT1",
+          "AKT2",
+          "MTOR",
+          "RICTOR",
+          "RPTOR",
+          "TSC1",
+          "TSC2"
+        ],
+        "foxo": [
+          "FOXO1",
+          "FOXO3"
+        ]
+      },
+      "allGenes": [
+        "AKT1",
+        "AKT2",
+        "FOXO1",
+        "FOXO3",
+        "INPP4B",
+        "MTOR",
+        "PIK3CA",
+        "PIK3CB",
+        "PIK3CD",
+        "PIK3R1",
+        "PIK3R2",
+        "PTEN",
+        "RICTOR",
+        "RPTOR",
+        "TSC1",
+        "TSC2"
+      ]
+    },
+    "transcription_factors": {
+      "name": "Transcription Factors",
+      "description": "Key B-cell and lymphoma transcription factors",
+      "categories": {
+        "b_cell_lineage": [
+          "PAX5",
+          "EBF1",
+          "TCF3",
+          "SPI1",
+          "IRF4",
+          "IRF8",
+          "SPIB"
+        ],
+        "gc_program": [
+          "BCL6",
+          "MEF2B",
+          "MEF2C",
+          "BATF",
+          "BACH2"
+        ],
+        "plasma_cell": [
+          "PRDM1",
+          "XBP1",
+          "IRF4"
+        ],
+        "myc_family": [
+          "MYC",
+          "MYCN",
+          "MAX",
+          "MXD1"
+        ]
+      },
+      "allGenes": [
+        "BACH2",
+        "BATF",
+        "BCL6",
+        "EBF1",
+        "IRF4",
+        "IRF8",
+        "MAX",
+        "MEF2B",
+        "MEF2C",
+        "MXD1",
+        "MYC",
+        "MYCN",
+        "PAX5",
+        "PRDM1",
+        "SPI1",
+        "SPIB",
+        "TCF3",
+        "XBP1"
+      ]
+    },
+    "notch_pathway": {
+      "name": "NOTCH Pathway",
+      "description": "NOTCH signaling components",
+      "categories": {
+        "receptors": [
+          "NOTCH1",
+          "NOTCH2",
+          "NOTCH3",
+          "NOTCH4"
+        ],
+        "ligands": [
+          "DLL1",
+          "DLL3",
+          "DLL4",
+          "JAG1",
+          "JAG2"
+        ],
+        "modifiers": [
+          "DTX1",
+          "SPEN",
+          "FBXW7",
+          "MAML1",
+          "RBPJ"
+        ]
+      },
+      "allGenes": [
+        "DLL1",
+        "DLL3",
+        "DLL4",
+        "DTX1",
+        "FBXW7",
+        "JAG1",
+        "JAG2",
+        "MAML1",
+        "NOTCH1",
+        "NOTCH2",
+        "NOTCH3",
+        "NOTCH4",
+        "RBPJ",
+        "SPEN"
+      ]
+    },
+    "rna_splicing": {
+      "name": "RNA Splicing & Processing",
+      "description": "Spliceosome components, plus RNA helicase/export genes recurrently mutated in lymphoma",
+      "categories": {
+        "splicing": [
+          "SF3B1",
+          "U2AF1",
+          "SRSF2",
+          "ZRSR2"
+        ],
+        "rna_helicase_export": [
+          "DDX3X",
+          "XPO1"
+        ]
+      },
+      "allGenes": [
+        "DDX3X",
+        "SF3B1",
+        "SRSF2",
+        "U2AF1",
+        "XPO1",
+        "ZRSR2"
+      ]
+    },
+    "focal_alterations": {
+      "name": "Focal CNV Targets",
+      "description": "Common focal amplification and deletion targets",
+      "categories": {
+        "amplifications": [
+          "BCL2",
+          "BCL6",
+          "MYC",
+          "REL",
+          "MDM2",
+          "CDK4",
+          "MCL1",
+          "SPIB",
+          "PDCD1LG2"
+        ],
+        "deletions": [
+          "CDKN2A",
+          "CDKN2B",
+          "PTEN",
+          "RB1",
+          "TP53",
+          "TNFAIP3",
+          "B2M"
+        ]
+      },
+      "allGenes": [
+        "B2M",
+        "BCL2",
+        "BCL6",
+        "CDK4",
+        "CDKN2A",
+        "CDKN2B",
+        "MCL1",
+        "MDM2",
+        "MYC",
+        "PDCD1LG2",
+        "PTEN",
+        "RB1",
+        "REL",
+        "SPIB",
+        "TNFAIP3",
+        "TP53"
+      ]
+    },
+    "frequently_mutated": {
+      "name": "Frequently Mutated",
+      "description": "Genes with protein-altering calls in 5+ lines. Excludes mitochondrial, immunoglobulin, HLA and olfactory-receptor genes, mucins, dyneins and very long genes (e.g. TTN), which accumulate germline or passenger variants without a matched normal (see Shyr 2014). Those genes remain searchable.",
+      "categories": {
+        "top_20": [
+          "TP53",
+          "MYC",
+          "KMT2D",
+          "DDX3X",
+          "CREBBP",
+          "BCL2",
+          "GNA13",
+          "ARID1A",
+          "CCND3",
+          "EZH2",
+          "SALL3",
+          "SMARCA4",
+          "FOXO1",
+          "PKD1",
+          "PTEN",
+          "EP300",
+          "FAT1",
+          "GNAI2",
+          "ID3",
+          "TYRO3"
+        ],
+        "top_50": [
+          "FBXO11",
+          "LRRIQ1",
+          "BCL6",
+          "DOCK2",
+          "GLI2",
+          "KMT2B",
+          "LILRB1",
+          "ROBO1",
+          "SIPA1L2",
+          "TSHZ3",
+          "WNK1",
+          "ZNF292",
+          "BCOR",
+          "BLTP1",
+          "DMXL1",
+          "DYNC2H1",
+          "HIVEP3",
+          "IGSF10",
+          "IRS2",
+          "LILRB3",
+          "MYH8",
+          "PCDH10",
+          "ROS1",
+          "VCAN",
+          "ZFHX4",
+          "ZNF208",
+          "ANKRD17",
+          "ARID1B",
+          "BCL9",
+          "BOD1L1"
+        ],
+        "next_50": [
+          "C2orf16",
+          "CAMTA1",
+          "CARD11",
+          "COL7A1",
+          "CPS1",
+          "EP400",
+          "ERBB4",
+          "FMN1",
+          "FMN2",
+          "GLI3",
+          "H1-2",
+          "H1-4",
+          "HECW2",
+          "IGFN1",
+          "IRF8",
+          "NBEA",
+          "NOTCH1",
+          "NRK",
+          "PCBP1",
+          "PKD1L2",
+          "PLXNA2",
+          "PPFIA2",
+          "PSG3",
+          "SIN3A",
+          "SPAG17",
+          "SVIL",
+          "THSD7B",
+          "ZNF536",
+          "ZNF729",
+          "ADAMTS20",
+          "ANK2",
+          "ANK3",
+          "APC2",
+          "ASPM",
+          "ATM",
+          "BIRC6",
+          "BLTP3B",
+          "BRCA2",
+          "CD5",
+          "CDH10",
+          "CDKN2A",
+          "CHD7",
+          "DCHS2",
+          "DGKH",
+          "DLC1",
+          "EDIL3",
+          "EPHA6",
+          "EVPL",
+          "FANCM",
+          "FRAS1"
+        ]
+      },
+      "allGenes": [
+        "TP53",
+        "MYC",
+        "KMT2D",
+        "DDX3X",
+        "CREBBP",
+        "BCL2",
+        "GNA13",
+        "ARID1A",
+        "CCND3",
+        "EZH2",
+        "SALL3",
+        "SMARCA4",
+        "FOXO1",
+        "PKD1",
+        "PTEN",
+        "EP300",
+        "FAT1",
+        "GNAI2",
+        "ID3",
+        "TYRO3",
+        "FBXO11",
+        "LRRIQ1",
+        "BCL6",
+        "DOCK2",
+        "GLI2",
+        "KMT2B",
+        "LILRB1",
+        "ROBO1",
+        "SIPA1L2",
+        "TSHZ3",
+        "WNK1",
+        "ZNF292",
+        "BCOR",
+        "BLTP1",
+        "DMXL1",
+        "DYNC2H1",
+        "HIVEP3",
+        "IGSF10",
+        "IRS2",
+        "LILRB3",
+        "MYH8",
+        "PCDH10",
+        "ROS1",
+        "VCAN",
+        "ZFHX4",
+        "ZNF208",
+        "ANKRD17",
+        "ARID1B",
+        "BCL9",
+        "BOD1L1",
+        "C2orf16",
+        "CAMTA1",
+        "CARD11",
+        "COL7A1",
+        "CPS1",
+        "EP400",
+        "ERBB4",
+        "FMN1",
+        "FMN2",
+        "GLI3",
+        "H1-2",
+        "H1-4",
+        "HECW2",
+        "IGFN1",
+        "IRF8",
+        "NBEA",
+        "NOTCH1",
+        "NRK",
+        "PCBP1",
+        "PKD1L2",
+        "PLXNA2",
+        "PPFIA2",
+        "PSG3",
+        "SIN3A",
+        "SPAG17",
+        "SVIL",
+        "THSD7B",
+        "ZNF536",
+        "ZNF729",
+        "ADAMTS20",
+        "ANK2",
+        "ANK3",
+        "APC2",
+        "ASPM",
+        "ATM",
+        "BIRC6",
+        "BLTP3B",
+        "BRCA2",
+        "CD5",
+        "CDH10",
+        "CDKN2A",
+        "CHD7",
+        "DCHS2",
+        "DGKH",
+        "DLC1",
+        "EDIL3",
+        "EPHA6",
+        "EVPL",
+        "FANCM",
+        "FRAS1"
+      ]
+    }
+  },
+  "defaultPanel": "gc_trafficking",
+  "geneInfo": {
+    "A2M": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "AASS": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ABCA1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ABCA10": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ABCA13": {
+      "mutatedLines": 14,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "ABCA2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ABCA7": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ABCB11": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ABCC9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ABTB3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ACACA": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ACACB": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ACADVL": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ACE": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ACSL4": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ACTG1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADAM28": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADAMTS1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADAMTS19": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADAMTS20": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ADAMTS3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADAMTS7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADAMTS9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADAR": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ADCY2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADCY5": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ADCY6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADCY9": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADD2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADGB": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ADGRA2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADGRB1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADGRB2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADGRB3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADGRF5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADGRG4": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ADGRL1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ADGRL2": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ADGRL4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADGRV1": {
+      "mutatedLines": 12,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "ADNP": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADNP2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "AGAP2": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "AGBL1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "AHNAK": {
+      "mutatedLines": 13,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "AHNAK2": {
+      "mutatedLines": 24,
+      "totalMutations": 31,
+      "hasCNV": true,
+      "noise": true
+    },
+    "AK9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "AKAP6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "AKAP9": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "AKT1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "AKT2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "ALK": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ALOXE3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "AMOTL1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ANK2": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ANK3": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ANKHD1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ANKIB1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ANKRD11": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ANKRD17": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ANKRD30A": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "ANKRD31": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ANKRD50": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ANO3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ANO8": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ANXA4": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "APC2": {
+      "mutatedLines": 8,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "APOB": {
+      "mutatedLines": 14,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "ARFGEF3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ARHGAP29": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ARHGAP6": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ARHGEF1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "ARHGEF12": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ARHGEF18": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ARID1A": {
+      "mutatedLines": 20,
+      "totalMutations": 23,
+      "hasCNV": true
+    },
+    "ARID1B": {
+      "mutatedLines": 9,
+      "totalMutations": 16,
+      "hasCNV": true
+    },
+    "ARID5B": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ASCC3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ASPM": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ATL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ATM": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ATP13A2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ATP13A4": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ATP8A2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ATR": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ATRN": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ATRNL1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ATRX": {
+      "mutatedLines": 7,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "AUTS2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "B2M": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "BACH2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "BAHCC1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "BAK1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "BATF": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "BAX": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "BAZ2B": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "BBC3": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true,
+      "displayName": "BBC3 (PUMA)",
+      "aliases": [
+        "PUMA",
+        "BBC3"
+      ]
+    },
+    "BCL10": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "BCL11B": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "BCL2": {
+      "mutatedLines": 21,
+      "totalMutations": 41,
+      "hasCNV": true
+    },
+    "BCL2L1": {
+      "mutatedLines": 1,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "BCL2L11": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "displayName": "BCL2L11 (BIM)",
+      "aliases": [
+        "BIM",
+        "BCL2L11"
+      ]
+    },
+    "BCL6": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "BCL9": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "BCOR": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "BCORL1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "BCR": {
+      "mutatedLines": 6,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "BEGAIN": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "BICD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "BIRC3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "BIRC6": {
+      "mutatedLines": 8,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "BLNK": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "BLTP1": {
+      "mutatedLines": 10,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "BLTP3B": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "BOD1L1": {
+      "mutatedLines": 9,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "BPTF": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "BRCA2": {
+      "mutatedLines": 8,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "BRD2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "BRD4": {
+      "mutatedLines": 3,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "BRINP3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "BSN": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "BTAF1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "BTG1": {
+      "mutatedLines": 1,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "BTG2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "BTK": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "C2CD5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "C2CD6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "C2orf16": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": false
+    },
+    "CABLES1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CACHD1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CACNA1E": {
+      "mutatedLines": 12,
+      "totalMutations": 12,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CACNA1G": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CACNA1H": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CACNA1I": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CACNA2D1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CAMTA1": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "CARD11": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "CASZ1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CCDC14": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CCDC168": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CCDC88B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CCDC88C": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CCL26": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CCND1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CCND2": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CCND3": {
+      "mutatedLines": 20,
+      "totalMutations": 22,
+      "hasCNV": true
+    },
+    "CCNE1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CD163L1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CD274": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CD5": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CD58": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CD70": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CD74": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CD79A": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CD79B": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "CDC42": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CDC42BPA": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CDC7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CDH10": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "CDH12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CDH23": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CDH8": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CDH9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CDK13": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "CDK4": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "CDK6": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CDKN1A": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "CDKN1B": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CDKN2A": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "CDKN2B": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CELSR2": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CENPF": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CEP131": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CEP290": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CEP295": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CEP350": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CFAP46": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CFAP47": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CFAP54": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CFAP92": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CFTR": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CHD7": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "CHD8": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CHD9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CHDH": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CHEK1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CHEK2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "CIITA": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CILK1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CILP2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CLIP2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CLUH": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CMYA5": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CNTLN": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CNTN5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CNTN6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CNTNAP2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "COL11A1": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "COL14A1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "COL17A1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "COL1A1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "COL24A1": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "COL27A1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "COL4A1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "COL4A2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "COL4A5": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "COL4A6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "COL6A3": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "COL6A5": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "COL6A6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "COL7A1": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "COL9A1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "COLEC12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "COPG1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CPLANE1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CPS1": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "CR1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CREBBP": {
+      "mutatedLines": 25,
+      "totalMutations": 31,
+      "hasCNV": true
+    },
+    "CRYBG3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CSMD1": {
+      "mutatedLines": 16,
+      "totalMutations": 19,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CSMD2": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CSMD3": {
+      "mutatedLines": 19,
+      "totalMutations": 25,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CSPG4": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CTC1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CTNNA3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CTTNBP2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CUBN": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "CXCR4": {
+      "mutatedLines": 4,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "CXCR5": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "CYLC1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CYP11A1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DCC": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DCHS1": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "DCHS2": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "DDX3X": {
+      "mutatedLines": 28,
+      "totalMutations": 29,
+      "hasCNV": true
+    },
+    "DDX51": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "DENND2C": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DEPDC5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DGKH": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "DHRS13": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DIAPH3": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DIDO1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DIP2A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "DLC1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "DLG2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DLGAP1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "DLGAP3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DLL1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "DLL3": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "DLL4": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "DMD": {
+      "mutatedLines": 12,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DMXL1": {
+      "mutatedLines": 10,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "DMXL2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DNAH1": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH10": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH11": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH12": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH14": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH2": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH3": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH5": {
+      "mutatedLines": 13,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH7": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH8": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH9": {
+      "mutatedLines": 12,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAJC13": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "DNHD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DOCK10": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DOCK2": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "DOCK5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DOT1L": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "DPY19L2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DPYD": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DSCAM": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DSCAML1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DSG3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DSP": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "DSPP": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DST": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DTX1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DUSP2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "DYNC1H1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DYNC2H1": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "DYRK1A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DZIP1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "EBF1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ECT2L": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EDIL3": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "EEF2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EIF2AK3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "EIF4A1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EIF4G3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ELP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EML6": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "EP300": {
+      "mutatedLines": 13,
+      "totalMutations": 18,
+      "hasCNV": true
+    },
+    "EP400": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "EPB41L2": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "EPHA10": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "EPHA6": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "EPHB6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EPPK1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "EPS8L1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "EPS8L3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ERBB3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ERBB4": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ERICH3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ETV6": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "EVC2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "EVPL": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "EYS": {
+      "mutatedLines": 14,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "EZH2": {
+      "mutatedLines": 17,
+      "totalMutations": 18,
+      "hasCNV": true,
+      "displayName": "EZH2",
+      "aliases": [
+        "EZH2",
+        "EZH2 Y641",
+        "EZH2 Y646"
+      ]
+    },
+    "F5": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "F8": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FAM117B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FAM151A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FAM184B": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FAM186A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FAM47B": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FAM83B": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "FAM83H": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FANCM": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "FAP": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FAS": {
+      "mutatedLines": 4,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "FASLG": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "FASN": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FAT1": {
+      "mutatedLines": 13,
+      "totalMutations": 14,
+      "hasCNV": true
+    },
+    "FAT2": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "FAT3": {
+      "mutatedLines": 20,
+      "totalMutations": 25,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FAT4": {
+      "mutatedLines": 14,
+      "totalMutations": 18,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FBF1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FBN2": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FBN3": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FBXO11": {
+      "mutatedLines": 12,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "FBXW7": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "FCGBP": {
+      "mutatedLines": 16,
+      "totalMutations": 25,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FCRL6": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FGD5": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FGFR3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FHOD3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FIGN": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "FILIP1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FKBP15": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FLG": {
+      "mutatedLines": 12,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FLG2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FLNB": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FLNC": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FLRT3": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FMN1": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "FMN2": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "FOXG1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FOXO1": {
+      "mutatedLines": 14,
+      "totalMutations": 17,
+      "hasCNV": true
+    },
+    "FOXO3": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "FRAS1": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "FREM2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "FREM3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "FRY": {
+      "mutatedLines": 5,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "FSIP2": {
+      "mutatedLines": 15,
+      "totalMutations": 21,
+      "hasCNV": true,
+      "noise": true
+    },
+    "FSTL5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GAS2L1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "GASK1B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GDF7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GGT5": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "GLI2": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "GLI3": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "GNA13": {
+      "mutatedLines": 21,
+      "totalMutations": 31,
+      "hasCNV": true
+    },
+    "GNAI2": {
+      "mutatedLines": 13,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "GOLGA3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GOLGA6L2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GOLGB1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GPHN": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GPR183": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true,
+      "displayName": "GPR183 (EBI2)",
+      "aliases": [
+        "EBI2",
+        "GPR183"
+      ]
+    },
+    "GPR45": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GRID2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GRIK2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "GRM7": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "GRM8": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "GSAP": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "H1-2": {
+      "mutatedLines": 9,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "displayName": "H1-2 (HIST1H1C)",
+      "aliases": [
+        "HIST1H1C",
+        "H1-2"
+      ]
+    },
+    "H1-3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "displayName": "H1-3 (HIST1H1D)",
+      "aliases": [
+        "HIST1H1D",
+        "H1-3"
+      ]
+    },
+    "H1-4": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "displayName": "H1-4 (HIST1H1E)",
+      "aliases": [
+        "HIST1H1E",
+        "H1-4"
+      ]
+    },
+    "H1-5": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "H2BC12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "H3-3A": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true,
+      "displayName": "H3-3A (H3F3A)",
+      "aliases": [
+        "H3F3A",
+        "H3-3A"
+      ]
+    },
+    "H3-3B": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true,
+      "displayName": "H3-3B (H3F3B)",
+      "aliases": [
+        "H3F3B",
+        "H3-3B"
+      ]
+    },
+    "H3C12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HAPLN4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HCFC1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "HCG22": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HCN2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HDAC1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "HDAC2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "HDAC7": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "HECTD4": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "HECW1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "HECW2": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "HERC1": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "HERC2": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "HIP1R": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HIVEP2": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "HIVEP3": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "HLA-A": {
+      "mutatedLines": 14,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-B": {
+      "mutatedLines": 12,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-C": {
+      "mutatedLines": 14,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-DMB": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-DQB1": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-DRA": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-DRB1": {
+      "mutatedLines": 16,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HLA-DRB5": {
+      "mutatedLines": 15,
+      "totalMutations": 16,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HMCN1": {
+      "mutatedLines": 12,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HMCN2": {
+      "mutatedLines": 13,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HNRNPU": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "HPS1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HPS4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HRH1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "HSPG2": {
+      "mutatedLines": 8,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "HTR1B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HUWE1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "HVCN1": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ID3": {
+      "mutatedLines": 13,
+      "totalMutations": 19,
+      "hasCNV": true
+    },
+    "IFNG": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "IFT140": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "IGF2R": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IGFN1": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "IGHA2": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHE": {
+      "mutatedLines": 5,
+      "totalMutations": 30,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHG1": {
+      "mutatedLines": 10,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHG2": {
+      "mutatedLines": 9,
+      "totalMutations": 12,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHM": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHV2-70D": {
+      "mutatedLines": 9,
+      "totalMutations": 12,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHV3-21": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGHV3-64D": {
+      "mutatedLines": 10,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGKJ1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGLC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGLL5": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "IGLV2-14": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGLV4-3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGLV4-60": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "IGSF1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IGSF10": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "IGSF9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IKBKB": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "IKZF3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "IL10": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "IL16": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IL1RAPL1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IL6": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "IL7R": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "INO80": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "INPP4B": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "INTS1": {
+      "mutatedLines": 5,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "IQCA1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IRAK1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "IRAK4": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "IRF2BP2": {
+      "mutatedLines": 3,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "IRF4": {
+      "mutatedLines": 4,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "IRF8": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "IRS1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "IRS2": {
+      "mutatedLines": 10,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "IRX4": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "IRX5": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ISM1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ITGA1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ITGA9": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ITGAX": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ITPKB": {
+      "mutatedLines": 5,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ITSN1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "JAG1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "JAG2": {
+      "mutatedLines": 3,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "JAK1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "JAK2": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "JAK3": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "JAKMIP2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "JMJD1C": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "JPH2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "JUNB": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "KALRN": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "KAT6A": {
+      "mutatedLines": 4,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KCNH3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KCNH7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KCNH8": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KCNN2": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KCNN3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "KCP": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KDM2B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KDM5B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KDM5C": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KDM6A": {
+      "mutatedLines": 7,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "KIAA1549": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KIAA1549L": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIAA1671": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIAA1755": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIF13A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIF14": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KIF1A": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KIF20B": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIF21A": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KIF26A": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "KIF26B": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KIF7": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KL": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KLB": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KLF10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KLF2": {
+      "mutatedLines": 7,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "KLHL1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KLHL14": {
+      "mutatedLines": 4,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KMT2A": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "KMT2B": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "KMT2C": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "KMT2D": {
+      "mutatedLines": 33,
+      "totalMutations": 49,
+      "hasCNV": true
+    },
+    "KNDC1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KNL1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KNTC1": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "KRAS": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KRT32": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KSR1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "L3MBTL4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LAMA1": {
+      "mutatedLines": 11,
+      "totalMutations": 12,
+      "hasCNV": true,
+      "noise": true
+    },
+    "LAMA2": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "LAMA3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "LAMA5": {
+      "mutatedLines": 13,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "LAMB4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LAMC3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LARP1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "LATS2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LCOR": {
+      "mutatedLines": 8,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "LEMD3": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "LGR6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LIFR": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LILRA2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LILRB1": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "LILRB3": {
+      "mutatedLines": 10,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "LILRB4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LLGL2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LONP1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LOXHD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LPA": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LRP1": {
+      "mutatedLines": 8,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "LRP1B": {
+      "mutatedLines": 19,
+      "totalMutations": 21,
+      "hasCNV": true,
+      "noise": true
+    },
+    "LRP2": {
+      "mutatedLines": 9,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "LRP5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LRRC56": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LRRIQ1": {
+      "mutatedLines": 12,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "LRRN3": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "LRRTM1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LTBP4": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LYST": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MACF1": {
+      "mutatedLines": 13,
+      "totalMutations": 17,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MACROD2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MAF": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAGEC1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAGEL2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MAGI1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MALT1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "MAML1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "MAP1A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAP3K1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAP3K10": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MAP3K4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAST4": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MAX": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "MBD5": {
+      "mutatedLines": 7,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "MCF2L2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MCL1": {
+      "mutatedLines": 3,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "MCM10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MCM3AP": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MDM2": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "MDM4": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "MDN1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MECOM": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MED1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MED12": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MED13": {
+      "mutatedLines": 8,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "MEF2B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MEF2C": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MFHAS1": {
+      "mutatedLines": 5,
+      "totalMutations": 14,
+      "hasCNV": true
+    },
+    "MFSD4B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MGA": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "MGAM": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MGAM2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MIA2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MIA3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MICAL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MICAL3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MISP": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MKI67": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MLLT1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MMP28": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MMP9": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MN1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MORN1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MOV10L1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MPDZ": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MRC1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MRC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MROH2B": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MSH6": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MSI1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MT-CYB": {
+      "mutatedLines": 31,
+      "totalMutations": 38,
+      "hasCNV": false,
+      "noise": true
+    },
+    "MT-ND1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": false,
+      "noise": true
+    },
+    "MT-ND4": {
+      "mutatedLines": 16,
+      "totalMutations": 21,
+      "hasCNV": false,
+      "noise": true
+    },
+    "MT-ND5": {
+      "mutatedLines": 37,
+      "totalMutations": 45,
+      "hasCNV": false,
+      "noise": true
+    },
+    "MT-ND6": {
+      "mutatedLines": 12,
+      "totalMutations": 12,
+      "hasCNV": false,
+      "noise": true
+    },
+    "MTCL1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MTMR1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MTOR": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MUC12": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC16": {
+      "mutatedLines": 30,
+      "totalMutations": 42,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC17": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC19": {
+      "mutatedLines": 19,
+      "totalMutations": 27,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC21": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC3A": {
+      "mutatedLines": 32,
+      "totalMutations": 44,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC4": {
+      "mutatedLines": 58,
+      "totalMutations": 103,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC5AC": {
+      "mutatedLines": 17,
+      "totalMutations": 18,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC5B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MUC6": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MXD1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "MXRA5": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "MYBPC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYC": {
+      "mutatedLines": 36,
+      "totalMutations": 78,
+      "hasCNV": true
+    },
+    "MYCBP2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MYCN": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "MYD88": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "MYH1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MYH13": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYH14": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MYH15": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MYH3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYH7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYH8": {
+      "mutatedLines": 10,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "MYO10": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "MYO15A": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MYO15B": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "MYO18A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYO18B": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "MYO3A": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MYO9B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYOM1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MYRF": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NAT10": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NAV1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NAV3": {
+      "mutatedLines": 7,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "NBEA": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "NCAM1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NCAPG": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NCKAP5L": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NCOA6": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NCOR2": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "NEB": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "NEDD4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NEFM": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NF1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NFATC1": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "NFATC2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NFKB1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "NFKB2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "NFKBIA": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "NFKBIE": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "NFKBIZ": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "NFX1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NHERF4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NIPA1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "NIPBL": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NKX2-5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NLRC5": {
+      "mutatedLines": 4,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NLRP1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NLRP7": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NNT": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "NOL6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NOTCH1": {
+      "mutatedLines": 9,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "NOTCH2": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "NOTCH3": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "NOTCH4": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "NOX4": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "NPC1L1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NRAS": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NRK": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "NRP2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NRXN2": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "NRXN3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "NSD1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NSD2": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NUP210": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "OBSCN": {
+      "mutatedLines": 18,
+      "totalMutations": 22,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OBSL1": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "OR10K1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OR2M3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OR4A16": {
+      "mutatedLines": 5,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OR4C45": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OR4Q3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "OSBPL10": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "OSBPL1A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "OSBPL6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "OSGIN1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "OTOF": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "OTOG": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "OTOGL": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "OTUD7A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "P2RY8": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PALLD": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PAPLN": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PAX5": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "PBRM1": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCBP1": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "PCDH10": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "PCDH15": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "PCDH17": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PCDH19": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PCDH20": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCDH7": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PCDH9": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PCDHA3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PCDHA4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCDHB10": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PCDHB12": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PCDHB16": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PCDHB3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PCDHB6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCDHB7": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PCDHGA12": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PCLO": {
+      "mutatedLines": 20,
+      "totalMutations": 30,
+      "hasCNV": true,
+      "noise": true
+    },
+    "PCM1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCNT": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PCNX1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCSK5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PDCD1LG2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "PDS5B": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PEBP4": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PEX1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PGR": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PHC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PHF3": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PHLPP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PIBF1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PIEZO1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PIK3AP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PIK3C2G": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PIK3CA": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "PIK3CB": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "PIK3CD": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "PIK3R1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PIK3R2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "PIKFYVE": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PIM1": {
+      "mutatedLines": 3,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PKD1": {
+      "mutatedLines": 14,
+      "totalMutations": 15,
+      "hasCNV": true
+    },
+    "PKD1L1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PKD1L2": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PKHD1": {
+      "mutatedLines": 14,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "PKHD1L1": {
+      "mutatedLines": 10,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "PLCB1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PLCE1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PLCG2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "PLEC": {
+      "mutatedLines": 11,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "PLEKHG4B": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PLEKHH1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PLEKHH2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PLOD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PLXNA2": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PLXNA4": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PMAIP1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true,
+      "displayName": "PMAIP1 (NOXA)",
+      "aliases": [
+        "NOXA",
+        "PMAIP1"
+      ]
+    },
+    "PODXL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "POT1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PPFIA2": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PPIP5K2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PPP1R9A": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PPP6R2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PRDM1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "PRDM15": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PRDM2": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PRDM9": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PREX1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PREX2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PRKCB": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PRKD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PRKD3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PRKDC": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PRPF8": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PRR14L": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PRRC2A": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PRRC2C": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PRRT4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PRUNE2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PSD3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PSG3": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PSMD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PTCH1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PTEN": {
+      "mutatedLines": 14,
+      "totalMutations": 17,
+      "hasCNV": true
+    },
+    "PTPN1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "PTPN11": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "PTPN13": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PTPN14": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "PTPN21": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "PTPN6": {
+      "mutatedLines": 2,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "PTPRC": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PTPRD": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "PTPRK": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PTPRQ": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PTPRZ1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RAB11FIP4": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RAB40A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RABGAP1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RABGGTA": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RAC1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "RAC2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "RALGAPB": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RANBP6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RAPGEF6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RASAL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RB1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RBBP6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RBM38": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RBM6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RBPJ": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "RECQL4": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "REL": {
+      "mutatedLines": 3,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "RELA": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "RELB": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "RELN": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "REV3L": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "RFX7": {
+      "mutatedLines": 5,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RGS22": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RHOA": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "RICTOR": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RIMS1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RIMS2": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "RNF128": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "RNF17": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RNF213": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ROBO1": {
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "ROBO2": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ROS1": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "RP1": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RP1L1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "RPN2": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RPTOR": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "RSBN1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RTL1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RTTN": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "RYR1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true,
+      "noise": true
+    },
+    "RYR2": {
+      "mutatedLines": 13,
+      "totalMutations": 19,
+      "hasCNV": true,
+      "noise": true
+    },
+    "RYR3": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "S1PR1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "S1PR2": {
+      "mutatedLines": 2,
+      "totalMutations": 4,
+      "hasCNV": true
+    },
+    "SACS": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
+      "noise": true
+    },
+    "SALL1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SALL3": {
+      "mutatedLines": 15,
+      "totalMutations": 15,
+      "hasCNV": true
+    },
+    "SAMD9L": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SCAF11": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SCN10A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SCN3A": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SCN4A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SCN5A": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "SCN7A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SCN8A": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SCNN1A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SCYGR2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SDK1": {
+      "mutatedLines": 18,
+      "totalMutations": 18,
+      "hasCNV": true,
+      "noise": true
+    },
+    "SDK2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SEMA3E": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SEMA5A": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SETBP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SETD1A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SETD2": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "SF3B1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "SGK1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SH2B2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SHANK3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SHROOM2": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SI": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SIN3A": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SIPA1L1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SIPA1L2": {
+      "mutatedLines": 11,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "SIPA1L3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SIX4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SLC13A1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SLC25A5": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SLC4A3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SLC8A2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SLCO6A1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SLFN12L": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SLIT2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SLIT3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SLITRK5": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SLX4": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SMARCA4": {
+      "mutatedLines": 15,
+      "totalMutations": 15,
+      "hasCNV": true
+    },
+    "SMARCB1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "SMG1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SOCS1": {
+      "mutatedLines": 4,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SOCS3": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "SORCS1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SOX1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SP3": {
+      "mutatedLines": 5,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "SPAG17": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SPATA31D1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SPATA31E1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SPEF2": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "SPEN": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "SPI1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true,
+      "displayName": "SPI1 (PU.1)",
+      "aliases": [
+        "PU.1",
+        "SPI1"
+      ]
+    },
+    "SPIB": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "SPIDR": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SPTBN2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SPTBN4": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SPTBN5": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SRGAP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SRSF2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "STAB2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "STAG1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "STAG2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "STARD13": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "STARD9": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "STAT3": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "STAT5A": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "STAT5B": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "STAT6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "STK10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SVEP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "SVIL": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "SYCP2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SYK": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "SYMPK": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SYNCRIP": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SYNE1": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "SYNE2": {
+      "mutatedLines": 13,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "SZT2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TACC2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TAF1B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TAF4": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TANC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TAP1": {
+      "mutatedLines": 1,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "TAP2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "TAS2R43": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TBL1XR1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TBX3": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TCF3": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TCHH": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TCIRG1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TDRD6": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TDRD9": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TECPR2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TECTA": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TELO2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TENM1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true,
+      "noise": true
+    },
+    "TENM2": {
+      "mutatedLines": 13,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "TENM3": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true,
+      "noise": true
+    },
+    "TENM4": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "TENT5B": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TET2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "TEX15": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TGFB1": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "THADA": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "THSD7B": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "TJP1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TLE2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TLN2": {
+      "mutatedLines": 8,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "TMEM131": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TNFAIP3": {
+      "mutatedLines": 2,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "TNFRSF14": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TNIK": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TNIP1": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "TNNI3K": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TNRC18": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TNRC6B": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TNRC6C": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "TNXB": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TOX": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "TOX3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TP53": {
+      "mutatedLines": 56,
+      "totalMutations": 70,
+      "hasCNV": true
+    },
+    "TP53BP1": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TRAF2": {
+      "mutatedLines": 4,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TRAF3": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "TRAF6": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "TRIO": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TRIOBP": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TRPM6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TRPS1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TRPV4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TRRAP": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TSC1": {
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "TSC2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "TSHZ3": {
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "TTC6": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "TTN": {
+      "mutatedLines": 35,
+      "totalMutations": 62,
+      "hasCNV": true,
+      "noise": true
+    },
+    "TTYH2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TUT4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TYK2": {
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "TYRO3": {
+      "mutatedLines": 13,
+      "totalMutations": 24,
+      "hasCNV": true
+    },
+    "TYSND1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "U2AF1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "UBE2A": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "UBR3": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "UBR4": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "UNC13A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "UNC13B": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "UNC79": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "UNC80": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "UNCX": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "URB1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "URI1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "USH2A": {
+      "mutatedLines": 21,
+      "totalMutations": 29,
+      "hasCNV": true,
+      "noise": true
+    },
+    "USP34": {
+      "mutatedLines": 7,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "USP42": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "UTP20": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "UTRN": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true,
+      "noise": true
+    },
+    "VCAN": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "VPS13A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "VPS13B": {
+      "mutatedLines": 13,
+      "totalMutations": 13,
+      "hasCNV": true,
+      "noise": true
+    },
+    "VPS13D": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "VPS35L": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "VWA7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "VWF": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "WASHC4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "WDFY3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "WDFY4": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "WDR27": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "WDR36": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "WDR87": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "WIZ": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "WNK1": {
+      "mutatedLines": 11,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "WWC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "WWP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "XBP1": {
+      "mutatedLines": 0,
+      "totalMutations": 0,
+      "hasCNV": true
+    },
+    "XIRP1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "XIRP2": {
+      "mutatedLines": 12,
+      "totalMutations": 14,
+      "hasCNV": true,
+      "noise": true
+    },
+    "XPO1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "YLPM1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "YTHDC1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZC3H14": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZCCHC14": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZDBF2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZEB1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZEB2": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZFC3H1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZFHX3": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ZFHX4": {
+      "mutatedLines": 10,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "ZFP36L1": {
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ZFP62": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZFPM1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZMAT1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZNF106": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZNF107": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ZNF112": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF133": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF208": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "ZNF236": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF268": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ZNF292": {
+      "mutatedLines": 11,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "ZNF296": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZNF462": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF469": {
+      "mutatedLines": 12,
+      "totalMutations": 15,
+      "hasCNV": true,
+      "noise": true
+    },
+    "ZNF536": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "ZNF559": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF608": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF66": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF676": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF714": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF729": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "ZNF735": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF804A": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNF804B": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ZNF831": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ZNF836": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ZNRF3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZRSR2": {
+      "mutatedLines": 2,
+      "totalMutations": 2,
+      "hasCNV": true
+    },
+    "ZSWIM6": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZXDA": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ZZEF1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    }
+  },
+  "geneRoles": {
+    "AKT1": "oncogene",
+    "AKT2": "oncogene",
+    "ARHGEF1": "tsg",
+    "ARID1A": "tsg",
+    "ARID1B": "tsg",
+    "ATM": "tsg",
+    "ATR": "tsg",
+    "B2M": "tsg",
+    "BAK1": "tsg",
+    "BAX": "tsg",
+    "BBC3": "tsg",
+    "BCL10": "oncogene",
+    "BCL11A": "oncogene",
+    "BCL2": "oncogene",
+    "BCL2L1": "oncogene",
+    "BCL2L11": "tsg",
+    "BCL6": "oncogene",
+    "BCOR": "tsg",
+    "BIRC3": "tsg",
+    "BRAF": "oncogene",
+    "BRD4": "oncogene",
+    "BTG1": "tsg",
+    "BTG2": "tsg",
+    "BTK": "oncogene",
+    "CARD11": "oncogene",
+    "CCND1": "oncogene",
+    "CCND2": "oncogene",
+    "CCND3": "oncogene",
+    "CCNE1": "oncogene",
+    "CD274": "oncogene",
+    "CD58": "tsg",
+    "CD70": "tsg",
+    "CD74": "tsg",
+    "CD79A": "oncogene",
+    "CD79B": "oncogene",
+    "CDH1": "tsg",
+    "CDK4": "oncogene",
+    "CDK6": "oncogene",
+    "CDKN1A": "tsg",
+    "CDKN1B": "tsg",
+    "CDKN2A": "tsg",
+    "CDKN2B": "tsg",
+    "CHEK1": "tsg",
+    "CHEK2": "tsg",
+    "CIITA": "tsg",
+    "CREBBP": "tsg",
+    "CXCR4": "oncogene",
+    "DDX3X": "tsg",
+    "DTX1": "tsg",
+    "DUSP2": "tsg",
+    "EP300": "tsg",
+    "ETV6": "tsg",
+    "EZH2": "oncogene",
+    "FAS": "tsg",
+    "FBXO11": "tsg",
+    "FBXW7": "tsg",
+    "FOXO1": "oncogene",
+    "GGT5": "tsg",
+    "GNA13": "tsg",
+    "H1-2": "tsg",
+    "H1-3": "tsg",
+    "H1-4": "tsg",
+    "HLA-A": "tsg",
+    "HLA-B": "tsg",
+    "HLA-C": "tsg",
+    "HLA-DRA": "tsg",
+    "HLA-DRB1": "tsg",
+    "HLA-DRB5": "tsg",
+    "ID3": "tsg",
+    "IKBKB": "oncogene",
+    "INPP4B": "tsg",
+    "IRAK1": "oncogene",
+    "IRAK4": "oncogene",
+    "IRF2BP2": "tsg",
+    "IRF4": "oncogene",
+    "IRF8": "both",
+    "JAK1": "oncogene",
+    "JAK2": "oncogene",
+    "JAK3": "oncogene",
+    "KDM5C": "tsg",
+    "KDM6A": "tsg",
+    "KEAP1": "tsg",
+    "KLF2": "tsg",
+    "KLHL14": "tsg",
+    "KMT2A": "both",
+    "KMT2C": "tsg",
+    "KMT2D": "tsg",
+    "KRAS": "oncogene",
+    "MALT1": "oncogene",
+    "MAP2K1": "oncogene",
+    "MAX": "oncogene",
+    "MCL1": "oncogene",
+    "MDM2": "oncogene",
+    "MDM4": "oncogene",
+    "MEF2B": "oncogene",
+    "MGA": "tsg",
+    "MTOR": "oncogene",
+    "MYC": "oncogene",
+    "MYCN": "oncogene",
+    "MYD88": "oncogene",
+    "NCOR1": "tsg",
+    "NF1": "tsg",
+    "NFKBIA": "tsg",
+    "NFKBIE": "tsg",
+    "NFKBIZ": "oncogene",
+    "NLRC5": "tsg",
+    "NOTCH1": "oncogene",
+    "NOTCH2": "oncogene",
+    "NRAS": "oncogene",
+    "NSD2": "oncogene",
+    "P2RY8": "tsg",
+    "PBRM1": "tsg",
+    "PDCD1LG2": "oncogene",
+    "PIK3CA": "oncogene",
+    "PIK3CB": "oncogene",
+    "PIK3CD": "oncogene",
+    "PIK3R1": "tsg",
+    "PIM1": "oncogene",
+    "PIM2": "oncogene",
+    "PLCG2": "oncogene",
+    "PMAIP1": "tsg",
+    "POU2AF1": "oncogene",
+    "PRDM1": "tsg",
+    "PRKCB": "oncogene",
+    "PTEN": "tsg",
+    "PTPN1": "tsg",
+    "PTPN6": "tsg",
+    "RAC2": "oncogene",
+    "RB1": "tsg",
+    "REL": "oncogene",
+    "RHOA": "both",
+    "RRAGC": "oncogene",
+    "S1PR1": "tsg",
+    "S1PR2": "tsg",
+    "SETD2": "tsg",
+    "SF3B1": "oncogene",
+    "SGK1": "tsg",
+    "SGK3": "oncogene",
+    "SMARCA2": "tsg",
+    "SMARCA4": "tsg",
+    "SMARCB1": "tsg",
+    "SOCS1": "tsg",
+    "SOCS3": "tsg",
+    "SPEN": "tsg",
+    "SPIB": "oncogene",
+    "SRSF2": "oncogene",
+    "STAT3": "oncogene",
+    "STAT6": "oncogene",
+    "SYK": "oncogene",
+    "TAP1": "tsg",
+    "TAP2": "tsg",
+    "TBL1XR1": "tsg",
+    "TCF3": "both",
+    "TCL1A": "oncogene",
+    "TET2": "tsg",
+    "TMEM30A": "tsg",
+    "TNFAIP3": "tsg",
+    "TNFRSF14": "tsg",
+    "TNIP1": "tsg",
+    "TOX": "tsg",
+    "TP53": "tsg",
+    "TRAF2": "tsg",
+    "TRAF3": "tsg",
+    "TSC1": "tsg",
+    "TSC2": "tsg",
+    "U2AF1": "oncogene",
+    "UBE2A": "tsg",
+    "XPO1": "oncogene",
+    "ZFP36L1": "tsg",
+    "ZNF292": "tsg"
+  },
+  "subtypeColors": {
+    "DLBCL_GCB": "#0072B2",
+    "DLBCL_ABC": "#D55E00",
+    "Burkitt": "#E69F00",
+    "MCL": "#009E73",
+    "CLL": "#F0E442",
+    "PEL": "#CC79A7",
+    "FL": "#56B4E9",
+    "MZL": "#332288",
+    "PMBL": "#882255",
+    "Other": "#999999"
+  },
+  "categoryColors": {
+    "retention": "#0072B2",
+    "positioning": "#E69F00",
+    "egress": "#009E73",
+    "MCD": "#D55E00",
+    "BN2": "#E69F00",
+    "N1": "#009E73",
+    "EZB": "#0072B2",
+    "ST2": "#56B4E9",
+    "A53": "#000000",
+    "writers": "#0072B2",
+    "erasers": "#E69F00",
+    "swi_snf": "#009E73",
+    "readers": "#CC79A7",
+    "acetyltransferases": "#56B4E9",
+    "deacetylases": "#D55E00",
+    "histones": "#F0E442",
+    "mhc_class_i": "#0072B2",
+    "mhc_class_ii": "#E69F00",
+    "checkpoints": "#009E73",
+    "cytokines": "#CC79A7",
+    "bcr_proximal": "#0072B2",
+    "tlr_myd88": "#E69F00",
+    "card_bcl10_malt1": "#009E73",
+    "nfkb": "#CC79A7",
+    "traf": "#56B4E9",
+    "jaks": "#0072B2",
+    "stats": "#E69F00",
+    "regulators": "#009E73",
+    "tumor_suppressors": "#0072B2",
+    "cyclins_cdks": "#E69F00",
+    "apoptosis": "#009E73",
+    "dna_damage": "#CC79A7",
+    "pi3k": "#0072B2",
+    "pten": "#E69F00",
+    "akt_mtor": "#009E73",
+    "foxo": "#CC79A7",
+    "b_cell_lineage": "#0072B2",
+    "gc_program": "#E69F00",
+    "plasma_cell": "#009E73",
+    "myc_family": "#CC79A7",
+    "receptors": "#0072B2",
+    "ligands": "#E69F00",
+    "modifiers": "#009E73",
+    "splicing": "#0072B2",
+    "rna_helicase_export": "#E69F00",
+    "amplifications": "#0072B2",
+    "deletions": "#E69F00",
+    "top_20": "#1e293b",
+    "top_50": "#475569",
+    "next_50": "#94a3b8",
+    "other": "#6b7280",
+    "Other": "#999999"
+  },
+  "cnvColors": {
+    "amp": "#ff0000",
+    "gain": "#ffb6c1",
+    "het_loss": "#8fd8d8",
+    "hom_del": "#0000ff",
+    "neutral": "#e5e7eb"
+  },
+  "mutationColors": {
+    "missense": "#008000",
+    "missenseVus": "#53D400",
+    "inframe": "#993404",
+    "inframeVus": "#a68028",
+    "truncating": "#000000",
+    "truncatingVus": "#708090",
+    "splice": "#e5802b",
+    "spliceVus": "#f0b87b"
+  },
+  "fusionColor": "#8B00C9",
+  "notProfiledColor": "#ffffff",
+  "mutationColor": "#008000",
+  "references": {
+    "lymphgenPanel": {
+      "label": "Wright GW et al., Cancer Cell 2020",
+      "pmid": "32289277",
+      "doi": "10.1016/j.ccell.2020.03.015"
+    },
+    "noiseFilter": {
+      "label": "Shyr C et al., BMC Med Genomics 2014 (FLAGS)",
+      "pmid": "25466818",
+      "doi": "10.1186/s12920-014-0064-y"
+    }
+  }
+}

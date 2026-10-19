@@ -3,22 +3,100 @@ import ReactDOM from 'react-dom';
 import { useFilter } from '../../context/FilterContext';
 import { useData } from '../../context/DataContext';
 import { getKeyDrivers } from '../../utils/driverUtils';
+import { depmapCellLineUrl, cellosaurusSearchUrl, isDepMapId } from '../../utils/externalLinks';
 import FREEZER_INVENTORY from '../../data/freezerInventory';
 import './ContextMenu.css';
 
 const SUBTYPE_LABELS = {
-  'DLBCL_GCB': 'Diffuse Large B-Cell Lymphoma, Germinal Center B-cell',
-  'DLBCL_ABC': 'Diffuse Large B-Cell Lymphoma, Activated B-Cell',
-  'Burkitt':   'Burkitt Lymphoma',
-  'MCL':       'Mantle Cell Lymphoma',
-  'FL':        'Follicular Lymphoma',
-  'CLL':       'Chronic Lymphocytic Leukemia',
-  'PEL':       'Primary Effusion Lymphoma',
-  'MZL':       'Marginal Zone Lymphoma',
-  'PMBL':      'Primary Mediastinal B-Cell Lymphoma',
-  'Other':     'Other B-cell Lymphoma',
-  'Contaminated': 'Contaminated Cell Line',
+  DLBCL_GCB: 'Diffuse large B-cell lymphoma, germinal-centre B-cell type',
+  DLBCL_ABC: 'Diffuse large B-cell lymphoma, activated B-cell type',
+  Burkitt: 'Burkitt lymphoma',
+  MCL: 'Mantle cell lymphoma',
+  FL: 'Follicular lymphoma',
+  CLL: 'Chronic lymphocytic leukaemia',
+  PEL: 'Primary effusion lymphoma',
+  MZL: 'Marginal zone lymphoma',
+  PMBL: 'Primary mediastinal B-cell lymphoma',
+  Other: 'Other / unclassified B-cell lymphoma',
 };
+
+const enc = encodeURIComponent;
+
+const BADGE_TOOLTIPS = {
+  Oncogene: 'Activating mutation in an oncogene (DepMap flag or curated gene role)',
+  TSG: 'Mutation in a tumour suppressor gene (DepMap flag or curated gene role)',
+  Hotspot: 'Recurrent cancer hotspot',
+  Truncating: 'Nonsense, frameshift or splice-site mutation',
+  Recurrent: 'Known recurrent translocation in lymphoma',
+  Structural: 'Structural rearrangement involving a known driver gene',
+  'No literature': 'No CIViC, COSMIC, ClinVar or Hess-driver annotation for this variant',
+  'Literature call': 'Variant curated from a publication (DepMap did not profile this line)',
+  'Re-annotated': 'DepMap call re-assigned to this gene by genomic coordinate',
+  'RNA-seq': 'Detected by STAR-Fusion in DepMap RNA-seq (24Q4)',
+};
+
+function badgeClass(badge) {
+  const lower = badge.toLowerCase();
+  if (lower === 'oncogene') return 'oncogene';
+  if (lower === 'tsg') return 'tsg';
+  if (lower === 'hotspot') return 'hotspot';
+  if (lower === 'truncating') return 'truncating';
+  if (lower === 'recurrent') return 'recurrent';
+  if (lower.includes('partner')) return 'ig-partner';
+  if (lower === 'structural') return 'structural';
+  if (lower === 'no literature') return 'no-literature';
+  if (lower.startsWith('t(') || lower.startsWith('der(')) return 'translocation';
+  if (lower === 'rna-seq') return 'rna-seq';
+  if (lower === 'literature call' || lower === 're-annotated') return 'curated';
+  return '';
+}
+
+function badgeTooltip(badge) {
+  if (BADGE_TOOLTIPS[badge]) return BADGE_TOOLTIPS[badge];
+  const lower = badge.toLowerCase();
+  if (lower.includes('partner')) return `Rearranged with an immunoglobulin locus (${badge})`;
+  if (lower.startsWith('t(')) return `Cytogenetic event: ${badge}`;
+  if (lower.startsWith('via ')) return `Breakpoint in ${badge.slice(4)}, next to the driver gene`;
+  return badge;
+}
+
+// Menu building blocks live at module scope so a re-render (e.g. an overlay finishing
+// loading) does not remount them and drop keyboard focus.
+function MenuItem({ onSelect, run, icon, label, className = '', active = false }) {
+  return (
+    <button
+      type="button"
+      role="menuitem"
+      tabIndex={-1}
+      className={`context-menu-item ${className} ${active ? 'active' : ''}`}
+      onClick={() => run(onSelect)}
+    >
+      <span className="item-icon" aria-hidden="true">{icon}</span>
+      <span className="item-label">{label}</span>
+    </button>
+  );
+}
+
+function MenuLink({ href, label, onClose }) {
+  if (!href) return null;
+  return (
+    <a
+      role="menuitem"
+      tabIndex={-1}
+      className="context-menu-item external-link"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClose}
+    >
+      <span className="item-icon" aria-hidden="true">↗</span>
+      <span className="item-label">{label}</span>
+    </a>
+  );
+}
+
+const Divider = () => <div className="context-menu-divider" role="separator" />;
+const Header = ({ children, style }) => <div className="context-menu-header" role="presentation" style={style}>{children}</div>;
 
 function ContextMenu() {
   const {
@@ -26,65 +104,76 @@ function ContextMenu() {
     toggleHighlightGene, toggleHighlightCellLine, highlightCrosshair,
     highlightedGene, highlightedCellLine,
     hideCellLine,
-    setSorting, removeGene,
-    openCellDetail
+    setSorting, sortBy, sortGene, removeGene,
+    openCellDetail,
   } = useFilter();
 
-  const { cellLines, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine, getLymphgenSubtype } = useData();
+  const { cellLines, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine, getLymphgenSubtype, getGeneRole } = useData();
 
   const menuRef = useRef(null);
+  const returnFocusRef = useRef(null);
 
-  // Viewport clamping
+  // Remember what had focus so it can be restored when the menu closes
+  useEffect(() => {
+    if (!contextMenu) return undefined;
+    returnFocusRef.current = document.activeElement;
+    return () => {
+      const back = returnFocusRef.current;
+      if (back && typeof back.focus === 'function' && document.contains(back)) back.focus();
+    };
+  }, [contextMenu]);
+
+  // Keep the menu inside the viewport, then focus its first item
   useEffect(() => {
     if (!contextMenu || !menuRef.current) return;
     const menu = menuRef.current;
     const rect = menu.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
     let x = contextMenu.x;
     let y = contextMenu.y;
-
-    if (x + rect.width > vw - 8) x = vw - rect.width - 8;
-    if (y + rect.height > vh - 8) y = vh - rect.height - 8;
-    if (x < 8) x = 8;
-    if (y < 8) y = 8;
-
-    menu.style.left = `${x}px`;
-    menu.style.top = `${y}px`;
+    if (x + rect.width > window.innerWidth - 8) x = window.innerWidth - rect.width - 8;
+    if (y + rect.height > window.innerHeight - 8) y = window.innerHeight - rect.height - 8;
+    menu.style.left = `${Math.max(8, x)}px`;
+    menu.style.top = `${Math.max(8, y)}px`;
+    const first = menu.querySelector('[role="menuitem"]');
+    if (first) first.focus();
   }, [contextMenu]);
 
-  // Close on Escape only
+  // Keyboard: Esc / Tab close; arrows, Home and End move between items
   useEffect(() => {
-    if (!contextMenu) return;
+    if (!contextMenu) return undefined;
     const handleKey = (e) => {
-      if (e.key === 'Escape') closeContextMenu();
+      const menu = menuRef.current;
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        if (e.key === 'Escape') e.preventDefault();
+        closeContextMenu();
+        return;
+      }
+      if (!menu || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      const items = [...menu.querySelectorAll('[role="menuitem"]')];
+      if (items.length === 0) return;
+      e.preventDefault();
+      const idx = items.indexOf(document.activeElement);
+      let next;
+      if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      else if (e.key === 'ArrowDown') next = idx < 0 ? 0 : (idx + 1) % items.length;
+      else next = idx <= 0 ? items.length - 1 : idx - 1;
+      items[next].focus();
     };
     document.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('keydown', handleKey);
-    };
+    return () => document.removeEventListener('keydown', handleKey);
   }, [contextMenu, closeContextMenu]);
 
-  // Look up the cell line record for accession data
   const cellLineRecord = useMemo(() => {
-    if (!contextMenu) return null;
-    const cellLineId = contextMenu.data?.cellLineId;
-    if (!cellLineId) return null;
-    return cellLines.find(cl => cl.id === cellLineId) || null;
+    const id = contextMenu?.data?.cellLineId;
+    return id ? cellLines.find(cl => cl.id === id) || null : null;
   }, [contextMenu, cellLines]);
 
-  // Compute drivers and fusions for cell line menus
+  // Drivers and fusions are shown only in the cell-line menu, so only compute them there
   const { drivers, fusions } = useMemo(() => {
-    if (!contextMenu) return { drivers: [], fusions: [] };
-    const cellLineId = contextMenu.type === 'cellLine'
-      ? contextMenu.data?.cellLineId
-      : contextMenu.type === 'cell'
-        ? contextMenu.data?.cellLineId
-        : null;
-    if (!cellLineId) return { drivers: [], fusions: [] };
-    return getKeyDrivers(cellLineId, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine);
-  }, [contextMenu, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine]);
+    if (contextMenu?.type !== 'cellLine' || !contextMenu.data?.cellLineId) return { drivers: [], fusions: [] };
+    return getKeyDrivers(contextMenu.data.cellLineId, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine, getGeneRole);
+  }, [contextMenu, getMutationsForCellLine, getCnvForCellLine, getFusionsForCellLine, getGeneRole]);
 
   const handleAction = useCallback((action) => {
     closeContextMenu();
@@ -95,134 +184,55 @@ function ContextMenu() {
 
   const { type, data } = contextMenu;
 
-  const getBadgeClass = (badge) => {
-    const lower = badge.toLowerCase();
-    if (lower === 'oncogene') return 'oncogene';
-    if (lower === 'tsg') return 'tsg';
-    if (lower === 'hotspot') return 'hotspot';
-    if (lower === 'truncating') return 'truncating';
-    if (lower === 'amplification') return 'amplification';
-    if (lower.includes('deletion')) return 'hom-del';
-    if (lower === 'concordant') return 'concordant';
-    if (lower === 'recurrent') return 'recurrent';
-    if (lower.includes('partner')) return 'ig-partner';
-    if (lower === 'structural') return 'structural';
-    if (lower === 'no literature') return 'no-literature';
-    if (lower.startsWith('t(')) return 'translocation';
-    if (lower === 'rna-seq') return 'rna-seq';
-    if (lower === 'dsmz' || lower === 'cellosaurus' || lower === 'atcc' || lower === 'literature' || lower === 'pu2019') return 'curated';
-    return '';
-  };
-
-  const BADGE_TOOLTIPS = {
-    'Oncogene': 'Activating mutation in a known oncogene (OncoKB/CGC)',
-    'TSG': 'Loss-of-function mutation in a tumor suppressor gene',
-    'Hotspot': 'Recurrent mutation hotspot seen across cancers (COSMIC/OncoKB)',
-    'Truncating': 'Frameshift, nonsense, or splice-site mutation (HIGH impact)',
-    'Recurrent': 'Known recurrent translocation in lymphoma',
-    'Structural': 'Structural rearrangement involving a known driver gene',
-    'No literature': 'No matching entries in CIViC, COSMIC, ClinVar, or dbSNP',
-    'Concordant': 'CNV direction matches expected cytogenetic event',
-    'RNA-seq': 'Detected by STAR-Fusion from DepMap RNA-seq data (24Q4)',
-    'DSMZ': 'German Collection of Microorganisms and Cell Cultures — curated karyotype/FISH data',
-    'Cellosaurus': 'SIB Cellosaurus — curated cell line knowledge base',
-    'ATCC': 'American Type Culture Collection — cell line characterization data',
-    'Literature': 'Curated from published literature (karyotype/FISH/cytogenetics)',
-    'Pu2019': 'Pu et al. 2019, J Hematol Oncol — FISH-confirmed MYC/BCL2 double-hit',
-  };
-
-  const BADGE_LINKS = {
-    'DSMZ': 'https://www.dsmz.de/collection/catalogue/human-and-animal-cell-lines/catalogue',
-    'Cellosaurus': 'https://www.cellosaurus.org/',
-    'ATCC': 'https://www.atcc.org/',
-    'RNA-seq': 'https://depmap.org/portal/',
-    'Pu2019': 'https://doi.org/10.1186/s13045-019-0761-2',
-  };
-
-  const getBadgeTooltip = (badge) => {
-    if (BADGE_TOOLTIPS[badge]) return BADGE_TOOLTIPS[badge];
-    const lower = badge.toLowerCase();
-    if (lower.includes('partner')) return `Translocation partner with immunoglobulin locus (${badge})`;
-    if (lower.startsWith('t(')) return `Cytogenetic translocation event: ${badge}`;
-    return badge;
-  };
-
-  const renderBadge = (badge, key, urlOverride) => {
-    const tooltip = getBadgeTooltip(badge);
-    const link = urlOverride || BADGE_LINKS[badge];
-    const className = `driver-mini-badge ${getBadgeClass(badge)}`;
-
-    if (link) {
+  const renderBadge = (badge, key, url, tooltip) => {
+    const className = `driver-mini-badge ${badgeClass(badge)}`;
+    const title = tooltip || badgeTooltip(badge);
+    if (url) {
       return (
-        <a key={key} className={className} title={tooltip}
-          href={link} target="_blank" rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}>
+        <a key={key} className={className} title={title} href={url} target="_blank" rel="noopener noreferrer"
+          role="menuitem" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
           {badge}
         </a>
       );
     }
-    return <span key={key} className={className} title={tooltip}>{badge}</span>;
+    return <span key={key} className={className} title={title}>{badge}</span>;
   };
+
+  const lymphgenText = (lg) => {
+    if (lg.c === 'lit') return { call: lg.s, source: lg.src };
+    if (lg.c === 'lg2') return { call: lg.s, source: `LymphGen 2.0, confidence ${lg.p?.toFixed(2)}` };
+    if (lg.c === 'tlg') return { call: null, source: 'no genetic call' };
+    return { call: lg.s, source: `heuristic${lg.d?.length ? `: ${lg.d.join(', ')}` : ''}` };
+  };
+
+  const geneExternalLinks = (gene) => (
+    <>
+      <Divider />
+      <Header>External links</Header>
+      <MenuLink onClose={closeContextMenu} href={`https://www.ncbi.nlm.nih.gov/gene/?term=${enc(gene)}`} label="NCBI Gene" />
+      <MenuLink onClose={closeContextMenu} href={`https://www.genecards.org/cgi-bin/carddisp.pl?gene=${enc(gene)}`} label="GeneCards" />
+      <MenuLink onClose={closeContextMenu} href={`https://www.oncokb.org/gene/${enc(gene)}`} label="OncoKB" />
+      <MenuLink onClose={closeContextMenu} href={`https://civicdb.org/genes/${enc(gene)}/summary`} label="CIViC" />
+      <MenuLink onClose={closeContextMenu} href={`https://www.cbioportal.org/results/mutations?gene_list=${enc(gene)}&cancer_study_list=dlbc_tcga`} label="cBioPortal (TCGA DLBCL)" />
+      <MenuLink onClose={closeContextMenu} href={`https://depmap.org/portal/gene/${enc(gene)}`} label="DepMap gene page" />
+    </>
+  );
 
   const renderGeneMenu = () => {
     const gene = data?.gene;
     if (!gene) return null;
     const isHighlighted = highlightedGene === gene;
-
+    const isSorted = sortBy === 'gene' && sortGene === gene;
     return (
       <>
-        <button className={`context-menu-item ${isHighlighted ? 'active' : ''}`}
-          onClick={() => handleAction(() => toggleHighlightGene(gene))}>
-          <span className="item-icon">{isHighlighted ? '✓' : '―'}</span>
-          <span className="item-label">{isHighlighted ? 'Remove highlight' : 'Highlight row'}</span>
-        </button>
-        <button className="context-menu-item"
-          onClick={() => handleAction(() => setSorting('gene', gene, 'desc'))}>
-          <span className="item-icon">↕</span>
-          <span className="item-label">Sort by {gene}</span>
-        </button>
-        <button className="context-menu-item danger"
-          onClick={() => handleAction(() => removeGene(gene))}>
-          <span className="item-icon">×</span>
-          <span className="item-label">Remove gene</span>
-        </button>
-        <div className="context-menu-divider" />
-        <div className="context-menu-header">External Links</div>
-        <a className="context-menu-item external-link"
-          href={`https://www.ncbi.nlm.nih.gov/gene/?term=${gene}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">NCBI Gene</span>
-        </a>
-        <a className="context-menu-item external-link"
-          href={`https://www.genecards.org/cgi-bin/carddisp.pl?gene=${gene}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">GeneCards</span>
-        </a>
-        <a className="context-menu-item external-link"
-          href={`https://www.oncokb.org/gene/${gene}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">OncoKB</span>
-        </a>
-        <a className="context-menu-item external-link"
-          href={`https://civicdb.org/genes/${gene}/summary`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">CIViC</span>
-        </a>
-        <a className="context-menu-item external-link"
-          href={`https://www.cbioportal.org/results/mutations?gene_list=${gene}&cancer_study_list=dlbc_tcga`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">cBioPortal</span>
-        </a>
+        <Header style={{ fontSize: '13px', fontWeight: 700 }}>{gene}</Header>
+        {isSorted
+          ? <MenuItem run={handleAction} onSelect={() => setSorting('subtype', null, 'asc')} icon="↕" label="Clear sort (back to subtype)" />
+          : <MenuItem run={handleAction} onSelect={() => setSorting('gene', gene, 'desc')} icon="↕" label={`Sort by ${gene} (altered first)`} />}
+        <MenuItem run={handleAction} onSelect={() => toggleHighlightGene(gene)} icon={isHighlighted ? '✓' : '―'}
+          label={isHighlighted ? 'Remove highlight' : 'Highlight row'} active={isHighlighted} />
+        <MenuItem run={handleAction} onSelect={() => removeGene(gene)} icon="×" label="Remove gene" className="danger" />
+        {geneExternalLinks(gene)}
       </>
     );
   };
@@ -232,80 +242,61 @@ function ContextMenu() {
     if (!cellLineId) return null;
     const isHighlighted = highlightedCellLine === cellLineId;
     const subtype = cellLineRecord?.subtype || '';
-    const subtypeFullName = SUBTYPE_LABELS[subtype] || subtype;
+    const lg = getLymphgenSubtype(cellLineId);
+    const freezer = FREEZER_INVENTORY[cellLineName];
+    const sameDonor = (cellLineRecord?.sameDonorAs || []).map(id => cellLines.find(cl => cl.id === id)?.name || id);
+    const inDepMap = cellLineRecord?.inDepMap !== false && isDepMapId(cellLineId);
 
     return (
       <>
-        <div className="context-menu-header" style={{ fontSize: '13px', fontWeight: 700 }}>
-          {cellLineName || cellLineId}
-        </div>
-        <div className="context-menu-header" style={{ fontSize: '10px', opacity: 0.7, marginTop: '-4px' }}>
-          {subtype}{subtypeFullName ? ` — ${subtypeFullName}` : ''}
-        </div>
-        {FREEZER_INVENTORY[cellLineName] && (
-          <div className="context-menu-freezer">
-            <span className="freezer-label">In Kline Lab -80C</span>
-            {FREEZER_INVENTORY[cellLineName].map((entry, idx) => (
+        <Header style={{ fontSize: '13px', fontWeight: 700 }}>{cellLineName || cellLineId}</Header>
+        <Header style={{ fontSize: '11px', marginTop: '-4px' }}>
+          {subtype}{SUBTYPE_LABELS[subtype] ? ` — ${SUBTYPE_LABELS[subtype]}` : ''}
+          {cellLineRecord?.who5 ? ` · ${cellLineRecord.who5}` : ''}
+        </Header>
+        {freezer && (
+          <div className="context-menu-freezer" role="presentation">
+            <span className="freezer-label">In Kline Lab −80 °C</span>
+            {freezer.map((entry, idx) => (
               <span key={idx} className="freezer-entry">
-                <span className="freezer-cap-dot" style={{ backgroundColor: entry.color }} />
+                <span className="freezer-cap-dot" style={{ backgroundColor: entry.color }} aria-hidden="true" />
                 {entry.label}
               </span>
             ))}
           </div>
         )}
-        {(() => {
-          const lgData = getLymphgenSubtype(cellLineId);
-          if (!lgData) return null;
-          let source;
-          if (lgData.c === 'lit') source = lgData.src;
-          else if (lgData.c === 'lg2') source = `LymphGen 2.0, p=${lgData.p?.toFixed(2)}`;
-          else if (lgData.c === 'tlg') source = `tLymphGen, p=${lgData.tlp?.toFixed(2)}`;
-          else {
-            source = 'heuristic';
-            if (lgData.d && lgData.d.length > 0) {
-              source += `: ${lgData.d.join(', ')}`;
-            }
-          }
-          if (lgData.d && lgData.d.length > 0 && lgData.c === 'lg2') {
-            source += ` + ${lgData.d.join(', ')}`;
-          }
+        {lg && (() => {
+          const { call, source } = lymphgenText(lg);
           return (
-            <div className="context-menu-lymphgen">
+            <div className="context-menu-lymphgen" role="presentation">
               <span className="lymphgen-label">LymphGen</span>
-              <span className="lymphgen-subtype">{lgData.s}</span>
+              {call && <span className="lymphgen-subtype">{call}</span>}
               <span className="lymphgen-source">({source})</span>
-              {lgData.tl && lgData.c !== 'tlg' && (
-                <span className="lymphgen-source" style={{ marginLeft: 4, color: '#6366f1' }}>
-                  tLG: {lgData.tl} ({lgData.tlp?.toFixed(2)})
+              {lg.tl && (
+                <span className="lymphgen-source tlg" title="tLymphGen: expression-based, pre-publication version of LymphGen-Sig (Tumuluru et al., J Clin Oncol 2026). Chance score = 0.25.">
+                  tLymphGen: {lg.tl} (score {lg.tlp?.toFixed(2)}; chance 0.25)
                 </span>
               )}
             </div>
           );
         })()}
-        <div className="context-menu-divider" />
-        <button className={`context-menu-item ${isHighlighted ? 'active' : ''}`}
-          onClick={() => handleAction(() => toggleHighlightCellLine(cellLineId))}>
-          <span className="item-icon">{isHighlighted ? '✓' : '|'}</span>
-          <span className="item-label">{isHighlighted ? 'Remove highlight' : 'Highlight column'}</span>
-        </button>
-        <button className="context-menu-item danger"
-          onClick={() => handleAction(() => hideCellLine(cellLineId))}>
-          <span className="item-icon">⊘</span>
-          <span className="item-label">Hide cell line</span>
-        </button>
+        <Divider />
+        <MenuItem run={handleAction} onSelect={() => toggleHighlightCellLine(cellLineId)} icon={isHighlighted ? '✓' : '|'}
+          label={isHighlighted ? 'Remove highlight' : 'Highlight column'} active={isHighlighted} />
+        <MenuItem run={handleAction} onSelect={() => hideCellLine(cellLineId)} icon="⊘" label="Hide cell line" className="danger" />
         {fusions.length > 0 && (
           <>
-            <div className="context-menu-divider" />
-            <div className="context-menu-header">Fusions / Translocations</div>
+            <Divider />
+            <Header>Fusions / translocations</Header>
             {fusions.slice(0, 6).map((fu, i) => (
-              <div key={`fu-${i}`} className="driver-item">
+              <div key={`fu-${i}`} className="driver-item" role="presentation">
                 <span className="driver-gene">{fu.gene}</span>
                 <div className="driver-badges">
                   {fu.badges.map((badge, bi) => {
-                    // Use cell-line-specific URL for source badges
-                    const isSourceBadge = badge === fu.curatedSource || badge === 'RNA-seq';
-                    const urlOverride = isSourceBadge && fu.curatedUrl ? fu.curatedUrl : undefined;
-                    return renderBadge(badge, bi, urlOverride);
+                    const isSource = badge === fu.sourceLabel;
+                    if (isSource && fu.source === 'curated') return renderBadge(badge, bi, fu.sourceUrl, fu.sourceTooltip);
+                    if (isSource) return renderBadge(badge, bi, depmapCellLineUrl(cellLineId));
+                    return renderBadge(badge, bi);
                   })}
                 </div>
               </div>
@@ -314,10 +305,10 @@ function ContextMenu() {
         )}
         {drivers.length > 0 && (
           <>
-            <div className="context-menu-divider" />
-            <div className="context-menu-header">Potential Drivers</div>
+            <Divider />
+            <Header>Potential drivers</Header>
             {drivers.slice(0, 8).map((d, i) => (
-              <div key={`dr-${i}`} className="driver-item">
+              <div key={`dr-${i}`} className="driver-item" role="presentation">
                 <span className="driver-gene">{d.gene}</span>
                 <div className="driver-badges">
                   {d.badges.map((badge, bi) => renderBadge(badge, bi))}
@@ -328,54 +319,25 @@ function ContextMenu() {
         )}
         {cellLineRecord?.notes && (
           <>
-            <div className="context-menu-divider" />
-            <div className="context-menu-note">{cellLineRecord.notes}</div>
+            <Divider />
+            <div className="context-menu-note" role="presentation">{cellLineRecord.notes}</div>
           </>
         )}
-        <div className="context-menu-divider" />
-        <div className="context-menu-header">External Links</div>
-        <a className="context-menu-item external-link"
-          href={`https://depmap.org/portal/cell_line/${cellLineId}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">DepMap</span>
-        </a>
-        {cellLineRecord?.cellosaurusUrl ? (
-          <a className="context-menu-item external-link"
-            href={cellLineRecord.cellosaurusUrl}
-            target="_blank" rel="noopener noreferrer"
-            onClick={closeContextMenu}>
-            <span className="item-icon">↗</span>
-            <span className="item-label">Cellosaurus ({cellLineRecord.cellosaurusId})</span>
-          </a>
-        ) : (
-          <a className="context-menu-item external-link"
-            href={`https://www.cellosaurus.org/search?input=${encodeURIComponent(cellLineName || cellLineId)}`}
-            target="_blank" rel="noopener noreferrer"
-            onClick={closeContextMenu}>
-            <span className="item-icon">↗</span>
-            <span className="item-label">Cellosaurus (search)</span>
-          </a>
+        {sameDonor.length > 0 && (
+          <div className="context-menu-note" role="presentation">
+            Same donor as {sameDonor.join(', ')}: not an independent model.
+          </div>
         )}
-        {cellLineRecord?.dsmzUrl && (
-          <a className="context-menu-item external-link"
-            href={cellLineRecord.dsmzUrl}
-            target="_blank" rel="noopener noreferrer"
-            onClick={closeContextMenu}>
-            <span className="item-icon">↗</span>
-            <span className="item-label">DSMZ ({cellLineRecord.dsmzId})</span>
-          </a>
-        )}
-        {cellLineRecord?.atccUrl && (
-          <a className="context-menu-item external-link"
-            href={cellLineRecord.atccUrl}
-            target="_blank" rel="noopener noreferrer"
-            onClick={closeContextMenu}>
-            <span className="item-icon">↗</span>
-            <span className="item-label">ATCC ({cellLineRecord.atccId})</span>
-          </a>
-        )}
+        <Divider />
+        <Header>External links</Header>
+        {inDepMap
+          ? <MenuLink onClose={closeContextMenu} href={depmapCellLineUrl(cellLineId)} label="DepMap" />
+          : <div className="context-menu-note" role="presentation">Not a DepMap model (placeholder id {cellLineId}).</div>}
+        {cellLineRecord?.cellosaurusUrl
+          ? <MenuLink onClose={closeContextMenu} href={cellLineRecord.cellosaurusUrl} label={`Cellosaurus (${cellLineRecord.cellosaurusId})`} />
+          : <MenuLink onClose={closeContextMenu} href={cellosaurusSearchUrl(cellLineName || cellLineId)} label="Cellosaurus (search)" />}
+        {cellLineRecord?.dsmzUrl && <MenuLink onClose={closeContextMenu} href={cellLineRecord.dsmzUrl} label={`DSMZ (${cellLineRecord.dsmzId})`} />}
+        {cellLineRecord?.atccUrl && <MenuLink onClose={closeContextMenu} href={cellLineRecord.atccUrl} label={`ATCC (${cellLineRecord.atccId})`} />}
       </>
     );
   };
@@ -383,50 +345,45 @@ function ContextMenu() {
   const renderCellMenu = () => {
     const { gene, cellLineId, cellLineName } = data || {};
     if (!gene || !cellLineId) return null;
-    const isGeneHighlighted = highlightedGene === gene;
-    const isCellLineHighlighted = highlightedCellLine === cellLineId;
-    const isCrosshair = isGeneHighlighted && isCellLineHighlighted;
-
+    const isCrosshair = highlightedGene === gene && highlightedCellLine === cellLineId;
+    const isSorted = sortBy === 'gene' && sortGene === gene;
     return (
       <>
-        <button className={`context-menu-item ${isCrosshair ? 'active' : ''}`}
-          onClick={() => handleAction(() => highlightCrosshair(gene, cellLineId))}>
-          <span className="item-icon">+</span>
-          <span className="item-label">{isCrosshair ? 'Remove crosshair' : 'Highlight row + column'}</span>
-        </button>
-        <button className="context-menu-item"
-          onClick={() => handleAction(() => openCellDetail(cellLineId, gene))}>
-          <span className="item-icon">⊞</span>
-          <span className="item-label">View details</span>
-        </button>
-        <div className="context-menu-divider" />
-        <div className="context-menu-header">External Links</div>
-        <a className="context-menu-item external-link"
-          href={`https://www.oncokb.org/gene/${gene}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">OncoKB — {gene}</span>
-        </a>
-        <a className="context-menu-item external-link"
-          href={`https://depmap.org/portal/cell_line/${cellLineId}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={closeContextMenu}>
-          <span className="item-icon">↗</span>
-          <span className="item-label">DepMap — {cellLineName || cellLineId}</span>
-        </a>
+        <Header style={{ fontSize: '13px', fontWeight: 700 }}>{gene} · {cellLineName || cellLineId}</Header>
+        <MenuItem run={handleAction} onSelect={() => openCellDetail(cellLineId, gene)} icon="⊞" label="View details" />
+        {isSorted
+          ? <MenuItem run={handleAction} onSelect={() => setSorting('subtype', null, 'asc')} icon="↕" label="Clear sort (back to subtype)" />
+          : <MenuItem run={handleAction} onSelect={() => setSorting('gene', gene, 'desc')} icon="↕" label={`Sort lines by ${gene}`} />}
+        <MenuItem run={handleAction} onSelect={() => highlightCrosshair(gene, cellLineId)} icon="+"
+          label={isCrosshair ? 'Remove crosshair' : 'Highlight row + column'} active={isCrosshair} />
+        <Divider />
+        <Header>External links</Header>
+        <MenuLink onClose={closeContextMenu} href={`https://www.oncokb.org/gene/${enc(gene)}`} label={`OncoKB — ${gene}`} />
+        <MenuLink onClose={closeContextMenu} href={depmapCellLineUrl(cellLineId)} label={`DepMap — ${cellLineName || cellLineId}`} />
       </>
     );
   };
 
+  const label = type === 'gene' ? `Actions for ${data?.gene}`
+    : type === 'cellLine' ? `Actions for ${data?.cellLineName || data?.cellLineId}`
+      : `Actions for ${data?.gene} in ${data?.cellLineName || data?.cellLineId}`;
+
   const menuContent = (
-    <div className="context-menu-overlay">
+    <div
+      className="context-menu-overlay"
+      onClick={closeContextMenu}
+      onContextMenu={(e) => { e.preventDefault(); closeContextMenu(); }}
+    >
       <div
         ref={menuRef}
         className="context-menu"
+        role="menu"
+        aria-label={label}
         style={{ left: contextMenu.x, top: contextMenu.y }}
+        onClick={(e) => e.stopPropagation()}
+        onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); }}
       >
-        <button className="context-menu-close" onClick={closeContextMenu}>×</button>
+        <button type="button" className="context-menu-close" onClick={closeContextMenu} aria-label="Close menu" tabIndex={-1}>×</button>
         {type === 'gene' && renderGeneMenu()}
         {type === 'cellLine' && renderCellLineMenu()}
         {type === 'cell' && renderCellMenu()}

@@ -1,55 +1,48 @@
 import React, { useMemo } from 'react';
 import { useData } from '../../context/DataContext';
 import { useFilter } from '../../context/FilterContext';
+import useVisibleLines, { activeOverlay } from '../../hooks/useVisibleLines';
 import FREEZER_INVENTORY from '../../data/freezerInventory';
+import { SUBTYPE_SHORT, OVERLAY_INFO } from '../Oncoprint/oncoprintTheme';
 import './FilterPanel.css';
 
-const SUBTYPES = [
-  { id: 'DLBCL_GCB', label: 'DLBCL GCB', color: '#3b82f6' },
-  { id: 'DLBCL_ABC', label: 'DLBCL ABC', color: '#ef4444' },
-  { id: 'PMBL', label: 'PMBL', color: '#f472b6' },
-  { id: 'Burkitt', label: 'Burkitt', color: '#a855f7' },
-  { id: 'MCL', label: 'MCL', color: '#22c55e' },
-  { id: 'CLL', label: 'CLL', color: '#eab308' },
-  { id: 'PEL', label: 'PEL', color: '#14b8a6' },
-  { id: 'FL', label: 'FL', color: '#f97316' },
-  { id: 'MZL', label: 'MZL', color: '#06b6d4' },
-  { id: 'Contaminated', label: 'Contaminated', color: '#991b1b' },
-  { id: 'Other', label: 'Other', color: '#6b7280' }
-];
-
 function FilterPanel() {
-  const { cellLines } = useData();
-  const { selectedSubtypes, toggleSubtype, clearSubtypeFilter, hiddenCellLines, showAllCellLines, filterFreezerOnly, toggleFreezerOnly } = useFilter();
+  const { cellLines, genes } = useData();
+  const filter = useFilter();
+  const { selectedSubtypes, toggleSubtype, clearSubtypeFilter, hiddenCellLines, showAllCellLines,
+    filterFreezerOnly, toggleFreezerOnly, selectedDrug } = filter;
+  const overlay = activeOverlay(filter);
+  const visible = useVisibleLines();
 
-  // Count cell lines per subtype
   const subtypeCounts = useMemo(() => {
     const counts = {};
-    cellLines.forEach(cl => {
-      counts[cl.subtype] = (counts[cl.subtype] || 0) + 1;
-    });
+    cellLines.forEach(cl => { counts[cl.subtype] = (counts[cl.subtype] || 0) + 1; });
     return counts;
   }, [cellLines]);
 
-  // Filter subtypes to only show those with cell lines
-  const availableSubtypes = useMemo(() => {
-    return SUBTYPES.filter(st => subtypeCounts[st.id] > 0);
-  }, [subtypeCounts]);
+  // Subtypes and colours come from genes.json, in its order
+  const availableSubtypes = useMemo(
+    () => Object.entries(genes.subtypeColors || {})
+      .filter(([id]) => subtypeCounts[id] > 0)
+      .map(([id, color]) => ({ id, color, label: SUBTYPE_SHORT[id] || id.replace('_', ' ') })),
+    [genes, subtypeCounts]
+  );
 
-  const filteredCount = useMemo(() => {
-    if (selectedSubtypes.length === 0) return cellLines.length;
-    return cellLines.filter(cl => selectedSubtypes.includes(cl.subtype)).length;
-  }, [cellLines, selectedSubtypes]);
+  const freezerCount = useMemo(() => cellLines.filter(cl => FREEZER_INVENTORY[cl.name]).length, [cellLines]);
 
-  const freezerCount = useMemo(() => {
-    return cellLines.filter(cl => FREEZER_INVENTORY[cl.name]).length;
-  }, [cellLines]);
+  // Explain every filter that is shrinking the grid
+  const reasons = [];
+  if (selectedSubtypes.length) reasons.push(`${selectedSubtypes.length} subtype${selectedSubtypes.length > 1 ? 's' : ''}`);
+  if (filterFreezerOnly) reasons.push('freezer only');
+  if (hiddenCellLines.size) reasons.push(`${hiddenCellLines.size} hidden`);
+  if (overlay && !(overlay === 'drug' && !selectedDrug)) reasons.push(`${OVERLAY_INFO[overlay].label} screened only`);
 
   return (
     <div className="control-section filter-panel">
-      <h3>Filter by Subtype</h3>
+      <h3>Filter Cell Lines</h3>
 
-      <div className="filter-options">
+      <fieldset className="filter-options">
+        <legend className="visually-hidden">Subtypes</legend>
         {availableSubtypes.map(subtype => (
           <label key={subtype.id} className="filter-option">
             <input
@@ -57,51 +50,31 @@ function FilterPanel() {
               checked={selectedSubtypes.includes(subtype.id)}
               onChange={() => toggleSubtype(subtype.id)}
             />
-            <span
-              className="color-indicator"
-              style={{ backgroundColor: subtype.color }}
-            />
+            <span className="color-indicator" style={{ backgroundColor: subtype.color }} aria-hidden="true" />
             <span className="label">{subtype.label}</span>
             <span className="count">({subtypeCounts[subtype.id]})</span>
           </label>
         ))}
-      </div>
-
-      <div className="filter-summary">
-        <span>{filteredCount} / {cellLines.length} cell lines</span>
-        {selectedSubtypes.length > 0 && (
-          <button
-            className="btn btn-small btn-secondary"
-            onClick={clearSubtypeFilter}
-          >
-            Clear
-          </button>
-        )}
-      </div>
+      </fieldset>
 
       <label className="filter-option freezer-filter">
-        <input
-          type="checkbox"
-          checked={filterFreezerOnly}
-          onChange={toggleFreezerOnly}
-        />
-        <span
-          className="color-indicator"
-          style={{ backgroundColor: '#60a5fa' }}
-        />
-        <span className="label">Kline Lab -80C only</span>
+        <input type="checkbox" checked={filterFreezerOnly} onChange={toggleFreezerOnly} />
+        <span className="freezer-k" aria-hidden="true">k</span>
+        <span className="label">Kline Lab −80 °C only</span>
         <span className="count">({freezerCount})</span>
       </label>
+
+      <div className="filter-summary" role="status">
+        <span><strong>{visible.length}</strong> / {cellLines.length} cell lines shown{reasons.length ? ` (${reasons.join(', ')})` : ''}</span>
+        {selectedSubtypes.length > 0 && (
+          <button className="btn btn-small btn-secondary" onClick={clearSubtypeFilter}>Clear subtypes</button>
+        )}
+      </div>
 
       {hiddenCellLines.size > 0 && (
         <div className="hidden-cell-lines-indicator">
           <span>{hiddenCellLines.size} cell line{hiddenCellLines.size > 1 ? 's' : ''} hidden</span>
-          <button
-            className="btn btn-small btn-secondary"
-            onClick={showAllCellLines}
-          >
-            Show all
-          </button>
+          <button className="btn btn-small btn-secondary" onClick={showAllCellLines}>Show all</button>
         </div>
       )}
     </div>

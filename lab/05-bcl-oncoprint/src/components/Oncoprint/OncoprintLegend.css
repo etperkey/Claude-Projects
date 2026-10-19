@@ -1,33 +1,43 @@
 .oncoprint-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  padding: 14px 18px;
+  gap: 10px 26px;
+  padding: 10px 14px;
   background: var(--bg-secondary);
   border-radius: 10px;
   margin-bottom: 16px;
   border: 1px solid var(--border-color);
 }
 
+.legend-section {
+  max-width: 560px;
+}
+
 .legend-section h4 {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
 }
 
 .legend-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 4px 12px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+}
+
+.legend-item-col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
 }
 
 .legend-color {
@@ -35,12 +45,17 @@
   height: 12px;
   border-radius: 3px;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
 }
 
 .legend-label {
   font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.legend-muted {
   color: var(--text-secondary);
+  font-style: italic;
 }
 
 .legend-swatch {
@@ -48,9 +63,57 @@
   vertical-align: middle;
 }
 
+.legend-gradient-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 150px;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
 .legend-drug-info {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-bottom: 6px;
   font-style: italic;
+}
+
+.legend-caveat {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.legend-overlay {
+  padding-right: 18px;
+  border-right: 1px solid var(--border-color);
+}
+
+.legend-notes {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-notes summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--link-color);
+  width: max-content;
+}
+
+.legend-notes ul {
+  margin: 6px 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
+  max-width: 1000px;
+}
+
+.legend-notes strong {
+  color: var(--text-primary);
 }

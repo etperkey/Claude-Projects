@@ -4,26 +4,29 @@ import { useFilter } from '../../context/FilterContext';
 import './DrugSelector.css';
 
 function DrugSelector() {
-  const { getDrugList } = useData();
+  const { getDrugList, overlayStatus } = useData();
   const { selectedDrug, selectDrug } = useFilter();
   const [searchTerm, setSearchTerm] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
 
+  const status = overlayStatus.drug;
   const drugList = getDrugList();
 
-  // Close dropdown when clicking outside
+  // Close on outside click or Escape
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setIsOpen(false);
-      }
+    const onDown = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) setIsOpen(false);
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const onKey = (e) => { if (e.key === 'Escape') setIsOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
-  // Filter and group drugs by MOA
   const filteredDrugs = useMemo(() => {
     const term = searchTerm.toLowerCase();
     if (!term) return drugList;
@@ -34,18 +37,16 @@ function DrugSelector() {
     );
   }, [drugList, searchTerm]);
 
-  // Group by MOA for display
+  // Group by mechanism of action; unannotated compounds last
   const groupedDrugs = useMemo(() => {
     const groups = {};
     filteredDrugs.forEach(d => {
-      const moa = d.m || 'Other';
-      if (!groups[moa]) groups[moa] = [];
-      groups[moa].push(d);
+      const moa = d.m || 'No mechanism annotated';
+      (groups[moa] = groups[moa] || []).push(d);
     });
-    // Sort groups by name, putting "Other" last
     return Object.entries(groups).sort(([a], [b]) => {
-      if (a === 'Other') return 1;
-      if (b === 'Other') return -1;
+      if (a === 'No mechanism annotated') return 1;
+      if (b === 'No mechanism annotated') return -1;
       return a.localeCompare(b);
     });
   }, [filteredDrugs]);
@@ -56,51 +57,66 @@ function DrugSelector() {
     setSearchTerm('');
   };
 
+  if (status !== 'ready') {
+    return (
+      <div className="drug-selector" role="status">
+        <div className="drug-selector-trigger drug-loading">
+          {status === 'error' ? 'Drug data failed to load' : 'Loading drug list…'}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="drug-selector" ref={containerRef}>
-      <div
+      <button
+        type="button"
         className="drug-selector-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
-        {selectedDrug ? (
-          <span className="selected-drug-name">{selectedDrug.n}</span>
-        ) : (
-          <span className="drug-placeholder">Select a drug...</span>
-        )}
-        <span className="drug-arrow">{isOpen ? '\u25B2' : '\u25BC'}</span>
-      </div>
+        {selectedDrug
+          ? <span className="selected-drug-name">{selectedDrug.n}</span>
+          : <span className="drug-placeholder">Select a drug…</span>}
+        <span className="drug-arrow" aria-hidden="true">{isOpen ? '▲' : '▼'}</span>
+      </button>
 
       {isOpen && (
         <div className="drug-dropdown">
           <input
-            type="text"
+            type="search"
             className="drug-search"
-            placeholder="Search drugs, targets, MOA..."
+            aria-label="Search drugs by name, target or mechanism"
+            placeholder="Search drugs, targets, MOA…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             autoFocus
           />
-          <div className="drug-list">
+          <div className="drug-list" role="listbox" aria-label="Drugs">
             {groupedDrugs.length === 0 && (
               <div className="drug-no-results">No drugs match "{searchTerm}"</div>
             )}
             {groupedDrugs.map(([moa, drugs]) => (
-              <div key={moa} className="drug-group">
+              <div key={moa} className="drug-group" role="group" aria-label={moa}>
                 <div className="drug-group-header">{moa}</div>
                 {drugs.map(drug => (
-                  <div
+                  <button
+                    type="button"
                     key={drug.i}
+                    role="option"
+                    aria-selected={selectedDrug?.i === drug.i}
                     className={`drug-item ${selectedDrug?.i === drug.i ? 'active' : ''}`}
                     onClick={() => handleSelect(drug)}
                   >
                     <span className="drug-name">{drug.n}</span>
                     {drug.t && <span className="drug-target">{drug.t}</span>}
-                  </div>
+                  </button>
                 ))}
               </div>
             ))}
           </div>
-          <div className="drug-count">{filteredDrugs.length} drugs</div>
+          <div className="drug-count">{filteredDrugs.length} compounds · log2 fold-change at 2.5 µM</div>
         </div>
       )}
     </div>

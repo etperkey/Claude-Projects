@@ -1,0 +1,370 @@
+{
+  "geneTargets": {
+    "AKT1": [
+      {
+        "n": "API-1",
+        "m": "AKT INHIBITOR",
+        "i": 113
+      },
+      {
+        "n": "GSK2110183",
+        "m": "AKT INHIBITOR",
+        "i": 625
+      }
+    ],
+    "AKT2": [
+      {
+        "n": "API-1",
+        "m": "AKT INHIBITOR",
+        "i": 113
+      },
+      {
+        "n": "GSK2110183",
+        "m": "AKT INHIBITOR",
+        "i": 625
+      }
+    ],
+    "BIRC3": [
+      {
+        "n": "AZD5582",
+        "m": "XIAP INHIBITOR",
+        "i": 183
+      },
+      {
+        "n": "SM-164",
+        "m": "XIAP INHIBITOR",
+        "i": 1269
+      }
+    ],
+    "BRD4": [
+      {
+        "n": "ARV-825",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 127
+      },
+      {
+        "n": "OXF-BD-02",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 1012
+      },
+      {
+        "n": "XD-14",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 1485
+      }
+    ],
+    "BTK": [
+      {
+        "n": "ONO-4059",
+        "m": "BRUTON'S TYROSINE KINASE (BTK) INHIBITOR",
+        "i": 1000
+      },
+      {
+        "n": "PCI-29732",
+        "m": "BRUTON'S TYROSINE KINASE (BTK) INHIBITOR",
+        "i": 1033
+      },
+      {
+        "n": "ZANUBRUTINIB",
+        "m": "BRUTON'S TYROSINE KINASE (BTK) INHIBITOR",
+        "i": 1500
+      }
+    ],
+    "CDC42": [
+      {
+        "n": "CASIN",
+        "m": "GTPASE INHIBITOR",
+        "i": 301
+      },
+      {
+        "n": "ML141",
+        "m": "GTPASE INHIBITOR",
+        "i": 892
+      }
+    ],
+    "CDK4": [
+      {
+        "n": "ON123300",
+        "m": "CDK INHIBITOR",
+        "i": 999
+      },
+      {
+        "n": "SU9516",
+        "m": "CDK INHIBITOR",
+        "i": 1307
+      }
+    ],
+    "CREBBP": [
+      {
+        "n": "I-CBP-112",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 674
+      }
+    ],
+    "CXCR4": [
+      {
+        "n": "AMD-3465",
+        "m": "CC CHEMOKINE RECEPTOR ANTAGONIST",
+        "i": 90
+      },
+      {
+        "n": "IT1T",
+        "m": "CC CHEMOKINE RECEPTOR ANTAGONIST",
+        "i": 719
+      }
+    ],
+    "EP300": [
+      {
+        "n": "I-CBP-112",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 674
+      }
+    ],
+    "EZH2": [
+      {
+        "n": "CPI-1205",
+        "m": "EZH2 INHIBITOR",
+        "i": 379
+      },
+      {
+        "n": "CPI-169",
+        "m": "HISTONE LYSINE METHYLTRANSFERASE INHIBITOR",
+        "i": 380
+      },
+      {
+        "n": "EI1",
+        "m": "HISTONE LYSINE METHYLTRANSFERASE INHIBITOR",
+        "i": 482
+      }
+    ],
+    "GLI2": [
+      {
+        "n": "GANT-61",
+        "m": "GLI ANTAGONIST",
+        "i": 590
+      }
+    ],
+    "HDAC1": [
+      {
+        "n": "MERCK60",
+        "m": "HDAC INHIBITOR",
+        "i": 846
+      },
+      {
+        "n": "SBHA",
+        "m": "HDAC INHIBITOR",
+        "i": 1230
+      },
+      {
+        "n": "TC-H-106",
+        "m": "HDAC INHIBITOR",
+        "i": 1344
+      },
+      {
+        "n": "UF-010",
+        "m": "HDAC INHIBITOR",
+        "i": 1430
+      }
+    ],
+    "HDAC2": [
+      {
+        "n": "MC1568",
+        "m": "HDAC INHIBITOR",
+        "i": 836
+      },
+      {
+        "n": "MERCK60",
+        "m": "HDAC INHIBITOR",
+        "i": 846
+      },
+      {
+        "n": "TC-H-106",
+        "m": "HDAC INHIBITOR",
+        "i": 1344
+      },
+      {
+        "n": "UF-010",
+        "m": "HDAC INHIBITOR",
+        "i": 1430
+      }
+    ],
+    "IKBKB": [
+      {
+        "n": "AZD3264",
+        "m": "IKK INHIBITOR",
+        "i": 176
+      }
+    ],
+    "IRAK4": [
+      {
+        "n": "AS-2444697",
+        "m": "INTERLEUKIN INHIBITOR",
+        "i": 128
+      }
+    ],
+    "JAK1": [
+      {
+        "n": "ZM-39923",
+        "m": "JAK INHIBITOR",
+        "i": 1509
+      }
+    ],
+    "JAK3": [
+      {
+        "n": "TCS-21311",
+        "m": "JAK INHIBITOR",
+        "i": 1352
+      },
+      {
+        "n": "ZM-39923",
+        "m": "JAK INHIBITOR",
+        "i": 1509
+      }
+    ],
+    "MTOR": [
+      {
+        "n": "CC-223",
+        "m": "MTOR INHIBITOR",
+        "i": 307
+      },
+      {
+        "n": "WYE-687",
+        "m": "MTOR INHIBITOR",
+        "i": 1484
+      }
+    ],
+    "NFKB1": [
+      {
+        "n": "SP-100030",
+        "m": "NFKB PATHWAY INHIBITOR",
+        "i": 1284
+      }
+    ],
+    "PBRM1": [
+      {
+        "n": "PFI-3",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 1081
+      }
+    ],
+    "PIK3CA": [
+      {
+        "n": "WORTMANNIN",
+        "m": "PI3K INHIBITOR",
+        "i": 1482
+      }
+    ],
+    "PIK3CD": [
+      {
+        "n": "PARSACLISIB",
+        "m": "PI3K INHIBITOR",
+        "i": 1027
+      },
+      {
+        "n": "WORTMANNIN",
+        "m": "PI3K INHIBITOR",
+        "i": 1482
+      }
+    ],
+    "PIK3R1": [
+      {
+        "n": "WORTMANNIN",
+        "m": "PI3K INHIBITOR",
+        "i": 1482
+      }
+    ],
+    "PIM1": [
+      {
+        "n": "AMMONIUM-PERFLUOROCAPRYLATE",
+        "m": "PIM KINASE INHIBITOR",
+        "i": 101
+      },
+      {
+        "n": "GF109203X",
+        "m": "PKC INHIBITOR",
+        "i": 602
+      },
+      {
+        "n": "PIM-1-INHIBITOR-2",
+        "m": "PIM KINASE INHIBITOR",
+        "i": 1092
+      }
+    ],
+    "PTPN1": [
+      {
+        "n": "C11-ACETATE",
+        "m": "",
+        "i": 284
+      }
+    ],
+    "RELA": [
+      {
+        "n": "NFKB-ACTIVATION-INHIBITOR-II",
+        "m": "NFKB PATHWAY INHIBITOR",
+        "i": 948
+      }
+    ],
+    "S1PR1": [
+      {
+        "n": "RP-001",
+        "m": "SPHINGOSINE 1-PHOSPHATE RECEPTOR AGONIST",
+        "i": 1192
+      },
+      {
+        "n": "S1P1-AGONIST-III",
+        "m": "SPHINGOSINE KINASE INHIBITOR",
+        "i": 1205
+      },
+      {
+        "n": "TC-SP-14",
+        "m": "SPHINGOSINE 1-PHOSPHATE RECEPTOR AGONIST",
+        "i": 1349
+      }
+    ],
+    "S1PR2": [
+      {
+        "n": "JTE-013",
+        "m": "LYSOPHOSPHOLIPID RECEPTOR ANTAGONIST",
+        "i": 737
+      }
+    ],
+    "SMARCA4": [
+      {
+        "n": "PFI-3",
+        "m": "BROMODOMAIN INHIBITOR",
+        "i": 1081
+      }
+    ],
+    "STAT3": [
+      {
+        "n": "ALANTOLACTONE",
+        "m": "APOPTOSIS STIMULANT, STAT INHIBITOR",
+        "i": 73
+      },
+      {
+        "n": "STAT3-INHIBITOR-VI",
+        "m": "STAT INHIBITOR",
+        "i": 1303
+      }
+    ],
+    "SYK": [
+      {
+        "n": "BAY-61-3606",
+        "m": "SYK INHIBITOR",
+        "i": 207
+      },
+      {
+        "n": "R112",
+        "m": "SYK INHIBITOR",
+        "i": 1143
+      }
+    ],
+    "TP53": [
+      {
+        "n": "PHIKAN-083",
+        "m": "P53 STABILIZING AGENT",
+        "i": 1087
+      }
+    ]
+  }
+}

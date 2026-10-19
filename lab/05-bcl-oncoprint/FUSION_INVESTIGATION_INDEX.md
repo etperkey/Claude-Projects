@@ -173,7 +173,7 @@ Known double-hit DLBCL lines are incompletely represented:
 
 **Tools Used**: Python, JSON, grep, bash  
 **System**: Windows (C: and X: drives)  
-**Dataset Location**: `C:\Users\ericp\onedrive\desktop\claude-projects\lab\05-bcl-oncoprint\`
+**Dataset Location**: `lab/05-bcl-oncoprint/`
 
 ---
 

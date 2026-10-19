@@ -58,3 +58,44 @@
   border-color: #10b981;
   color: white;
 }
+
+/* ── v0.5: legible sizes, contrast, status line ── */
+.export-btn,
+.share-btn {
+  font-size: 0.75rem;
+  min-height: 28px;
+}
+.export-btn:focus-visible,
+.share-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+.share-btn {
+  color: #4338ca;
+  border-color: #4338ca;
+}
+.share-btn:hover {
+  background: #4338ca;
+}
+.share-btn.copied {
+  background: #047857;
+  border-color: #047857;
+}
+.export-scope,
+.export-status {
+  font-size: 0.72rem;
+  color: #475569;
+  margin: 0 0 6px;
+}
+.export-status:empty {
+  display: none;
+}
+.export-status {
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .export-btn,
+  .share-btn {
+    transition: none;
+  }
+}

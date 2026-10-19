@@ -304,3 +304,56 @@ a.driver-mini-badge:hover {
   background: #fee2e2;
   color: #b91c1c;
 }
+
+/* ── v0.5: contrast and keyboard focus ─────────── */
+.context-menu-header {
+  color: #475569;
+}
+.context-menu-item.external-link {
+  color: #1d4ed8;
+}
+.context-menu-item.external-link:hover,
+.context-menu-item.external-link:focus-visible {
+  background: #1d4ed8;
+  color: #fff;
+}
+.context-menu-item:focus-visible,
+.driver-mini-badge:focus-visible,
+.context-menu-close:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: -2px;
+  background: var(--bg-hover);
+}
+.context-menu-item.danger {
+  color: #b91c1c;
+}
+.driver-mini-badge.no-literature {
+  color: #475569;
+}
+.driver-mini-badge.translocation,
+.driver-mini-badge.rna-seq,
+.driver-mini-badge.curated {
+  font-size: 0.62rem;
+}
+.driver-mini-badge.curated {
+  color: #92400e;
+}
+.context-menu-lymphgen .lymphgen-source {
+  color: #475569;
+}
+.context-menu-lymphgen {
+  flex-wrap: wrap;
+}
+.context-menu-lymphgen .lymphgen-source.tlg {
+  flex-basis: 100%;
+  margin-left: 0;
+  color: #3730a3;
+}
+.context-menu-note {
+  color: #92400e;
+}
+@media (pointer: coarse) {
+  .context-menu-item {
+    min-height: 40px;
+  }
+}

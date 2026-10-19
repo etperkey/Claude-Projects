@@ -1,377 +1,259 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { useData } from './DataContext';
 import { decodeStateFromURL } from '../utils/exportUtils';
 
 const FilterContext = createContext();
 
+const OVERLAY_KEYS = ['crispr', 'rnai', 'expression', 'proteomics', 'drug'];
+const VALID_SORTS = new Set(['subtype', 'mutationCount', 'gene', 'overlay']);
+
 export function FilterProvider({ children }) {
-  const { genes, getDrugList } = useData();
+  const { genes, getDrugList, requestOverlay, overlayStatus, cellLines } = useData();
   const initializedFromURL = useRef(false);
 
   // Filter state
   const [selectedSubtypes, setSelectedSubtypes] = useState([]);  // Empty = all
   const [selectedPanels, setSelectedPanels] = useState(['gc_trafficking']);
   const [selectedGenes, setSelectedGenes] = useState([]);
+  // Genes the user added by search; panel toggles never remove these
+  const [manualGenes, setManualGenes] = useState(new Set());
 
-  // Helper: merge genes from multiple panels (deduped, preserving order)
+  // Display options
+  const [showCNV, setShowCNV] = useState(false);
+  const [showSNV, setShowSNV] = useState(true);
+  // Background overlays are mutually exclusive, so they live in one value
+  const [overlay, setOverlayState] = useState(null);  // null | 'crispr' | 'rnai' | 'expression' | 'proteomics' | 'drug'
+  const [selectedDrug, setSelectedDrug] = useState(null);  // { i, n, t, m } from drugList
+  const pendingDrugIndex = useRef(null);  // drug index from the URL, resolved once the drug file arrives
+
+  // Sort state
+  const [sortBy, setSortBy] = useState('subtype');  // 'subtype' | 'mutationCount' | 'gene' | 'overlay'
+  const [sortGene, setSortGene] = useState(null);
+  const [sortDirection, setSortDirection] = useState('asc');
+
+  // Modal / menu / highlight state
+  const [selectedCell, setSelectedCell] = useState(null);  // { cellLineId, gene }
+  const [contextMenu, setContextMenu] = useState(null);    // { type, x, y, data }
+  const [highlightedGene, setHighlightedGene] = useState(null);
+  const [highlightedCellLine, setHighlightedCellLine] = useState(null);
+
+  const [hiddenCellLines, setHiddenCellLines] = useState(new Set());
+  const [filterFreezerOnly, setFilterFreezerOnly] = useState(false);
+
+  // Every gene the app knows about (used to validate URL input)
+  const knownGenes = useMemo(() => {
+    const s = new Set(Object.keys(genes?.geneInfo || {}));
+    Object.values(genes?.panels || {}).forEach(p => (p.allGenes || []).forEach(g => s.add(g)));
+    return s;
+  }, [genes]);
+
+  // Merge genes from several panels (deduped, preserving order)
   const getGenesFromPanels = useCallback((panelIds) => {
     if (!genes?.panels) return [];
     const seen = new Set();
     const merged = [];
     panelIds.forEach(pid => {
-      const panel = genes.panels[pid];
-      if (panel?.allGenes) {
-        panel.allGenes.forEach(g => {
-          if (!seen.has(g)) {
-            seen.add(g);
-            merged.push(g);
-          }
-        });
-      }
+      (genes.panels[pid]?.allGenes || []).forEach(g => {
+        if (!seen.has(g)) { seen.add(g); merged.push(g); }
+      });
     });
     return merged;
   }, [genes]);
 
-  // Initialize from URL params on first load
+  const setOverlay = useCallback((key) => {
+    setOverlayState(key);
+    if (key !== 'drug') setSelectedDrug(null);
+  }, []);
+
+  // Initialise from URL params once the gene panels are loaded
   useEffect(() => {
-    if (genes?.panels && !initializedFromURL.current) {
-      initializedFromURL.current = true;
+    if (!genes?.panels || initializedFromURL.current) return;
+    initializedFromURL.current = true;
 
-      const urlState = decodeStateFromURL(window.location.search);
+    const urlState = decodeStateFromURL(window.location.search);
 
-      // Support both new panels= and old panel= URL params
-      const urlPanels = urlState.selectedPanels || [];
-      const validPanels = urlPanels.filter(pid => genes.panels[pid]);
+    const validPanels = (urlState.selectedPanels || []).filter(pid => genes.panels[pid]);
+    const panels = validPanels.length > 0 ? validPanels : ['gc_trafficking'];
+    setSelectedPanels(panels);
+    const panelGenes = getGenesFromPanels(panels);
+    const urlGenes = (urlState.selectedGenes || []).map(g => g.trim().toUpperCase()).filter(g => knownGenes.has(g));
+    const initialGenes = urlGenes.length > 0 ? [...new Set(urlGenes)] : panelGenes;
+    setSelectedGenes(initialGenes);
+    const panelSet = new Set(panelGenes);
+    setManualGenes(new Set(initialGenes.filter(g => !panelSet.has(g))));
 
-      if (validPanels.length > 0) {
-        setSelectedPanels(validPanels);
-        if (urlState.selectedGenes && urlState.selectedGenes.length > 0) {
-          setSelectedGenes(urlState.selectedGenes);
-        } else {
-          setSelectedGenes(getGenesFromPanels(validPanels));
-        }
-      } else {
-        // No valid URL state, use default panel
-        setSelectedGenes(getGenesFromPanels(['gc_trafficking']));
-      }
+    if (urlState.selectedSubtypes) setSelectedSubtypes(urlState.selectedSubtypes);
+    if (urlState.sortBy && VALID_SORTS.has(urlState.sortBy)) setSortBy(urlState.sortBy);
+    if (urlState.sortGene && initialGenes.includes(urlState.sortGene)) setSortGene(urlState.sortGene);
+    if (urlState.sortDirection === 'asc' || urlState.sortDirection === 'desc') setSortDirection(urlState.sortDirection);
+    if (urlState.showCNV !== undefined) setShowCNV(urlState.showCNV);
+    if (urlState.showSNV !== undefined) setShowSNV(urlState.showSNV);
+    if (urlState.filterFreezerOnly !== undefined) setFilterFreezerOnly(urlState.filterFreezerOnly);
+    if (urlState.hiddenCellLines?.length) setHiddenCellLines(new Set(urlState.hiddenCellLines));
 
-      if (urlState.selectedSubtypes) {
-        setSelectedSubtypes(urlState.selectedSubtypes);
-      }
+    // Mutual exclusivity: Drug > Proteomics > Expression > CRISPR > RNAi
+    if (urlState.showDrugSensitivity) {
+      setOverlayState('drug');
+      if (Number.isInteger(urlState.selectedDrug?.i)) pendingDrugIndex.current = urlState.selectedDrug.i;
+    } else if (urlState.showProteomics) setOverlayState('proteomics');
+    else if (urlState.showExpression) setOverlayState('expression');
+    else if (urlState.showCRISPR) setOverlayState('crispr');
+    else if (urlState.showRNAi) setOverlayState('rnai');
+  }, [genes, getGenesFromPanels, knownGenes]);
 
-      if (urlState.sortBy) {
-        setSortBy(urlState.sortBy);
-      }
+  // Fetch an overlay's data the first time it is switched on
+  useEffect(() => {
+    if (overlay) requestOverlay(overlay);
+  }, [overlay, requestOverlay]);
 
-      if (urlState.sortGene) {
-        setSortGene(urlState.sortGene);
-      }
+  // Resolve a drug from the URL once the drug list has loaded
+  useEffect(() => {
+    if (pendingDrugIndex.current === null || overlayStatus.drug !== 'ready') return;
+    const drug = getDrugList().find(d => d.i === pendingDrugIndex.current);
+    if (drug) setSelectedDrug(drug);
+    pendingDrugIndex.current = null;
+  }, [overlayStatus, getDrugList]);
 
-      if (urlState.sortDirection) {
-        setSortDirection(urlState.sortDirection);
-      }
-
-      if (urlState.showCNV !== undefined) {
-        setShowCNV(urlState.showCNV);
-      }
-
-      // Mutual exclusivity: only one background overlay active at a time
-      // Priority: Drug > Proteomics > Expression > CRISPR > RNAi
-      if (urlState.showDrugSensitivity === true) {
-        setShowDrugSensitivity(true);
-        // Resolve drug object from index
-        if (urlState.selectedDrug?.i !== undefined) {
-          const drugList = getDrugList();
-          const drug = drugList.find(d => d.i === urlState.selectedDrug.i);
-          if (drug) setSelectedDrug(drug);
-        }
-      } else if (urlState.showProteomics === true) {
-        setShowProteomics(true);
-      } else if (urlState.showExpression === true) {
-        setShowExpression(true);
-      } else {
-        if (urlState.showCRISPR !== undefined) {
-          setShowCRISPR(urlState.showCRISPR);
-        }
-        if (urlState.showRNAi !== undefined) {
-          setShowRNAi(urlState.showRNAi);
-        }
-        if (urlState.showExpression !== undefined) {
-          setShowExpression(urlState.showExpression);
-        }
-        if (urlState.showProteomics !== undefined) {
-          setShowProteomics(urlState.showProteomics);
-        }
-        if (urlState.showDrugSensitivity !== undefined) {
-          setShowDrugSensitivity(urlState.showDrugSensitivity);
-        }
-      }
+  // Never sort by a gene that is no longer on screen
+  useEffect(() => {
+    if ((sortBy === 'gene' || sortBy === 'overlay') && sortGene && !selectedGenes.includes(sortGene)) {
+      setSortBy('subtype');
+      setSortGene(null);
+      setSortDirection('asc');
     }
-  }, [genes, getGenesFromPanels, getDrugList]);
+  }, [sortBy, sortGene, selectedGenes]);
 
-  // Display options
-  const [showCNV, setShowCNV] = useState(false);  // CNV off by default
-  const [showSNV, setShowSNV] = useState(true);   // SNV on by default
-  const [showCRISPR, setShowCRISPR] = useState(false);  // CRISPR dependency off by default
-  const [showRNAi, setShowRNAi] = useState(false);  // RNAi dependency off by default
-  const [showExpression, setShowExpression] = useState(false);  // Gene expression off by default
-  const [showProteomics, setShowProteomics] = useState(false);  // Proteomics off by default
-  const [showDrugSensitivity, setShowDrugSensitivity] = useState(false);  // Drug sensitivity off by default
-  const [selectedDrug, setSelectedDrug] = useState(null);  // { i, n, t, m } from drugList
+  // An overlay sort means nothing once its overlay is switched off
+  useEffect(() => {
+    if (sortBy === 'overlay' && !overlay) {
+      setSortBy('subtype');
+      setSortGene(null);
+      setSortDirection('asc');
+    }
+  }, [sortBy, overlay]);
 
-  // Sort state
-  const [sortBy, setSortBy] = useState('subtype');  // 'subtype', 'mutationCount', 'gene'
-  const [sortGene, setSortGene] = useState(null);   // Gene to sort by when sortBy='gene'
-  const [sortDirection, setSortDirection] = useState('asc');
+  // Drop hidden ids that do not exist (e.g. from an old URL)
+  useEffect(() => {
+    if (!cellLines.length || hiddenCellLines.size === 0) return;
+    const ids = new Set(cellLines.map(cl => cl.id));
+    if ([...hiddenCellLines].some(id => !ids.has(id))) {
+      setHiddenCellLines(new Set([...hiddenCellLines].filter(id => ids.has(id))));
+    }
+  }, [cellLines, hiddenCellLines]);
 
-  // Modal state
-  const [selectedCell, setSelectedCell] = useState(null);  // { cellLineId, gene }
-
-  // Context menu state
-  const [contextMenu, setContextMenu] = useState(null);  // { type, x, y, data }
-
-  // Highlight state
-  const [highlightedGene, setHighlightedGene] = useState(null);
-  const [highlightedCellLine, setHighlightedCellLine] = useState(null);
-
-  // Hidden cell lines
-  const [hiddenCellLines, setHiddenCellLines] = useState(new Set());
-
-  // Freezer inventory filter
-  const [filterFreezerOnly, setFilterFreezerOnly] = useState(false);
-
-  // Filter actions
+  // ── Subtype filter ──
   const toggleSubtype = useCallback((subtype) => {
-    setSelectedSubtypes(prev => {
-      if (prev.includes(subtype)) {
-        return prev.filter(s => s !== subtype);
-      }
-      return [...prev, subtype];
-    });
+    setSelectedSubtypes(prev => prev.includes(subtype) ? prev.filter(s => s !== subtype) : [...prev, subtype]);
   }, []);
+  const clearSubtypeFilter = useCallback(() => setSelectedSubtypes([]), []);
+  const setSubtypeFilter = useCallback((subtypes) => setSelectedSubtypes(subtypes), []);
 
-  const clearSubtypeFilter = useCallback(() => {
-    setSelectedSubtypes([]);
-  }, []);
-
-  const setSubtypeFilter = useCallback((subtypes) => {
-    setSelectedSubtypes(subtypes);
-  }, []);
-
-  // Gene selection actions
+  // ── Genes ──
   const addGene = useCallback((gene) => {
-    setSelectedGenes(prev => {
-      if (prev.includes(gene)) return prev;
-      return [...prev, gene];
-    });
+    setSelectedGenes(prev => prev.includes(gene) ? prev : [...prev, gene]);
+    setManualGenes(prev => new Set([...prev, gene]));
   }, []);
 
   const removeGene = useCallback((gene) => {
     setSelectedGenes(prev => prev.filter(g => g !== gene));
+    setManualGenes(prev => {
+      if (!prev.has(gene)) return prev;
+      const next = new Set(prev);
+      next.delete(gene);
+      return next;
+    });
   }, []);
 
-  const setGenes = useCallback((genes) => {
-    setSelectedGenes(genes);
-  }, []);
+  const setGenes = useCallback((list) => setSelectedGenes(list), []);
 
   const resetGenes = useCallback(() => {
     setSelectedGenes(getGenesFromPanels(selectedPanels));
+    setManualGenes(new Set());
   }, [getGenesFromPanels, selectedPanels]);
 
-  // Panel toggle: add/remove panel, merge/prune genes accordingly
+  // Add or remove a panel; genes added by search are kept either way
   const togglePanel = useCallback((panelId) => {
-    setSelectedPanels(prev => {
-      if (prev.includes(panelId)) {
-        // Cannot remove last panel
-        if (prev.length <= 1) return prev;
-        const next = prev.filter(p => p !== panelId);
-        // Remove genes unique to this panel (not in any remaining panel)
-        const remainingGenes = new Set(getGenesFromPanels(next));
-        setSelectedGenes(prevGenes => prevGenes.filter(g => remainingGenes.has(g)));
-        return next;
-      } else {
-        const next = [...prev, panelId];
-        // Add new genes from the added panel (deduped)
-        const panel = genes?.panels?.[panelId];
-        if (panel?.allGenes) {
-          setSelectedGenes(prevGenes => {
-            const existing = new Set(prevGenes);
-            const toAdd = panel.allGenes.filter(g => !existing.has(g));
-            return toAdd.length > 0 ? [...prevGenes, ...toAdd] : prevGenes;
-          });
-        }
-        return next;
-      }
-    });
-  }, [genes, getGenesFromPanels]);
+    if (selectedPanels.includes(panelId)) {
+      if (selectedPanels.length <= 1) return;  // cannot remove the last panel
+      const next = selectedPanels.filter(p => p !== panelId);
+      const keep = new Set(getGenesFromPanels(next));
+      setSelectedPanels(next);
+      setSelectedGenes(selectedGenes.filter(g => keep.has(g) || manualGenes.has(g)));
+    } else {
+      const next = [...selectedPanels, panelId];
+      const existing = new Set(selectedGenes);
+      const toAdd = (genes?.panels?.[panelId]?.allGenes || []).filter(g => !existing.has(g));
+      setSelectedPanels(next);
+      if (toAdd.length > 0) setSelectedGenes([...selectedGenes, ...toAdd]);
+    }
+  }, [selectedPanels, selectedGenes, manualGenes, genes, getGenesFromPanels]);
 
-  // Backward compat: selectPanel sets a single panel (replaces all)
+  // Replace all panels with one
   const selectPanel = useCallback((panelId) => {
     setSelectedPanels([panelId]);
-    if (genes?.panels?.[panelId]?.allGenes) {
-      setSelectedGenes(genes.panels[panelId].allGenes);
-    }
+    if (genes?.panels?.[panelId]?.allGenes) setSelectedGenes(genes.panels[panelId].allGenes);
+    setManualGenes(new Set());
   }, [genes]);
 
-  // Sort actions
+  // ── Sorting ──
   const setSorting = useCallback((by, gene = null, direction = 'asc') => {
-    setSortBy(by);
+    setSortBy(VALID_SORTS.has(by) ? by : 'subtype');
     setSortGene(gene);
     setSortDirection(direction);
   }, []);
+  const toggleSortDirection = useCallback(() => setSortDirection(prev => prev === 'asc' ? 'desc' : 'asc'), []);
 
-  const toggleSortDirection = useCallback(() => {
-    setSortDirection(prev => prev === 'asc' ? 'desc' : 'asc');
-  }, []);
+  // ── Modal ──
+  const openCellDetail = useCallback((cellLineId, gene) => setSelectedCell({ cellLineId, gene }), []);
+  const closeCellDetail = useCallback(() => setSelectedCell(null), []);
 
-  // Modal actions
-  const openCellDetail = useCallback((cellLineId, gene) => {
-    setSelectedCell({ cellLineId, gene });
-  }, []);
+  // ── Display options ──
+  const toggleCNV = useCallback(() => setShowCNV(prev => !prev), []);
+  const toggleSNV = useCallback(() => setShowSNV(prev => !prev), []);
+  const toggleOverlay = useCallback((key) => setOverlay(overlay === key ? null : key), [overlay, setOverlay]);
+  const toggleCRISPR = useCallback(() => toggleOverlay('crispr'), [toggleOverlay]);
+  const toggleRNAi = useCallback(() => toggleOverlay('rnai'), [toggleOverlay]);
+  const toggleExpression = useCallback(() => toggleOverlay('expression'), [toggleOverlay]);
+  const toggleProteomics = useCallback(() => toggleOverlay('proteomics'), [toggleOverlay]);
+  const toggleDrugSensitivity = useCallback(() => toggleOverlay('drug'), [toggleOverlay]);
+  const selectDrug = useCallback((drug) => setSelectedDrug(drug), []);
 
-  const closeCellDetail = useCallback(() => {
-    setSelectedCell(null);
-  }, []);
+  // ── Context menu ──
+  const openContextMenu = useCallback((type, x, y, data) => setContextMenu({ type, x, y, data }), []);
+  const closeContextMenu = useCallback(() => setContextMenu(null), []);
 
-  // Display options actions
-  const toggleCNV = useCallback(() => {
-    setShowCNV(prev => !prev);
-  }, []);
-
-  const toggleSNV = useCallback(() => {
-    setShowSNV(prev => !prev);
-  }, []);
-
-  // Toggle bg overlay: turn off all others, then flip the target.
-  // Each toggle disables everything else first, then sets itself.
-  const toggleCRISPR = useCallback(() => {
-    setShowCRISPR(prev => {
-      const next = !prev;
-      if (next) {
-        setShowRNAi(false);
-        setShowExpression(false);
-        setShowProteomics(false);
-        setShowDrugSensitivity(false);
-        setSelectedDrug(null);
-      }
-      return next;
-    });
-  }, []);
-
-  const toggleRNAi = useCallback(() => {
-    setShowRNAi(prev => {
-      const next = !prev;
-      if (next) {
-        setShowCRISPR(false);
-        setShowExpression(false);
-        setShowProteomics(false);
-        setShowDrugSensitivity(false);
-        setSelectedDrug(null);
-      }
-      return next;
-    });
-  }, []);
-
-  const toggleExpression = useCallback(() => {
-    setShowExpression(prev => {
-      const next = !prev;
-      if (next) {
-        setShowCRISPR(false);
-        setShowRNAi(false);
-        setShowProteomics(false);
-        setShowDrugSensitivity(false);
-        setSelectedDrug(null);
-      }
-      return next;
-    });
-  }, []);
-
-  const toggleProteomics = useCallback(() => {
-    setShowProteomics(prev => {
-      const next = !prev;
-      if (next) {
-        setShowCRISPR(false);
-        setShowRNAi(false);
-        setShowExpression(false);
-        setShowDrugSensitivity(false);
-        setSelectedDrug(null);
-      }
-      return next;
-    });
-  }, []);
-
-  const toggleDrugSensitivity = useCallback(() => {
-    setShowDrugSensitivity(prev => {
-      const next = !prev;
-      if (next) {
-        setShowCRISPR(false);
-        setShowRNAi(false);
-        setShowExpression(false);
-        setShowProteomics(false);
-      }
-      if (!next) setSelectedDrug(null);
-      return next;
-    });
-  }, []);
-
-  const selectDrug = useCallback((drug) => {
-    setSelectedDrug(drug);
-  }, []);
-
-  // Context menu actions
-  const openContextMenu = useCallback((type, x, y, data) => {
-    setContextMenu({ type, x, y, data });
-  }, []);
-
-  const closeContextMenu = useCallback(() => {
-    setContextMenu(null);
-  }, []);
-
-  // Highlight actions
-  const toggleHighlightGene = useCallback((gene) => {
+  // ── Highlights ──
+  const toggleHighlightGene = useCallback((gene) => setHighlightedGene(prev => prev === gene ? null : gene), []);
+  const toggleHighlightCellLine = useCallback((id) => setHighlightedCellLine(prev => prev === id ? null : id), []);
+  const highlightCrosshair = useCallback((gene, id) => {
     setHighlightedGene(prev => prev === gene ? null : gene);
+    setHighlightedCellLine(prev => prev === id ? null : id);
   }, []);
-
-  const toggleHighlightCellLine = useCallback((cellLineId) => {
-    setHighlightedCellLine(prev => prev === cellLineId ? null : cellLineId);
-  }, []);
-
-  const highlightCrosshair = useCallback((gene, cellLineId) => {
-    setHighlightedGene(prev => prev === gene ? null : gene);
-    setHighlightedCellLine(prev => prev === cellLineId ? null : cellLineId);
-  }, []);
-
   const clearHighlights = useCallback(() => {
     setHighlightedGene(null);
     setHighlightedCellLine(null);
   }, []);
 
-  // Hidden cell lines actions
-  const hideCellLine = useCallback((cellLineId) => {
-    setHiddenCellLines(prev => new Set([...prev, cellLineId]));
-  }, []);
-
-  const showAllCellLines = useCallback(() => {
-    setHiddenCellLines(new Set());
-  }, []);
-
-  const toggleFreezerOnly = useCallback(() => {
-    setFilterFreezerOnly(prev => !prev);
-  }, []);
+  // ── Hidden lines / freezer ──
+  const hideCellLine = useCallback((id) => setHiddenCellLines(prev => new Set([...prev, id])), []);
+  const showAllCellLines = useCallback(() => setHiddenCellLines(new Set()), []);
+  const toggleFreezerOnly = useCallback(() => setFilterFreezerOnly(prev => !prev), []);
 
   const value = {
     // Filter state
     selectedSubtypes,
     selectedGenes,
     selectedPanels,
+    manualGenes,
     // Display options
     showCNV,
     showSNV,
-    showCRISPR,
-    showRNAi,
-    showExpression,
-    showProteomics,
-    showDrugSensitivity,
+    overlay,
+    showCRISPR: overlay === 'crispr',
+    showRNAi: overlay === 'rnai',
+    showExpression: overlay === 'expression',
+    showProteomics: overlay === 'proteomics',
+    showDrugSensitivity: overlay === 'drug',
     selectedDrug,
     // Sort state
     sortBy,
@@ -393,6 +275,7 @@ export function FilterProvider({ children }) {
     // Display options actions
     toggleCNV,
     toggleSNV,
+    setOverlay,
     toggleCRISPR,
     toggleRNAi,
     toggleExpression,
@@ -422,7 +305,7 @@ export function FilterProvider({ children }) {
     showAllCellLines,
     // Freezer inventory filter
     filterFreezerOnly,
-    toggleFreezerOnly
+    toggleFreezerOnly,
   };
 
   return (
@@ -431,6 +314,8 @@ export function FilterProvider({ children }) {
     </FilterContext.Provider>
   );
 }
+
+export { OVERLAY_KEYS };
 
 export function useFilter() {
   const context = useContext(FilterContext);

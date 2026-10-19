@@ -16,7 +16,7 @@ This document provides step-by-step instructions to add missing double-hit lymph
 ## Solution: Add Curated Translocations
 
 ### File to Modify
-- Location: `C:\Users\ericp\onedrive\desktop\claude-projects\lab\05-bcl-oncoprint\scripts\build_fusions.py`
+- Location: `lab/05-bcl-oncoprint/scripts/build_fusions.py`
 - Lines to modify: 23-49 (CURATED_FUSIONS list)
 
 ### Current CURATED_FUSIONS Structure
@@ -74,7 +74,7 @@ Add the following 7 entries to the CURATED_FUSIONS list (after line 49, before t
 After editing, rebuild the fusions data:
 
 ```bash
-cd C:\Users\ericp\onedrive\desktop\claude-projects\lab\05-bcl-oncoprint
+cd lab/05-bcl-oncoprint
 python scripts/build_fusions.py
 ```
 

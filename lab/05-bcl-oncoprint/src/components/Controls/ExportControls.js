@@ -1,170 +1,145 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { useFilter } from '../../context/FilterContext';
 import { useData } from '../../context/DataContext';
+import useVisibleLines from '../../hooks/useVisibleLines';
 import {
   exportAsPNG,
   exportAsPDF,
-  exportAsCSV,
+  exportAsSVG,
+  exportLongCSV,
   exportSummaryCSV,
-  generateShareableURL
+  generateShareableURL,
+  orderGenesForDisplay,
+  overlayDescriptor,
+  findGridSvg,
 } from '../../utils/exportUtils';
 import './ExportControls.css';
 
+const today = () => new Date().toISOString().split('T')[0];
+
 function ExportControls() {
-  const [isExporting, setIsExporting] = useState(false);
-  const [showCopied, setShowCopied] = useState(false);
-  const { selectedPanels, selectedGenes, selectedSubtypes, sortBy, sortGene, sortDirection, showCNV, showCRISPR, showRNAi, showExpression, showProteomics, showDrugSensitivity, selectedDrug, hiddenCellLines } = useFilter();
-  const { cellLines, getMutations, getCnv, getCrisprDep, getCrisprEffect, getRnaiEffect, getRnaiDep, getExpression, getProteomics, getDrugSensitivity, getLymphgenSubtype } = useData();
+  const [busy, setBusy] = useState(null);       // which export is running
+  const [status, setStatus] = useState('');     // announced to screen readers
+  const filter = useFilter();
+  const {
+    selectedPanels, selectedGenes, selectedSubtypes, sortBy, sortGene, sortDirection,
+    showCNV, showSNV, showCRISPR, showRNAi, showExpression, showProteomics, showDrugSensitivity,
+    selectedDrug, hiddenCellLines, filterFreezerOnly, overlay,
+  } = filter;
+  const data = useData();
+  const { getPanel, genes: genesData, manifest } = data;
 
-  // Join panel IDs for filenames
+  // Exactly the lines and genes on screen, in screen order
+  const visibleLines = useVisibleLines();
+  const orderedGenes = useMemo(
+    () => orderGenesForDisplay(selectedGenes, selectedPanels, getPanel),
+    [selectedGenes, selectedPanels, getPanel]
+  );
+
   const panelSlug = selectedPanels.join('+');
+  const depmapRelease = manifest?.releases?.depmap || 'DepMap Public 24Q4';
 
-  // Get filtered cell lines (same logic as OncoprintGrid)
-  const filteredCellLines = React.useMemo(() => {
-    let lines = [...cellLines];
-    if (selectedSubtypes.length > 0) {
-      lines = lines.filter(cl => selectedSubtypes.includes(cl.subtype));
-    }
-    // Exclude hidden cell lines from export (match what's visible on grid)
-    if (hiddenCellLines.size > 0) {
-      lines = lines.filter(cl => !hiddenCellLines.has(cl.id));
-    }
-    return lines;
-  }, [cellLines, selectedSubtypes, hiddenCellLines]);
+  const imageOptions = useCallback(() => {
+    const ov = overlayDescriptor(overlay, data, selectedDrug);
+    return {
+      title: `Kline Oncoprint — ${selectedPanels.map(p => getPanel(p)?.name || p.replace(/_/g, ' ')).join(' + ')}`,
+      subtitle: `${visibleLines.length} cell lines × ${orderedGenes.length} genes · ${depmapRelease} · exported ${today()}`,
+      genesData,
+      overlayInfo: ov,
+      attribution: `Data: ${depmapRelease} (CC BY 4.0), modified for display. eperkey.org/tools/klineoncoprint`,
+    };
+  }, [overlay, data, selectedDrug, selectedPanels, getPanel, visibleLines.length, orderedGenes.length, depmapRelease, genesData]);
 
-  const handleExportPNG = useCallback(async () => {
-    setIsExporting(true);
+  const runImageExport = useCallback(async (kind) => {
+    setBusy(kind);
+    setStatus(`Preparing ${kind.toUpperCase()}…`);
     try {
-      const svg = document.querySelector('.oncoprint-svg');
-      await exportAsPNG(svg, `oncoprint_${panelSlug}_${new Date().toISOString().split('T')[0]}.png`);
+      const svg = findGridSvg();
+      if (!svg) throw new Error('The oncoprint is not on screen');
+      const name = `oncoprint_${panelSlug}_${today()}.${kind}`;
+      const opts = imageOptions();
+      if (kind === 'svg') exportAsSVG(svg, name, opts);
+      else if (kind === 'png') await exportAsPNG(svg, name, opts);
+      else await exportAsPDF(svg, name, opts);
+      setStatus(`${kind.toUpperCase()} saved.`);
     } catch (error) {
-      console.error('PNG export failed:', error);
-      alert('Export failed. Please try again.');
+      console.error(`${kind} export failed:`, error);
+      setStatus(`${kind.toUpperCase()} export failed: ${error.message}`);
     }
-    setIsExporting(false);
-  }, [panelSlug]);
-
-  const handleExportPDF = useCallback(async () => {
-    setIsExporting(true);
-    try {
-      const svg = document.querySelector('.oncoprint-svg');
-      const title = `DLBCL Oncoprint - ${selectedPanels.map(p => p.replace(/_/g, ' ')).join(' + ')}`;
-      await exportAsPDF(svg, `oncoprint_${panelSlug}_${new Date().toISOString().split('T')[0]}.pdf`, title);
-    } catch (error) {
-      console.error('PDF export failed:', error);
-      alert('Export failed. Please try again.');
-    }
-    setIsExporting(false);
-  }, [panelSlug, selectedPanels]);
+    setBusy(null);
+  }, [panelSlug, imageOptions]);
 
   const handleExportCSV = useCallback(() => {
-    exportAsCSV(
-      filteredCellLines,
-      selectedGenes,
-      getMutations,
-      getCnv,
-      `oncoprint_data_${panelSlug}_${new Date().toISOString().split('T')[0]}.csv`,
-      getCrisprDep,
-      getCrisprEffect,
-      getRnaiEffect,
-      getRnaiDep,
-      getExpression,
-      getProteomics,
-      getDrugSensitivity,
-      selectedDrug,
-      getLymphgenSubtype
+    exportLongCSV(
+      { lines: visibleLines, genes: orderedGenes, data, overlay, selectedDrug },
+      `oncoprint_data_${panelSlug}_${today()}.csv`
     );
-  }, [filteredCellLines, selectedGenes, getMutations, getCnv, getCrisprDep, getCrisprEffect, getRnaiEffect, getRnaiDep, getExpression, getProteomics, getDrugSensitivity, selectedDrug, getLymphgenSubtype, panelSlug]);
+    setStatus(`CSV saved: ${visibleLines.length} lines × ${orderedGenes.length} genes.`);
+  }, [visibleLines, orderedGenes, data, overlay, selectedDrug, panelSlug]);
 
   const handleExportSummary = useCallback(() => {
     exportSummaryCSV(
-      filteredCellLines,
-      selectedGenes,
-      getMutations,
-      getCnv,
-      `oncoprint_summary_${panelSlug}_${new Date().toISOString().split('T')[0]}.csv`
+      { lines: visibleLines, genes: orderedGenes, data },
+      `oncoprint_summary_${panelSlug}_${today()}.csv`
     );
-  }, [filteredCellLines, selectedGenes, getMutations, getCnv, panelSlug]);
+    setStatus(`Summary saved for ${orderedGenes.length} genes.`);
+  }, [visibleLines, orderedGenes, data, panelSlug]);
 
   const handleCopyURL = useCallback(() => {
-    const state = {
-      selectedPanels,
-      selectedGenes,
-      selectedSubtypes,
-      sortBy,
-      sortGene,
-      sortDirection,
-      showCNV,
-      showCRISPR,
-      showRNAi,
-      showExpression,
-      showProteomics,
-      showDrugSensitivity,
-      selectedDrug
-    };
-
-    const url = generateShareableURL(state);
-
+    const url = generateShareableURL({
+      selectedPanels, selectedGenes, selectedSubtypes,
+      sortBy, sortGene, sortDirection,
+      showCNV, showSNV, showCRISPR, showRNAi, showExpression, showProteomics, showDrugSensitivity,
+      selectedDrug, hiddenCellLines, filterFreezerOnly,
+    });
     navigator.clipboard.writeText(url).then(() => {
-      setShowCopied(true);
-      setTimeout(() => setShowCopied(false), 2000);
-
-      // Also update the browser URL without reloading
+      setStatus('Share link copied.');
       window.history.replaceState({}, '', url);
+      setTimeout(() => setStatus(s => (s === 'Share link copied.' ? '' : s)), 2500);
     }).catch(err => {
       console.error('Failed to copy URL:', err);
-      // Fallback: show the URL in a prompt
-      prompt('Copy this URL:', url);
+      window.history.replaceState({}, '', url);
+      setStatus('Could not copy automatically — the link is now in the address bar.');
     });
-  }, [selectedPanels, selectedGenes, selectedSubtypes, sortBy, sortGene, sortDirection, showCNV, showCRISPR, showRNAi, showExpression, showProteomics, showDrugSensitivity, selectedDrug]);
+  }, [selectedPanels, selectedGenes, selectedSubtypes, sortBy, sortGene, sortDirection, showCNV, showSNV,
+    showCRISPR, showRNAi, showExpression, showProteomics, showDrugSensitivity, selectedDrug, hiddenCellLines, filterFreezerOnly]);
+
+  const copied = status === 'Share link copied.';
 
   return (
     <div className="control-section export-controls">
       <h3>Export & Share</h3>
+      <p className="export-scope">
+        Exports what is on screen: {visibleLines.length} lines × {orderedGenes.length} genes.
+      </p>
 
-      <div className="export-buttons">
-        <button
-          className="export-btn"
-          onClick={handleExportPNG}
-          disabled={isExporting}
-          title="Export as PNG image"
-        >
-          {isExporting ? '...' : 'PNG'}
+      <div className="export-buttons" role="group" aria-label="Export the current view">
+        <button type="button" className="export-btn" onClick={() => runImageExport('png')} disabled={!!busy} title="PNG image of the full grid with legend">
+          {busy === 'png' ? '…' : 'PNG'}
         </button>
-
-        <button
-          className="export-btn"
-          onClick={handleExportPDF}
-          disabled={isExporting}
-          title="Export as PDF document"
-        >
-          {isExporting ? '...' : 'PDF'}
+        <button type="button" className="export-btn" onClick={() => runImageExport('svg')} disabled={!!busy} title="Vector SVG of the full grid with legend (for figures)">
+          {busy === 'svg' ? '…' : 'SVG'}
         </button>
-
-        <button
-          className="export-btn"
-          onClick={handleExportCSV}
-          title="Export mutation data as CSV"
-        >
+        <button type="button" className="export-btn" onClick={() => runImageExport('pdf')} disabled={!!busy} title="PDF of the full grid with legend">
+          {busy === 'pdf' ? '…' : 'PDF'}
+        </button>
+        <button type="button" className="export-btn" onClick={handleExportCSV} title="One row per visible line × gene: mutations, copy number, fusions, active overlay">
           CSV
         </button>
-
-        <button
-          className="export-btn"
-          onClick={handleExportSummary}
-          title="Export gene summary statistics"
-        >
+        <button type="button" className="export-btn" onClick={handleExportSummary} title="Per-gene frequencies over the visible lines (denominator = lines profiled)">
           Summary
         </button>
       </div>
 
       <button
-        className={`share-btn ${showCopied ? 'copied' : ''}`}
+        type="button"
+        className={`share-btn ${copied ? 'copied' : ''}`}
         onClick={handleCopyURL}
-        title="Copy shareable URL with current view"
+        title="Copy a link that reopens this exact view"
       >
-        {showCopied ? 'Copied!' : 'Copy Share Link'}
+        {copied ? 'Copied!' : 'Copy Share Link'}
       </button>
+      <p className="export-status" role="status" aria-live="polite">{status}</p>
     </div>
   );
 }

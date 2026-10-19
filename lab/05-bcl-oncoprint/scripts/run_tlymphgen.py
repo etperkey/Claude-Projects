@@ -1,41 +1,41 @@
 #!/usr/bin/env python3
 """
-Run tLymphGen (transcriptional LymphGen) classifier on DLBCL cell lines.
+Score the DLBCL lines with tLymphGen, the Kline lab's expression-based LymphGen
+classifier (4 classes: EZB, MCD, BN2, ST2).
 
-Uses the Kline Lab's unpublished tLymphGen model to classify DLBCL cell lines
-by gene expression patterns into 4 LymphGen subtypes: EZB, MCD, BN2, ST2.
+The model used here is the pre-publication version: a nearest-centroid classifier
+on 450 differentially expressed genes, trained on the NCI + BCCA cohorts
+(ncibcc_4class_nc_dge_n450_f1.pkl). The published model, LymphGen-Sig (Tumuluru S,
+Cooper A, et al., J Clin Oncol 2026, doi:10.1200/JCO-26-00451, PMID 42715516), uses
+294 genes and a nearest shrunken centroid; rescore with it when it is available.
 
-The model is a Nearest Centroid classifier trained on NCI+BCC cohorts using
-450 differentially expressed genes (Alan Cooper, Kline Lab, unpublished).
+Scores are softmax-normalised centroid distances, so chance is 0.25 per class.
+The model was trained on DESeq2 VST values; DepMap provides log2(TPM + 1). The
+pipeline's StandardScaler absorbs most of the difference, but treat scores as
+approximate.
 
-Input: DepMap 24Q4 RNA-seq log2(TPM+1) expression data
-Model: ncibcc_4class_nc_dge_n450_f1.pkl
-Features: 450 DGE-selected genes (tlymphgen_450_features.csv)
-
-CAVEAT: The model was trained on DESeq2 VSDs, not log2(TPM+1). The
-StandardScaler in the pipeline handles normalization differences, but
-predictions may differ slightly from properly processed bulk RNA-seq.
-Cell lines tend to have strong signals which helps.
-
+Input: DepMap 24Q4 OmicsExpressionProteinCodingGenesTPMLogp1.csv (CACHE_DIR)
+Model: ONCOPRINT_TLYMPHGEN_DIR (default: the private DLBCL_data models folder)
 Output: scripts/tlymphgen_results.tsv
 """
 import csv
 import json
+import os
 import joblib
 import numpy as np
 from pathlib import Path
 
+from config import CACHE_DIR, OUTPUT_DIR  # noqa: E402
+
 SCRIPT_DIR = Path(__file__).parent
-PROJECT_DIR = SCRIPT_DIR.parent
-DATA_DIR = PROJECT_DIR / "public" / "data"
-CELL_LINES_JSON = DATA_DIR / "cell_lines.json"
+CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 
 # DepMap expression file (cached from build_expression.py download)
-EXPRESSION_CSV = SCRIPT_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
+EXPRESSION_CSV = CACHE_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
 
 # tLymphGen model and features (Kline Lab, DLBCL_data repo)
-DLBCL_DATA_DIR = Path(r"C:\Users\ericp\onedrive\desktop\claude-projects\lab\DLBCL_data")
-MODEL_DIR = DLBCL_DATA_DIR / "processed" / "tlymph" / "models"
+MODEL_DIR = Path(os.environ.get(
+    "ONCOPRINT_TLYMPHGEN_DIR", "C:/dev/Claude-Projects-private/lab/DLBCL_data/processed/tlymph/models"))
 MODEL_FILE = MODEL_DIR / "ncibcc_4class_nc_dge_n450_f1.pkl"
 FEATURES_CSV = MODEL_DIR / "tlymphgen_450_features.csv"
 FEATURES_PKL = MODEL_DIR / "ncibcc_4class_nc_dge_n450_f1_features.pkl"

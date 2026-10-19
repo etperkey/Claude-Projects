@@ -25,7 +25,7 @@ def main():
     retries = Retry(total=5, backoff_factor=2, status_forcelist=[500, 502, 503, 504])
     session.mount("https://", HTTPAdapter(max_retries=retries))
     session.headers.update({
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        "User-Agent": "kline-oncoprint-build/0.5 (python-requests; academic cell-line classification; https://eperkey.org/tools/klineoncoprint/)"
     })
 
     # Step 1: GET form page to extract jobid and session cookie

@@ -1,126 +1,85 @@
 import React from 'react';
+import { useData } from '../../context/DataContext';
 import { useFilter } from '../../context/FilterContext';
 import DrugSelector from './DrugSelector';
+import { OVERLAY_INFO } from '../Oncoprint/oncoprintTheme';
 import './DisplayOptions.css';
 
+const OVERLAYS = [
+  { key: 'crispr', label: 'CRISPR dependency' },
+  { key: 'rnai', label: 'RNAi dependency' },
+  { key: 'expression', label: 'Gene expression' },
+  { key: 'proteomics', label: 'Proteomics' },
+  { key: 'drug', label: 'Drug response' },
+];
+
 function DisplayOptions() {
-  const {
-    showCNV, toggleCNV, showSNV, toggleSNV, showCRISPR, toggleCRISPR,
-    showRNAi, toggleRNAi, showExpression, toggleExpression,
-    showProteomics, toggleProteomics, showDrugSensitivity, toggleDrugSensitivity
-  } = useFilter();
+  const { cellLines, overlayStatus, crisprScreenedLines, rnaiScreenedLines, expressionScreenedLines,
+    proteomicsScreenedLines, drugScreenedLines } = useData();
+  const { showCNV, toggleCNV, showSNV, toggleSNV, overlay, setOverlay } = useFilter();
+
+  const screened = {
+    crispr: crisprScreenedLines, rnai: rnaiScreenedLines, expression: expressionScreenedLines,
+    proteomics: proteomicsScreenedLines, drug: drugScreenedLines,
+  };
+  const total = cellLines.length;
 
   return (
     <div className="control-section display-options">
       <h3>Display Options</h3>
 
       <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showSNV}
-          onChange={toggleSNV}
-        />
-        <span className="toggle-label">Show SNV data</span>
+        <input type="checkbox" checked={showSNV} onChange={toggleSNV} />
+        <span className="toggle-label">Mutations</span>
       </label>
 
       <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showCNV}
-          onChange={toggleCNV}
-        />
-        <span className="toggle-label">Show full CNV data</span>
+        <input type="checkbox" checked={showCNV} onChange={toggleCNV} />
+        <span className="toggle-label">Copy number</span>
       </label>
 
-      <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showCRISPR}
-          onChange={toggleCRISPR}
-        />
-        <span className="toggle-label">Show CRISPR dependency</span>
-      </label>
+      <fieldset className="overlay-group">
+        <legend>Background overlay (one at a time)</legend>
+        {OVERLAYS.map(o => {
+          const status = overlayStatus[o.key];
+          return (
+            <label key={o.key} className="toggle-option">
+              <input
+                type="checkbox"
+                checked={overlay === o.key}
+                onChange={() => setOverlay(overlay === o.key ? null : o.key)}
+              />
+              <span className="toggle-label">
+                {o.label}{screened[o.key].size > 0 && <span className="toggle-count"> ({screened[o.key].size}/{total})</span>}
+                {overlay === o.key && status === 'loading' && <span className="toggle-status" role="status"> loading…</span>}
+                {overlay === o.key && status === 'error' && <span className="toggle-status toggle-error" role="alert"> failed to load</span>}
+              </span>
+            </label>
+          );
+        })}
+      </fieldset>
 
-      <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showRNAi}
-          onChange={toggleRNAi}
-        />
-        <span className="toggle-label">Show RNAi dependency</span>
-      </label>
-
-      <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showExpression}
-          onChange={toggleExpression}
-        />
-        <span className="toggle-label">Show gene expression</span>
-      </label>
-
-      <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showProteomics}
-          onChange={toggleProteomics}
-        />
-        <span className="toggle-label">Show proteomics</span>
-      </label>
-
-      <label className="toggle-option">
-        <input
-          type="checkbox"
-          checked={showDrugSensitivity}
-          onChange={toggleDrugSensitivity}
-        />
-        <span className="toggle-label">Show drug sensitivity</span>
-      </label>
-
-      {showDrugSensitivity && <DrugSelector />}
+      {overlay === 'drug' && <DrugSelector />}
 
       <div className="legend-note">
-        <strong>GoF:</strong> missense at known cancer hotspot (excludes TSG hotspots)
+        <strong>Mutations:</strong> bar colour = type (missense, truncating, in-frame, splice); dark = likely driver, light = variant of unknown significance.
         <br />
-        <strong>LoF:</strong> frameshift, nonsense, splice — loss of function
+        <strong>★</strong> VAF ≥ 0.85{showCNV ? ' or a mutation plus copy loss' : ''}: biallelic loss in a tumour suppressor, homozygous/LOH in an oncogene.
         <br />
-        <strong>Biallelic:</strong> high VAF ≥85%{showCNV && ' or mutation + CN loss'}
+        <strong>Fusions:</strong> purple bar. RNA-seq fusion calls (DepMap; IG and non-IG partners) plus literature-curated translocations. An absent RNA fusion does not rule out a translocation.
         <br />
-        <strong>Fusion:</strong> IG-partner translocation (RNA-seq + curated literature)
+        <strong>Hatched:</strong> not profiled, or no value for that gene. It never means wild-type.
         {showCNV && (
           <>
             <br />
-            <strong>CN values:</strong> relative copy number (CN/ploidy); 1.0 = diploid normal
+            <strong>Copy number:</strong> relative CN (CN ÷ ploidy; 1.0 = neutral), DepMap 24Q4.
           </>
         )}
-        {showCRISPR && (
+        {overlay && (
           <>
             <br />
-            <strong>CRISPR:</strong> red = essential (knockout kills), blue = loss helps growth (DepMap 24Q4 Chronos). Hatch = no data.
-          </>
-        )}
-        {showRNAi && (
-          <>
-            <br />
-            <strong>RNAi:</strong> red = essential (knockdown kills), blue = loss helps growth (DEMETER2). Hatch = no data. 10/94 lines screened.
-          </>
-        )}
-        {showExpression && (
-          <>
-            <br />
-            <strong>Expression:</strong> gray = not expressed, yellow → orange → red = increasing expression (DepMap 24Q4 RNA-seq, log2(TPM+1)). Hatch = no data.
-          </>
-        )}
-        {showProteomics && (
-          <>
-            <br />
-            <strong>Proteomics:</strong> blue = low protein, white = average, red = high protein (ProCan-DepMapSanger z-score). Hatch = no data.
-          </>
-        )}
-        {showDrugSensitivity && (
-          <>
-            <br />
-            <strong>Drug:</strong> red = sensitive (low AUC), white = neutral, blue = resistant (high AUC). Select a drug above. Hatch = no data.
+            <strong>{OVERLAY_INFO[overlay].label}:</strong> {OVERLAY_INFO[overlay].note}
+            {overlay === 'drug' ? ' Choose a drug above.' : ''}
           </>
         )}
       </div>

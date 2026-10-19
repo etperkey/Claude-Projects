@@ -1,439 +1,309 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { buildFusionIndex } from '../utils/cellClassification';
 
 const DataContext = createContext();
 
+const DATA_URL = (file) => `${process.env.PUBLIC_URL}/data/${file}`;
+
+// Overlay files are only fetched the first time their overlay is switched on.
+const OVERLAY_FILES = {
+  crispr: ['crispr_gene_effect.json', 'crispr_dependency.json'],
+  rnai: ['rnai_dependency.json'],
+  expression: ['expression.json'],
+  proteomics: ['proteomics.json'],
+  drug: ['drug_sensitivity.json'],
+};
+
+const CNV_CODES = { D: 'hom_del', L: 'het_loss', N: 'neutral', G: 'gain', A: 'amp' };
+
+async function fetchJSON(file, { optional = false } = {}) {
+  let res;
+  try {
+    res = await fetch(DATA_URL(file));
+  } catch (e) {
+    if (optional) return null;
+    throw e;
+  }
+  // A missing file can come back as the SPA's index.html with status 200, so check the type too
+  const type = res.headers.get('content-type') || '';
+  if (!res.ok || type.includes('text/html')) {
+    if (optional) return null;
+    throw new Error(`Could not load ${file} (HTTP ${res.status})`);
+  }
+  try {
+    return await res.json();
+  } catch (e) {
+    if (optional) return null;
+    throw new Error(`${file} is not valid JSON`);
+  }
+}
+
+/** Expand cnv.json (columnar v0.5, or the v0.4 array) to { "LINE|GENE": {copyRatio, status} }. */
+function expandCnv(cnvData) {
+  const map = {};
+  const byLine = {};
+  if (Array.isArray(cnvData)) {
+    cnvData.forEach(c => {
+      const entry = { copyRatio: c.copyRatio ?? c.log2, status: c.status };
+      map[`${c.cellLineId}|${c.gene}`] = entry;
+      (byLine[c.cellLineId] = byLine[c.cellLineId] || []).push({ gene: c.gene, ...entry });
+    });
+    return { map, byLine, meta: null };
+  }
+  const { lines = [], genes = [], rel = [], status = [] } = cnvData || {};
+  lines.forEach((lineId, li) => {
+    const st = status[li] || '';
+    const ratios = rel[li] || [];
+    const list = [];
+    genes.forEach((gene, gi) => {
+      const code = st[gi];
+      if (!code || code === '-') return;
+      const entry = { copyRatio: ratios[gi], status: CNV_CODES[code] || 'neutral' };
+      map[`${lineId}|${gene}`] = entry;
+      list.push({ gene, ...entry });
+    });
+    byLine[lineId] = list;
+  });
+  return { map, byLine, meta: cnvData?.meta || null };
+}
+
+function keyedMap(entries, valueKey) {
+  const out = {};
+  (entries || []).forEach(d => {
+    if (d[valueKey] !== undefined && d[valueKey] !== null) out[`${d.c}|${d.g}`] = d[valueKey];
+  });
+  return out;
+}
+
 export function DataProvider({ children }) {
-  const [cellLines, setCellLines] = useState([]);
-  const [mutations, setMutations] = useState({});
-  const [mutationCounts, setMutationCounts] = useState({});
-  const [cnv, setCnv] = useState({});
-  const [fusions, setFusions] = useState({});  // { cellLineId: [fusion objects] }
-  const [genes, setGenes] = useState({ categories: {}, allGenes: [] });
-  const [crisprDep, setCrisprDep] = useState({});  // { "cellLineId|gene" → probability }
-  const [crisprEffect, setCrisprEffect] = useState({});  // { "cellLineId|gene" → gene effect score }
-  const [crisprScreenedLines, setCrisprScreenedLines] = useState(new Set());
-  const [rnaiEffect, setRnaiEffect] = useState({});  // { "cellLineId|gene" → gene effect score }
-  const [rnaiDep, setRnaiDep] = useState({});  // { "cellLineId|gene" → dependency probability }
-  const [rnaiScreenedLines, setRnaiScreenedLines] = useState(new Set());
-  const [expression, setExpression] = useState({});  // { "cellLineId|gene" → log2(TPM+1) }
-  const [expressionScreenedLines, setExpressionScreenedLines] = useState(new Set());
-  const [proteomics, setProteomics] = useState({});  // { "cellLineId|gene" → z-score }
-  const [proteomicsScreenedLines, setProteomicsScreenedLines] = useState(new Set());
-  const [drugSensitivity, setDrugSensitivity] = useState(null);  // full JSON: { drugList, data, screenedLines }
-  const [drugTargets, setDrugTargets] = useState({});  // { gene → [{n, m, i}] }
-  const [drugScreenedLines, setDrugScreenedLines] = useState(new Set());
-  const [lymphgen, setLymphgen] = useState({});  // { cellLineId → {s, c, src?, d?} }
+  const [core, setCore] = useState(null);       // eagerly loaded data
+  const [overlays, setOverlays] = useState({});  // { crispr: {...}, rnai: {...}, ... }
+  const [overlayStatus, setOverlayStatus] = useState({});  // { key: 'loading' | 'ready' | 'error' }
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const inflight = useRef({});
 
   useEffect(() => {
-    async function loadData() {
+    let cancelled = false;
+    async function loadCore() {
       try {
-        setLoading(true);
-
-        // Load all JSON files in parallel
-        // Core files (required): cell_lines, mutations, cnv, genes
-        // Optional files (graceful degradation): fusions, crispr, rnai, expression
-        const safeFetch = (url) => fetch(url).catch(() => ({ ok: false }));
-
-        const [cellLinesRes, mutationsRes, cnvRes, genesRes, fusionsRes, crisprRes, crisprEffectRes, rnaiRes, expressionRes, proteomicsRes, drugSensRes, drugTargetsRes, lymphgenRes] = await Promise.all([
-          fetch(`${process.env.PUBLIC_URL}/data/cell_lines.json`),
-          fetch(`${process.env.PUBLIC_URL}/data/mutations.json`),
-          fetch(`${process.env.PUBLIC_URL}/data/cnv.json`),
-          fetch(`${process.env.PUBLIC_URL}/data/genes.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/fusions.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/crispr_dependency.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/crispr_gene_effect.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/rnai_dependency.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/expression.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/proteomics.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/drug_sensitivity.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/drug_targets.json`),
-          safeFetch(`${process.env.PUBLIC_URL}/data/lymphgen.json`)
+        const [manifest, cellLines, mutationsData, cnvData, genesData, fusionsData, lymphgenData, drugTargetsData] = await Promise.all([
+          fetchJSON('manifest.json', { optional: true }),
+          fetchJSON('cell_lines.json'),
+          fetchJSON('mutations.json'),
+          fetchJSON('cnv.json'),
+          fetchJSON('genes.json'),
+          fetchJSON('fusions.json', { optional: true }),
+          fetchJSON('lymphgen.json', { optional: true }),
+          fetchJSON('drug_targets.json', { optional: true }),
         ]);
 
-        if (!cellLinesRes.ok || !mutationsRes.ok || !cnvRes.ok || !genesRes.ok) {
-          throw new Error('Failed to load data files');
-        }
-
-        const [cellLinesData, mutationsData, cnvData, genesData] = await Promise.all([
-          cellLinesRes.json(),
-          mutationsRes.json(),
-          cnvRes.json(),
-          genesRes.json()
-        ]);
-
-        // Fusions are optional (won't block app if missing)
-        const fusionsData = fusionsRes.ok ? await fusionsRes.json() : {};
-        setFusions(fusionsData);
-
-        // CRISPR dependency data (optional)
-        if (crisprRes.ok) {
-          const crisprData = await crisprRes.json();
-          const depMap = {};
-          (crisprData.dependencies || []).forEach(d => {
-            depMap[`${d.c}|${d.g}`] = d.p;
-          });
-          setCrisprDep(depMap);
-          setCrisprScreenedLines(new Set(crisprData.screenedLines || []));
-        }
-
-        // CRISPR gene effect data (optional)
-        if (crisprEffectRes.ok) {
-          const effectData = await crisprEffectRes.json();
-          const effectMap = {};
-          (effectData.effects || []).forEach(d => {
-            effectMap[`${d.c}|${d.g}`] = d.e;
-          });
-          setCrisprEffect(effectMap);
-        }
-
-        // RNAi DEMETER2 data (optional)
-        if (rnaiRes.ok) {
-          const rnaiData = await rnaiRes.json();
-          const rEffectMap = {};
-          const rDepMap = {};
-          (rnaiData.entries || []).forEach(d => {
-            const key = `${d.c}|${d.g}`;
-            if (d.e !== undefined) rEffectMap[key] = d.e;
-            if (d.p !== undefined) rDepMap[key] = d.p;
-          });
-          setRnaiEffect(rEffectMap);
-          setRnaiDep(rDepMap);
-          setRnaiScreenedLines(new Set(rnaiData.screenedLines || []));
-        }
-
-        // Gene expression RNA-seq data (optional)
-        if (expressionRes.ok) {
-          const exprData = await expressionRes.json();
-          const exprMap = {};
-          (exprData.entries || []).forEach(d => {
-            exprMap[`${d.c}|${d.g}`] = d.v;
-          });
-          setExpression(exprMap);
-          setExpressionScreenedLines(new Set(exprData.screenedLines || []));
-        }
-
-        // Proteomics z-score data (optional)
-        if (proteomicsRes.ok) {
-          const protData = await proteomicsRes.json();
-          const protMap = {};
-          (protData.entries || []).forEach(d => {
-            protMap[`${d.c}|${d.g}`] = d.v;
-          });
-          setProteomics(protMap);
-          setProteomicsScreenedLines(new Set(protData.screenedLines || []));
-        }
-
-        // Drug sensitivity data (optional)
-        if (drugSensRes.ok) {
-          const drugData = await drugSensRes.json();
-          setDrugSensitivity(drugData);
-          setDrugScreenedLines(new Set(drugData.screenedLines || []));
-        }
-
-        // Drug target mapping (optional)
-        if (drugTargetsRes.ok) {
-          const targetData = await drugTargetsRes.json();
-          setDrugTargets(targetData.geneTargets || {});
-        }
-
-        // LymphGen classification (optional)
-        if (lymphgenRes.ok) {
-          const lymphgenData = await lymphgenRes.json();
-          setLymphgen(lymphgenData);
-        }
-
-        setCellLines(cellLinesData);
-        setGenes(genesData);
-
-        // Create lookup maps for O(1) access
-        // Mutations: { "CELL_ID|GENE": [mutation objects] }
+        // Mutations: { "LINE|GENE": [records] } plus a per-line index
         const mutationMap = {};
+        const mutationsByLine = {};
         mutationsData.forEach(mut => {
           const key = `${mut.cellLineId}|${mut.gene}`;
-          if (!mutationMap[key]) {
-            mutationMap[key] = [];
-          }
-          mutationMap[key].push(mut);
+          (mutationMap[key] = mutationMap[key] || []).push(mut);
+          (mutationsByLine[mut.cellLineId] = mutationsByLine[mut.cellLineId] || []).push(mut);
         });
-        setMutations(mutationMap);
+        const mutationCounts = {};
+        Object.entries(mutationsByLine).forEach(([id, list]) => { mutationCounts[id] = list.length; });
 
-        // Pre-compute mutation counts per cell line: { cellLineId: totalCount }
-        const countMap = {};
-        for (const key in mutationMap) {
-          const cellLineId = key.substring(0, key.indexOf('|'));
-          countMap[cellLineId] = (countMap[cellLineId] || 0) + mutationMap[key].length;
+        const cnv = expandCnv(cnvData);
+        const fusions = fusionsData || {};
+
+        // Profiled sets: from the manifest, else derived from the data (v0.4 fallback)
+        const profiled = {};
+        const mp = manifest?.profiled || {};
+        Object.keys(mp).forEach(k => { profiled[k] = new Set(mp[k]); });
+        if (!profiled.mutations) {
+          profiled.mutations = new Set(mutationsData.filter(m => m.source !== 'Literature').map(m => m.cellLineId));
         }
-        setMutationCounts(countMap);
+        if (!profiled.cnv) profiled.cnv = new Set(Object.keys(cnv.byLine));
+        if (!profiled.fusions) {
+          profiled.fusions = new Set(cellLines.filter(cl => cl.inDepMap !== false && !cl.id.startsWith('KLINE-')).map(cl => cl.id));
+        }
+        if (!profiled.lymphgen) profiled.lymphgen = new Set(Object.keys(lymphgenData || {}));
 
-        // CNV: { "CELL_ID|GENE": { copyRatio, status } }
-        // copyRatio = relative CN (diploid=1.0); supports both old "log2" and new "copyRatio" keys
-        const cnvMap = {};
-        cnvData.forEach(c => {
-          const key = `${c.cellLineId}|${c.gene}`;
-          cnvMap[key] = { copyRatio: c.copyRatio ?? c.log2, status: c.status };
+        if (cancelled) return;
+        setCore({
+          manifest: manifest || null,
+          cellLines,
+          genes: genesData,
+          mutationMap,
+          mutationsByLine,
+          mutationCounts,
+          cnvMap: cnv.map,
+          cnvByLine: cnv.byLine,
+          cnvMeta: cnv.meta,
+          fusions,
+          fusionIndex: buildFusionIndex(fusions),
+          lymphgen: lymphgenData || {},
+          drugTargets: drugTargetsData?.geneTargets || {},
+          profiled,
         });
-        setCnv(cnvMap);
-
         setLoading(false);
       } catch (err) {
         console.error('Error loading data:', err);
-        setError(err.message);
-        setLoading(false);
+        if (!cancelled) {
+          setError(err.message);
+          setLoading(false);
+        }
       }
     }
-
-    loadData();
+    loadCore();
+    return () => { cancelled = true; };
   }, []);
 
-  // Helper functions
-  const getMutations = (cellLineId, gene) => {
-    return mutations[`${cellLineId}|${gene}`] || [];
-  };
-
-  const getCnv = (cellLineId, gene) => {
-    return cnv[`${cellLineId}|${gene}`] || null;
-  };
-
-  const hasMutation = (cellLineId, gene) => {
-    return getMutations(cellLineId, gene).length > 0;
-  };
-
-  const hasAlteration = (cellLineId, gene) => {
-    const muts = getMutations(cellLineId, gene);
-    const cnvData = getCnv(cellLineId, gene);
-    return muts.length > 0 || (cnvData && cnvData.status !== 'neutral');
-  };
-
-  const isBiallelic = (cellLineId, gene) => {
-    const muts = getMutations(cellLineId, gene);
-    if (muts.length === 0) return false;
-    const cnvData = getCnv(cellLineId, gene);
-    // Cell lines are clonal (~100% purity), so VAF ≥0.85 in diploid = biallelic
-    // (heterozygous mutations in diploid cell lines have VAF ≈ 50%)
-    const hasCNVLoss = cnvData && (cnvData.status === 'het_loss' || cnvData.status === 'hom_del');
-    const hasHighVAF = muts.some(m => m.af && m.af >= 0.85);
-    return hasCNVLoss || hasHighVAF;
-  };
-
-  // Get genes for a category within a panel
-  const getGenesByCategory = (panelId, category) => {
-    return genes.panels?.[panelId]?.categories?.[category] || [];
-  };
-
-  // Get the category for a gene within a specific panel
-  const getGeneCategory = (panelId, gene) => {
-    const panel = genes.panels?.[panelId];
-    if (!panel?.categories) return 'other';
-    for (const [category, geneList] of Object.entries(panel.categories)) {
-      if (geneList.includes(gene)) {
-        return category;
+  // Fetch an overlay's files the first time it is needed. Safe to call repeatedly.
+  const requestOverlay = useCallback((key) => {
+    if (!OVERLAY_FILES[key]) return Promise.resolve();
+    if (inflight.current[key]) return inflight.current[key];
+    setOverlayStatus(s => ({ ...s, [key]: 'loading' }));
+    const p = Promise.all(OVERLAY_FILES[key].map(f => fetchJSON(f))).then(files => {
+      let parsed;
+      if (key === 'crispr') {
+        const [effect, dep] = files;
+        parsed = {
+          meta: effect.meta,
+          screened: new Set(effect.screenedLines || dep.screenedLines || []),
+          effect: keyedMap(effect.effects, 'e'),
+          dep: keyedMap(dep.dependencies, 'p'),
+        };
+      } else if (key === 'rnai') {
+        const [r] = files;
+        parsed = { meta: r.meta, screened: new Set(r.screenedLines || []), effect: keyedMap(r.entries, 'e'), dep: keyedMap(r.entries, 'p') };
+      } else if (key === 'expression' || key === 'proteomics') {
+        const [r] = files;
+        parsed = { meta: r.meta, screened: new Set(r.screenedLines || []), values: keyedMap(r.entries, 'v') };
+      } else {
+        const [r] = files;
+        parsed = { meta: r.meta, screened: new Set(r.screenedLines || []), raw: r };
       }
-    }
-    return 'other';
-  };
+      setOverlays(o => ({ ...o, [key]: parsed }));
+      setOverlayStatus(s => ({ ...s, [key]: 'ready' }));
+    }).catch(err => {
+      console.error(`Error loading ${key} overlay:`, err);
+      inflight.current[key] = null;  // allow a retry
+      setOverlayStatus(s => ({ ...s, [key]: 'error' }));
+    });
+    inflight.current[key] = p;
+    return p;
+  }, []);
 
-  // Get panel info
-  const getPanel = (panelId) => {
-    return genes.panels?.[panelId] || null;
-  };
+  const value = useMemo(() => {
+    const c = core || {
+      cellLines: [], genes: { categories: {}, allGenes: [] }, mutationMap: {}, mutationsByLine: {}, mutationCounts: {},
+      cnvMap: {}, cnvByLine: {}, fusions: {}, fusionIndex: new Map(), lymphgen: {}, drugTargets: {}, profiled: {}, manifest: null,
+    };
+    const o = overlays;
+    const EMPTY = [];
+    const EMPTY_SET = new Set();
 
-  // Get all available panels
-  const getPanelList = () => {
-    if (!genes.panels) return [];
-    return Object.entries(genes.panels).map(([id, panel]) => ({
-      id,
-      name: panel.name,
-      description: panel.description,
-      geneCount: panel.allGenes?.length || 0
-    }));
-  };
+    // Before an overlay file arrives, the manifest already says which lines were screened
+    const screenedSet = (key) => o[key]?.screened || c.profiled[key] || EMPTY_SET;
+    const OVERLAY_LAYERS = new Set(['crispr', 'rnai', 'expression', 'proteomics', 'drug']);
 
-  // Get color for a category
-  const getCategoryColor = (category) => {
-    return genes.categoryColors?.[category] || '#6b7280';
-  };
+    const isProfiled = (layer, cellLineId) => {
+      const s = OVERLAY_LAYERS.has(layer) ? screenedSet(layer) : c.profiled[layer];
+      return !!s && s.has(cellLineId);
+    };
 
-  // Get gene info (mutation frequency, etc.)
-  const getGeneInfo = (gene) => {
-    return genes.geneInfo?.[gene] || null;
-  };
+    const getMutations = (cellLineId, gene) => c.mutationMap[`${cellLineId}|${gene}`] || EMPTY;
+    const getCnv = (cellLineId, gene) => c.cnvMap[`${cellLineId}|${gene}`] || null;
 
-  // Get mutation count for a cell line (across all genes) — O(1) lookup
-  const getMutationCount = (cellLineId) => {
-    return mutationCounts[cellLineId] || 0;
-  };
-
-  // Get all mutations for a cell line (O(n) scan — use on-demand, not in render loops)
-  const getMutationsForCellLine = (cellLineId) => {
-    const prefix = `${cellLineId}|`;
-    const result = [];
-    for (const key in mutations) {
-      if (key.startsWith(prefix)) {
-        const gene = key.substring(prefix.length);
-        mutations[key].forEach(mut => result.push({ ...mut, gene }));
+    const getGeneCategory = (panelId, gene) => {
+      const panel = c.genes.panels?.[panelId];
+      if (!panel?.categories) return 'other';
+      for (const [category, geneList] of Object.entries(panel.categories)) {
+        if (geneList.includes(gene)) return category;
       }
-    }
-    return result;
-  };
+      return 'other';
+    };
 
-  // Get fusions for a cell line — O(1) lookup
-  const getFusionsForCellLine = (cellLineId) => {
-    return fusions[cellLineId] || [];
-  };
+    const drugRaw = o.drug?.raw || null;
 
-  // Get all CNV data for a cell line (O(n) scan — use on-demand, not in render loops)
-  const getCnvForCellLine = (cellLineId) => {
-    const prefix = `${cellLineId}|`;
-    const result = [];
-    for (const key in cnv) {
-      if (key.startsWith(prefix)) {
-        const gene = key.substring(prefix.length);
-        result.push({ gene, ...cnv[key] });
-      }
-    }
-    return result;
-  };
+    return {
+      // Core data
+      manifest: c.manifest,
+      cellLines: c.cellLines,
+      genes: c.genes,
+      loading,
+      error,
+      profiled: c.profiled,
+      isProfiled,
+      cnvMeta: c.cnvMeta,
 
-  // CRISPR dependency helpers
-  const getCrisprDep = (cellLineId, gene) => {
-    const val = crisprDep[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      // Mutations / CNV / fusions
+      getMutations,
+      getCnv,
+      hasMutation: (id, gene) => getMutations(id, gene).length > 0,
+      getMutationCount: (id) => c.mutationCounts[id] || 0,
+      getMutationsForCellLine: (id) => c.mutationsByLine[id] || EMPTY,
+      getCnvForCellLine: (id) => c.cnvByLine[id] || EMPTY,
+      getFusionsForCellLine: (id) => c.fusions[id] || EMPTY,
+      fusionIndex: c.fusionIndex,
+      getFusionEntries: (id, gene) => c.fusionIndex.get(`${id}|${gene}`) || EMPTY,
 
-  // CRISPR gene effect helpers (negative=essential, positive=loss promotes growth)
-  const getCrisprEffect = (cellLineId, gene) => {
-    const val = crisprEffect[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      // Genes and panels
+      getGeneRole: (gene) => c.genes.geneRoles?.[gene] || null,
+      getGenesByCategory: (panelId, category) => c.genes.panels?.[panelId]?.categories?.[category] || EMPTY,
+      getGeneCategory,
+      getPanel: (panelId) => c.genes.panels?.[panelId] || null,
+      getPanelList: () => Object.entries(c.genes.panels || {}).map(([id, panel]) => ({
+        id, name: panel.name, description: panel.description, geneCount: panel.allGenes?.length || 0,
+      })),
+      getCategoryColor: (category) => c.genes.categoryColors?.[category] || '#6b7280',
+      getGeneInfo: (gene) => c.genes.geneInfo?.[gene] || null,
 
-  const hasCrisprData = (cellLineId) => {
-    return crisprScreenedLines.has(cellLineId);
-  };
+      // Overlays (fetched lazily; call requestOverlay(key) when one is switched on)
+      requestOverlay,
+      overlayStatus,
+      overlayMeta: (key) => o[key]?.meta || null,
 
-  // RNAi DEMETER2 helpers
-  const getRnaiEffect = (cellLineId, gene) => {
-    const val = rnaiEffect[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      getCrisprDep: (id, gene) => o.crispr?.dep[`${id}|${gene}`] ?? null,
+      getCrisprEffect: (id, gene) => o.crispr?.effect[`${id}|${gene}`] ?? null,
+      hasCrisprData: (id) => screenedSet('crispr').has(id),
+      crisprScreenedLines: screenedSet('crispr'),
 
-  const getRnaiDep = (cellLineId, gene) => {
-    const val = rnaiDep[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      getRnaiEffect: (id, gene) => o.rnai?.effect[`${id}|${gene}`] ?? null,
+      getRnaiDep: (id, gene) => o.rnai?.dep[`${id}|${gene}`] ?? null,
+      hasRnaiData: (id) => screenedSet('rnai').has(id),
+      rnaiScreenedLines: screenedSet('rnai'),
 
-  const hasRnaiData = (cellLineId) => {
-    return rnaiScreenedLines.has(cellLineId);
-  };
+      getExpression: (id, gene) => o.expression?.values[`${id}|${gene}`] ?? null,
+      hasExpressionData: (id) => screenedSet('expression').has(id),
+      expressionScreenedLines: screenedSet('expression'),
 
-  // Gene expression helpers (log2(TPM+1))
-  const getExpression = (cellLineId, gene) => {
-    const val = expression[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      getProteomics: (id, gene) => o.proteomics?.values[`${id}|${gene}`] ?? null,
+      hasProteomicsData: (id) => screenedSet('proteomics').has(id),
+      proteomicsScreenedLines: screenedSet('proteomics'),
 
-  const hasExpressionData = (cellLineId) => {
-    return expressionScreenedLines.has(cellLineId);
-  };
+      drugSensitivity: drugRaw,
+      getDrugSensitivity: (id, drugIdx) => {
+        const v = drugRaw?.data?.[id]?.[String(drugIdx)];
+        return v !== undefined ? v : null;
+      },
+      getDrugList: () => drugRaw?.drugList || EMPTY,
+      getDrugsForGene: (gene) => c.drugTargets[gene] || EMPTY,
+      getTopSensitiveDrugs: (id, n = 10) => {
+        const cellData = drugRaw?.data?.[id];
+        if (!cellData) return EMPTY;
+        const drugList = drugRaw.drugList || [];
+        return Object.entries(cellData)
+          .map(([idx, val]) => ({ drug: drugList[parseInt(idx, 10)], value: val }))
+          .filter(e => e.drug)
+          .sort((a, b) => a.value - b.value)  // more negative log2 fold-change = more sensitive
+          .slice(0, n);
+      },
+      hasDrugData: (id) => screenedSet('drug').has(id),
+      drugScreenedLines: screenedSet('drug'),
 
-  // Proteomics helpers (z-score)
-  const getProteomics = (cellLineId, gene) => {
-    const val = proteomics[`${cellLineId}|${gene}`];
-    return val !== undefined ? val : null;
-  };
+      getLymphgenSubtype: (id) => c.lymphgen[id] || null,
+    };
+  }, [core, overlays, overlayStatus, loading, error, requestOverlay]);
 
-  const hasProteomicsData = (cellLineId) => {
-    return proteomicsScreenedLines.has(cellLineId);
-  };
-
-  // Drug sensitivity helpers
-  const getDrugSensitivity = (cellLineId, drugIdx) => {
-    if (!drugSensitivity?.data?.[cellLineId]) return null;
-    const val = drugSensitivity.data[cellLineId][String(drugIdx)];
-    return val !== undefined ? val : null;
-  };
-
-  const getDrugList = () => {
-    return drugSensitivity?.drugList || [];
-  };
-
-  const getDrugsForGene = (gene) => {
-    return drugTargets[gene] || [];
-  };
-
-  const getTopSensitiveDrugs = (cellLineId, n = 10) => {
-    if (!drugSensitivity?.data?.[cellLineId]) return [];
-    const cellData = drugSensitivity.data[cellLineId];
-    const drugList = drugSensitivity.drugList || [];
-    const entries = Object.entries(cellData)
-      .map(([idx, val]) => ({
-        drug: drugList[parseInt(idx)],
-        value: val
-      }))
-      .filter(e => e.drug)
-      .sort((a, b) => a.value - b.value);  // lower AUC = more sensitive
-    return entries.slice(0, n);
-  };
-
-  const hasDrugData = (cellLineId) => {
-    return drugScreenedLines.has(cellLineId);
-  };
-
-  // LymphGen classification helper
-  const getLymphgenSubtype = (cellLineId) => {
-    return lymphgen[cellLineId] || null;
-  };
-
-  const value = {
-    cellLines,
-    genes,
-    loading,
-    error,
-    getMutations,
-    getCnv,
-    hasMutation,
-    hasAlteration,
-    isBiallelic,
-    getGenesByCategory,
-    getGeneCategory,
-    getMutationCount,
-    getMutationsForCellLine,
-    getCnvForCellLine,
-    getFusionsForCellLine,
-    getPanel,
-    getPanelList,
-    getCategoryColor,
-    getGeneInfo,
-    getCrisprDep,
-    getCrisprEffect,
-    hasCrisprData,
-    crisprScreenedLines,
-    getRnaiEffect,
-    getRnaiDep,
-    hasRnaiData,
-    rnaiScreenedLines,
-    getExpression,
-    hasExpressionData,
-    expressionScreenedLines,
-    getProteomics,
-    hasProteomicsData,
-    proteomicsScreenedLines,
-    getDrugSensitivity,
-    getDrugList,
-    getDrugsForGene,
-    getTopSensitiveDrugs,
-    hasDrugData,
-    drugScreenedLines,
-    drugSensitivity,
-    getLymphgenSubtype
-  };
-
-  return (
-    <DataContext.Provider value={value}>
-      {children}
-    </DataContext.Provider>
-  );
+  return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }
 
 export function useData() {

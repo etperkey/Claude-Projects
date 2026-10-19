@@ -1,12 +1,11 @@
 .display-options .toggle-option {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  padding: 4px 6px;
+  padding: 3px 6px;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .display-options .toggle-option:hover {
@@ -14,114 +13,54 @@
 }
 
 .display-options .toggle-option input {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
   accent-color: var(--accent-primary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .display-options .toggle-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
-.legend-mini {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-color);
-}
-
-.legend-mini .legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.65rem;
+.display-options .toggle-count {
   color: var(--text-secondary);
 }
 
-.mutation-indicator {
-  width: 10px;
-  height: 10px;
-  background: #64748b;
-  border-radius: 2px;
+.display-options .toggle-status {
+  color: #1d4ed8;
+  font-style: italic;
 }
 
-.mutation-indicator.gof {
-  background: #16a34a;
+.display-options .toggle-error {
+  color: #b91c1c;
 }
 
-.mutation-indicator.high-impact {
-  background: #1e293b;
+.display-options .overlay-group {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  padding-top: 6px;
+  margin-top: 4px;
 }
 
-.compound-indicator {
-  width: 10px;
-  height: 10px;
-  background: #64748b;
-  border-radius: 2px;
-  position: relative;
-}
-
-.compound-indicator .circle-badge {
-  position: absolute;
-  bottom: -2px;
-  left: -2px;
-  width: 6px;
-  height: 6px;
-  background: #fbbf24;
-  border-radius: 50%;
-  border: 1px solid white;
-}
-
-.loh-indicator {
-  width: 10px;
-  height: 10px;
-  background: #1e293b;
-  border-radius: 2px;
-  position: relative;
-}
-
-.loh-indicator .star-badge {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  font-size: 8px;
-  color: #ef4444;
-  text-shadow: 0 0 2px white, 0 0 2px white;
-}
-
-.legend-section-label {
-  font-size: 0.55rem;
+.display-options .overlay-group legend {
+  font-size: 0.6875rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  color: var(--text-muted);
-  margin-top: 6px;
-  margin-bottom: 2px;
-}
-
-.legend-section-label:first-child {
-  margin-top: 0;
-}
-
-.cnv-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(0,0,0,0.15);
-  flex-shrink: 0;
+  color: var(--text-secondary);
+  padding: 0 0 4px;
 }
 
 .legend-note {
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid var(--border-color);
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  line-height: 1.3;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
 }
 
 .legend-note strong {
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }

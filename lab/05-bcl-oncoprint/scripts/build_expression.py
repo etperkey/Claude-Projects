@@ -20,16 +20,15 @@ from pathlib import Path
 import statistics
 
 # Paths
+from config import CACHE_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
 SCRIPT_DIR = Path(__file__).parent
-PROJECT_DIR = SCRIPT_DIR.parent
-OUTPUT_DIR = PROJECT_DIR / "public" / "data"
 CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 GENES_JSON = OUTPUT_DIR / "genes.json"
 
 # DepMap 24Q4 OmicsExpressionProteinCodingGenesTPMLogp1.csv (~506 MB)
 # File ID 51065489 from Figshare article 27993248 (DepMap 24Q4 Public)
 DEPMAP_URL = "https://ndownloader.figshare.com/files/51065489"
-LOCAL_CACHE = SCRIPT_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
+LOCAL_CACHE = CACHE_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
 
 
 def download_if_needed():
@@ -50,14 +49,14 @@ def download_if_needed():
 
 def load_our_cell_lines():
     """Load our NHL cell line IDs from the existing cell_lines.json."""
-    with open(CELL_LINES_JSON, "r") as f:
+    with open(CELL_LINES_JSON, "r", encoding="utf-8") as f:
         cell_lines = json.load(f)
     return {cl["id"]: cl["name"] for cl in cell_lines}
 
 
 def load_panel_genes():
     """Load all genes from our gene panels."""
-    with open(GENES_JSON, "r") as f:
+    with open(GENES_JSON, "r", encoding="utf-8") as f:
         genes_data = json.load(f)
 
     all_genes = set()
@@ -182,6 +181,10 @@ def build_expression_data():
     output = {
         "meta": {
             "source": "DepMap 24Q4 RNA-seq",
+            "release": RELEASES["depmap"]["label"],
+            "doi": RELEASES["depmap"]["doi"],
+            "license": RELEASES["depmap"]["license"],
+            "units": "log2(TPM + 1)",
             "description": "Gene expression as log2(TPM+1). Higher values = more highly expressed.",
             "nhlLinesTotal": len(our_lines),
             "nhlLinesScreened": len(screened_lines),
@@ -192,7 +195,7 @@ def build_expression_data():
     }
 
     output_path = OUTPUT_DIR / "expression.json"
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(output, f, separators=(",", ":"))
 
     size_kb = output_path.stat().st_size / 1024

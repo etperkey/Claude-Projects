@@ -14,3 +14,8 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Python bytecode
+__pycache__/
+scripts/hgnc_complete_set.txt
+scripts/lymphgen_input/initStudy_response.html

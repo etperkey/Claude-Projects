@@ -515,3 +515,190 @@
 .info-item a:hover {
   text-decoration: underline;
 }
+
+/* ── v0.5 additions ─────────────────────────────── */
+
+/* Accessible link colour (≥ 4.5:1 on white and on the tertiary background) */
+.db-link {
+  color: #1d4ed8;
+}
+.db-link:hover,
+.db-link:focus-visible {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.db-link.static {
+  color: #334155;
+}
+
+.modal-content:focus {
+  outline: none;
+}
+.modal-content :focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.role-badge,
+.who5-badge {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid #94a3b8;
+  color: #334155;
+  background: #f8fafc;
+}
+
+/* Profiling status */
+.profile-section {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.cell-summary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 8px;
+}
+.cell-summary.not-profiled {
+  color: #7c2d12;
+}
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.profile-chip {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.profile-chip.on {
+  color: #14532d;
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+.profile-chip.off {
+  color: #7c2d12;
+  background: repeating-linear-gradient(135deg, #fff7ed, #fff7ed 4px, #ffedd5 4px, #ffedd5 8px);
+  border-color: #fdba74;
+}
+.no-data-note.not-profiled {
+  color: #7c2d12;
+  font-style: normal;
+  font-weight: 500;
+}
+.no-data-note.small,
+.small {
+  font-size: 0.72rem;
+}
+
+/* Cell line notes */
+.note-section {
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+}
+.note-section p {
+  color: #78350f;
+  font-size: 0.8rem;
+  margin: 0;
+}
+.note-section p + p {
+  margin-top: 6px;
+}
+
+/* Mutation classes (cBioPortal colours) */
+.class-badge {
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #fff;
+  background: #008000;
+}
+.class-badge.truncating { background: #000; }
+.class-badge.splice { background: #b45309; }
+.class-badge.inframe { background: #993404; }
+.class-badge.missense { background: #008000; }
+.class-badge.other { background: #6d28d9; }
+
+.impact-badge.fusion {
+  background: #8b00c9;
+}
+.source-badge {
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #4c1d95;
+  background: #f5f3ff;
+  border: 1px solid #a78bfa;
+}
+.annotation-row {
+  grid-column: 1 / -1;
+}
+.annotation-row .value {
+  color: #4c1d95;
+}
+.ref-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cnv-data-item.wide {
+  grid-column: 1 / -1;
+}
+.cnv-data-label.caveat,
+.cnv-data-value.caveat {
+  color: #92400e;
+}
+
+.muted {
+  color: #475569;
+}
+.lymphgen-block {
+  grid-column: 1 / -1;
+}
+.lg-call {
+  color: #5b21b6;
+}
+.tlg-call {
+  color: #3730a3;
+}
+.tlg-line {
+  display: block;
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-close,
+  .db-link {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .mutation-details,
+  .cnv-data-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
