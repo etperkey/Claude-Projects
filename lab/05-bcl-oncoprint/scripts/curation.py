@@ -76,9 +76,12 @@ COO_MAP = {
     # EJ-1 (DepMap ACH-003100) is MDA-EJ-1, a DLBCL with t(14;18) and t(8;14) (Goy 2003),
     # not the T24-derived bladder line of the same name. COO taken from its EZB genotype.
     "EJ1": "DLBCL_GCB",
+    "OCILY8": "DLBCL_GCB",
     # ABC
     "OCILY3": "DLBCL_ABC", "NUDUL1": "DLBCL_ABC", "OCILY10": "DLBCL_ABC", "RI1": "DLBCL_ABC",
-    "U2904": "DLBCL_ABC", "U2932": "DLBCL_ABC", "U2946": "DLBCL_ABC",
+    "U2904": "DLBCL_ABC", "U2932": "DLBCL_ABC", "U2946": "DLBCL_ABC", "SUDHL2": "DLBCL_ABC", "TMD8": "DLBCL_ABC",
+    # Burkitt lines DepMap 26Q3 files under Non-Hodgkin Lymphoma
+    "RAJI": "Burkitt", "RAMOS": "Burkitt",
     # PMBL: FARAGE and U-2940 cluster with PMBL by DSMZ gene-expression profiling (Drexler 2015; Dai 2015)
     "U2940": "PMBL", "KARPAS1106P": "PMBL", "FARAGE": "PMBL",
     # Other / unclassified DLBCL
@@ -135,11 +138,19 @@ CELL_LINE_NOTES = {
     "OCILY-132": "OCI-Ly13.2 (Cellosaurus CVCL_8797). DLBCL NOS; insufficient data for COO.",
     "Z-138": ("Mantle cell lymphoma, blastoid variant; the patient's neoplasm carried t(11;14)(q13;q32) "
               "(Medeiros 2005).", ["medeiros2005"]),
-    "OCI-Ly10": ("DepMap has no DNA or RNA profile for OCI-Ly10 in 24Q4. Its MYD88 L265P comes from Cellosaurus "
-                 "(citing Ngo 2011); MYC/IG and BCL2 rearrangements are reported by FISH (Li 2019).",
+    "OCI-Ly10": ("DepMap has no DNA or RNA profile for OCI-Ly10 (24Q4 through 26Q3). Its MYD88 L265P comes from "
+                 "Cellosaurus (citing Ngo 2011); MYC/IG and BCL2 rearrangements are reported by FISH (Li 2019).",
                  ["ngo2011", "li2019"]),
-    "BCP-1": "DepMap has no mutation or copy-number profile for BCP-1 in 24Q4 (not profiled ≠ wild-type).",
-    "MEC2": "DepMap has no mutation or copy-number profile for MEC2 in 24Q4 (not profiled ≠ wild-type).",
+    "BCP-1": "DepMap has no mutation or copy-number profile for BCP-1 (24Q4 through 26Q3; not profiled ≠ wild-type).",
+    "MEC2": "DepMap has no mutation or copy-number profile for MEC2 (24Q4 through 26Q3; not profiled ≠ wild-type).",
+    "SU-DHL-2": ("ABC-DLBCL. Added to DepMap after 24Q4. MYC/IG and BCL2 rearrangements by FISH (Li 2019). DepMap's "
+                 "MYD88 p.S209R is the S222R reported by Ngo 2011, numbered on MANE Select NM_002468.5.",
+                 ["li2019", "ngo2011"]),
+    "OCI-LY8": "Ontario Cancer Institute GCB-DLBCL line. Added to DepMap after 24Q4.",
+    "TMD8": "ABC-DLBCL. Added to DepMap after 24Q4; DepMap calls MYD88 L265P and CD79B Y196H.",
+    "OCI-LY4": "DepMap: DLBCL NOS. Added to DepMap after 24Q4; no COO assigned here.",
+    "Raji": "Burkitt lymphoma. DepMap 26Q3 files it under Non-Hodgkin Lymphoma; kept here as Burkitt.",
+    "Ramos": "Burkitt lymphoma. DepMap 26Q3 files it under Non-Hodgkin Lymphoma; kept here as Burkitt.",
 }
 
 # Lines derived from the same patient (not independent models)
@@ -184,23 +195,14 @@ DEPOSITORY_IDS = {
     "Farage": {"atcc": "CRL-2630"}, "RC-K8": {"dsmz": "ACC-561"}, "HF": {"atcc": "CRL-3383"},
     "RC": {"atcc": "CRL-3382"}, "U-2973": {"dsmz": "ACC-642"}, "KARPAS-1106P": {"dsmz": "ACC-545"},
     "SU-DHL-16": {"dsmz": "ACC-577", "atcc": "CRL-2964"}, "MC116": {"dsmz": "ACC-82", "atcc": "CRL-1649"},
+    "SU-DHL-2": {"dsmz": "ACC-902", "atcc": "CRL-2956"},
 }
 
 # Lab lines that DepMap does not profile. Placeholder ids are kept for URL
 # compatibility; nothing here is an internal sample.
+# SU-DHL-2 (was KLINE-001) and OCI-LY8 (was KLINE-002) were added to DepMap after
+# 24Q4 and now come from DepMap (ACH-002498, ACH-003490).
 NON_DEPMAP_LINES = [
-    {"id": "KLINE-001", "name": "SU-DHL-2", "strippedName": "SUDHL2", "subtype": "DLBCL_ABC",
-     "disease": "Mature B-Cell Neoplasms", "oncotreeSubtype": "Diffuse Large B-Cell Lymphoma, ABC",
-     "sex": "Female", "age": "73", "primaryOrMetastasis": "Metastatic", "sampleSite": "pleural_effusion",
-     "cellosaurusId": "CVCL_9550", "atccId": "CRL-2956", "dsmzId": "ACC-902",
-     "notes": ("Not a DepMap model, so no DepMap data. MYD88 S222R (Cellosaurus, citing Ngo 2011); MYC/IG and BCL2 "
-               "rearrangements by FISH (Li 2019)."),
-     "refs": ["ngo2011", "li2019"]},
-    {"id": "KLINE-002", "name": "OCI-Ly8", "strippedName": "OCILy8", "subtype": "DLBCL_GCB",
-     "disease": "Mature B-Cell Neoplasms", "oncotreeSubtype": "Diffuse Large B-Cell Lymphoma, GCB",
-     "sex": "Male", "age": "58", "primaryOrMetastasis": "", "sampleSite": "lymph_node",
-     "cellosaurusId": "CVCL_8803",
-     "notes": "Not a DepMap model, so no DepMap data. Ontario Cancer Institute GCB-DLBCL line.", "refs": []},
     {"id": "KLINE-003", "name": "HBL-1", "strippedName": "HBL1", "subtype": "DLBCL_ABC",
      "disease": "Mature B-Cell Neoplasms", "oncotreeSubtype": "Diffuse Large B-Cell Lymphoma, ABC",
      "sex": "Male", "age": "65", "primaryOrMetastasis": "Metastatic", "sampleSite": "pleural_effusion",
@@ -214,14 +216,31 @@ NON_DEPMAP_LINES = [
 # Mutations
 # ─────────────────────────────────────────────────────────────────────────────
 
-# DepMap 24Q4 annotates these coordinates to the wrong gene. Rows at the
-# coordinate are re-assigned to the right gene (hg38).
+# Variants DepMap annotates to the wrong gene (24Q4) or names on a transcript
+# other than the one the literature uses (26Q3). Rows at the coordinate (hg38)
+# are shown under the conventional name. Notes are filled per row:
+# noteWrongGene when DepMap's gene differs, noteRenamed otherwise.
 COORDINATE_RESCUES = [
     {"chrom": "chr3", "pos": "38141150", "ref": "T", "alt": "C", "gene": "MYD88",
      "proteinChange": "p.L265P", "dnaChange": "MYD88 c.794T>C", "consequence": "missense_variant",
      "impact": "MODERATE", "hotspot": True, "entrezGeneId": "4615", "uniprotId": "Q99836",
-     "note": ("DepMap 24Q4 annotates chr3:38141150 T>C to ACAA1 as an upstream_gene_variant. This is the hg38 "
-              "position of MYD88 c.794T>C (p.L265P), so the call is re-assigned to MYD88 here."),
+     "noteWrongGene": ("{release} annotates chr3:38141150 T>C to {gene} ({consequence}). This is the hg38 "
+                       "position of MYD88 c.794T>C (p.L265P), so the call is re-assigned to MYD88 here."),
+     "refs": ["ngo2011"]},
+]
+
+# Genes whose protein numbering in DepMap (MANE Select transcript) differs from the
+# numbering the lymphoma literature uses. Residue numbers on that transcript are
+# shifted by `offset` for display; DepMap's name is kept in originalProteinChange.
+# MYD88: DepMap 26Q3 annotates on ENST00000650905 / NM_002468.5, which starts 13
+# residues later than NM_002468.4 (NP_002459.2), the reference for L265P, S222R,
+# S219C and M232T (Ngo 2011). DepMap's p.L252P is c.755T>C on NM_002468.5,
+# i.e. c.794T>C p.L265P on NM_002468.4.
+TRANSCRIPT_RENUMBERING = [
+    {"gene": "MYD88", "transcript": "ENST00000650905", "offset": 13, "legacy": "NM_002468.4 (NP_002459.2)",
+     "note": ("{release} names this variant {protein} on MANE Select NM_002468.5 ({transcript}). The lymphoma "
+              "literature numbers MYD88 on NM_002468.4, 13 residues longer at the N-terminus, so it is shown "
+              "as {legacy_protein} (for example DepMap p.L252P = the p.L265P hotspot)."),
      "refs": ["ngo2011"]},
 ]
 
@@ -234,8 +253,6 @@ LITERATURE_MUTATIONS = [
      "hotspot": True, "source": CELLOSAURUS_RECORD, "refs": ["ngo2011"]},
     {"line": "HBL-1", "gene": "CD79B", "proteinChange": "p.Y196F", "consequence": "missense_variant", "zygosity": "heterozygous",
      "hotspot": True, "source": CELLOSAURUS_RECORD, "refs": ["davis2010"]},
-    {"line": "SU-DHL-2", "gene": "MYD88", "proteinChange": "p.S222R", "consequence": "missense_variant", "zygosity": "heterozygous",
-     "hotspot": False, "source": CELLOSAURUS_RECORD, "refs": ["ngo2011"]},
 ]
 
 # Gene roles used for display only (gain-of-function vs loss-of-function colouring
@@ -370,5 +387,6 @@ IG_OTHER_MIN_READS = 100
 # Highly expressed housekeeping genes that form IG chimeras as RNA-seq artefacts
 HOUSEKEEPING_PARTNERS = set("EEF1A1 GAPDH PTMA PTMAP5 NCL ACTB ACTG1 EIF1 ANP32B HNRNPUL1 UQCRH CD74 HLA-A LY6E TMSB4X B2M".split())
 
-# Partner-name patterns that mark a non-IG RNA-seq fusion as noise.
-NOISE_FUSION_PARTNER = r"^(MT-|RP[LS]\d|AC\d{6}\.|AL\d{6}\.|AP\d{6}\.|LINC\d|MIR\d)"
+# Partner-name patterns that mark a non-IG RNA-seq fusion as noise. NC_00xxxx are
+# viral genomes (26Q3 reports EBV-host chimeras such as BACH2--NC_007605.1@HHV4_...).
+NOISE_FUSION_PARTNER = r"^(MT-|RP[LS]\d|AC\d{6}\.|AL\d{6}\.|AP\d{6}\.|LINC\d|MIR\d|NC_\d{6}|5S_rRNA)"

@@ -1,0 +1,8 @@
+# Only for run_lgsig.py (python scripts/build_all.py --lgsig). The model was pickled
+# with scikit-learn 1.4.2 inside an imbalanced-learn Pipeline.
+scikit-learn==1.4.2
+imbalanced-learn==0.12.4
+pydeseq2>=0.5,<0.6
+joblib
+numpy
+pandas

@@ -8,12 +8,12 @@ Order of evidence:
      (build_lymphgen_input.py → submit_lymphgen.py). A line the tool left
      unclassified is recorded as s="Other", so the app can say "LymphGen ran:
      unclassified" rather than "no data".
-  3. tLymphGen (tl/tlp/tlall): the expression-based classifier from the Kline lab,
-     the pre-publication 450-gene version of LymphGen-Sig (Tumuluru et al.,
-     J Clin Oncol 2026, doi:10.1200/JCO-26-00451). It is attached to every line it
-     scored but never overrides a genetic result; it becomes the shown call
-     (c="tlg") only for a DLBCL line with no genetic data at all, and only when its
-     top score beats the runner-up by at least TLG_MIN_MARGIN.
+  3. LymphGen-Sig (tl/tlp/tlall; run_lgsig.py): the published expression-based
+     classifier from the Kline lab (294 genes; Tumuluru et al., J Clin Oncol 2026,
+     doi:10.1200/JCO-26-00451). It is attached to every line it scored but never
+     overrides a genetic result; it becomes the shown call (c="tlg") only for a
+     DLBCL line with no genetic data at all, and only when its top score beats the
+     runner-up by at least TLG_MIN_MARGIN.
 
 v0.4 also had a heuristic pass that added "MCD" because DepMap had no MYD88 calls;
 MYD88 L265P is now rescued, so the heuristic is gone.
@@ -24,7 +24,7 @@ from config import SCRIPT_DIR, read_json, write_json
 from curation import REFS
 
 RESULT_FILE = SCRIPT_DIR / "lymphgen_input" / "results" / "BCL_Oncoprint" / "BCL_Oncoprint_Result.txt"
-TLG_FILE = SCRIPT_DIR / "tlymphgen_results.tsv"
+TLG_FILE = SCRIPT_DIR / "lgsig_results.tsv"
 LG2_MIN_CONFIDENCE = 0.5
 TLG_MIN_MARGIN = 0.05
 

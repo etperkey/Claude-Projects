@@ -88,7 +88,7 @@ export const OVERLAY_INFO = {
   crispr: {
     label: 'CRISPR gene effect',
     units: '(Chronos)',
-    source: 'DepMap Public 24Q4 CRISPR (Chronos)',
+    source: 'DepMap Public 26Q3 CRISPR (Chronos)',
     low: 'dependent', high: 'KO helps growth', extreme: 'dependent',
     note: 'Red = dependency (more negative Chronos score; −1 ≈ median of common-essential genes). Blue = knockout increases growth.',
   },
@@ -102,7 +102,7 @@ export const OVERLAY_INFO = {
   expression: {
     label: 'Expression',
     units: 'log2(TPM+1)',
-    source: 'DepMap Public 24Q4 RNA-seq',
+    source: 'DepMap Public 26Q3 RNA-seq',
     low: 'not expressed', high: 'high', extreme: 'highly expressed',
     note: 'Grey = not expressed; yellow → red = increasing expression, log2(TPM+1).',
   },
@@ -138,7 +138,7 @@ export function describeLymphgen(lg) {
   if (!lg) return 'LymphGen: not classified';
   const parts = [];
   if (lg.c === 'tlg') {
-    parts.push(`LymphGen: no genetic call. tLymphGen (expression-based; pre-publication LymphGen-Sig model, Tumuluru et al. J Clin Oncol 2026): ${lg.s}, score ${lg.tlp?.toFixed(2) ?? '—'} — chance 0.25`);
+    parts.push(`LymphGen: no genetic call. LymphGen-Sig (expression-based; Tumuluru et al. J Clin Oncol 2026): ${lg.s === 'Other' ? `near-tie (nearest ${lg.tl}sig)` : `${lg.s}sig`}, score ${lg.tlp?.toFixed(2) ?? '—'} — chance 0.25`);
   } else {
     let src;
     if (lg.c === 'lit') src = lg.src || 'published call';
@@ -147,11 +147,11 @@ export function describeLymphgen(lg) {
     parts.push(`LymphGen: ${lg.s} (${src})`);
     if (lg.d?.length) parts.push(`Drivers: ${lg.d.join(', ')}`);
     if (lg.tl) {
-      parts.push(`tLymphGen (expression-based; pre-publication LymphGen-Sig model, Tumuluru et al. J Clin Oncol 2026): ${lg.tl}, score ${lg.tlp?.toFixed(2) ?? '—'} — chance 0.25${lg.tl !== lymphgenParts(lg)[0] ? ' (disagrees)' : ''}`);
+      parts.push(`LymphGen-Sig (expression-based; Tumuluru et al. J Clin Oncol 2026): ${lg.tl}sig, score ${lg.tlp?.toFixed(2) ?? '—'} — chance 0.25${lg.tl !== lymphgenParts(lg)[0] ? ' (disagrees)' : ''}`);
     }
   }
   if (lg.tlall && typeof lg.tlall === 'object') {
-    parts.push(`tLymphGen scores: ${Object.entries(lg.tlall).map(([k, v]) => `${k} ${Number(v).toFixed(2)}`).join(', ')}`);
+    parts.push(`LymphGen-Sig scores: ${Object.entries(lg.tlall).map(([k, v]) => `${k} ${Number(v).toFixed(2)}`).join(', ')}`);
   }
   return parts.join('\n');
 }

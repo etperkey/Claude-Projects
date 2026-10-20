@@ -32,7 +32,7 @@ const BADGE_TOOLTIPS = {
   'No literature': 'No CIViC, COSMIC, ClinVar or Hess-driver annotation for this variant',
   'Literature call': 'Variant curated from a publication (DepMap did not profile this line)',
   'Re-annotated': 'DepMap call re-assigned to this gene by genomic coordinate',
-  'RNA-seq': 'Detected by STAR-Fusion in DepMap RNA-seq (24Q4)',
+  'RNA-seq': 'Detected in DepMap RNA-seq fusion calls',
 };
 
 function badgeClass(badge) {
@@ -273,8 +273,8 @@ function ContextMenu() {
               {call && <span className="lymphgen-subtype">{call}</span>}
               <span className="lymphgen-source">({source})</span>
               {lg.tl && (
-                <span className="lymphgen-source tlg" title="tLymphGen: expression-based, pre-publication version of LymphGen-Sig (Tumuluru et al., J Clin Oncol 2026). Chance score = 0.25.">
-                  tLymphGen: {lg.tl} (score {lg.tlp?.toFixed(2)}; chance 0.25)
+                <span className="lymphgen-source tlg" title="LymphGen-Sig: expression-based classifier (294 genes; Tumuluru et al., J Clin Oncol 2026). Chance score = 0.25.">
+                  LymphGen-Sig: {lg.tl}sig (score {lg.tlp?.toFixed(2)}; chance 0.25)
                 </span>
               )}
             </div>

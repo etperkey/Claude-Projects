@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Build cell_lines.json: the 94 DepMap NHL models plus the lab lines DepMap does
-not profile (curation.NON_DEPMAP_LINES).
+Build cell_lines.json: the DepMap NHL models selected by filter_nhl.py (98 in 26Q3)
+plus the lab lines DepMap does not profile (curation.NON_DEPMAP_LINES).
 
 Replaces the cell-line part of the retired update_data.py. Cellosaurus ids come
 from DepMap's RRID column (the old hand-typed table had three wrong ids);
@@ -9,7 +9,7 @@ repository ids, notes, cell-of-origin and same-donor groups come from curation.p
 """
 import csv
 
-from config import DEPMAP_DIR, write_json
+from config import DEPMAP_DIR, model_csv, write_json
 from curation import (COO_MAP, CELL_LINE_NOTES, DEPOSITORY_IDS, NON_DEPMAP_LINES, REFS,
                       SAME_DONOR_GROUPS)
 
@@ -61,7 +61,7 @@ def main():
     with open(DEPMAP_DIR / "NHL_cell_lines.csv", encoding="utf-8") as f:
         nhl = list(csv.DictReader(f))
     rrid = {}
-    with open(DEPMAP_DIR / "Model_24Q4.csv", encoding="utf-8") as f:
+    with open(model_csv(), encoding="utf-8") as f:
         for row in csv.DictReader(f):
             rrid[row["ModelID"]] = row.get("RRID", "").strip()
 

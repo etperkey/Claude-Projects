@@ -18,4 +18,5 @@ Thumbs.db
 # Python bytecode
 __pycache__/
 scripts/hgnc_complete_set.txt
+scripts/models/
 scripts/lymphgen_input/initStudy_response.html

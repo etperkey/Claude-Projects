@@ -16,7 +16,7 @@ import csv
 import statistics
 import urllib.request
 
-from config import CACHE_DIR, DEPMAP_DIR, RELEASES, n_lines_total, read_json, write_json
+from config import CACHE_DIR, RELEASES, model_csv, n_lines_total, read_json, write_json
 
 csv.field_size_limit(2 ** 30)
 
@@ -47,9 +47,7 @@ def accession_to_symbol():
 
 
 def sidm_to_ach():
-    model = DEPMAP_DIR / "Model_24Q4.csv"
-    if not model.exists():
-        model = CACHE_DIR / "Model.csv"
+    model = model_csv()
     out = {}
     with open(model, encoding="utf-8") as f:
         for row in csv.DictReader(f):

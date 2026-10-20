@@ -37,7 +37,7 @@ function ExportControls() {
   );
 
   const panelSlug = selectedPanels.join('+');
-  const depmapRelease = manifest?.releases?.depmap || 'DepMap Public 24Q4';
+  const depmapRelease = manifest?.releases?.depmap || 'DepMap Public 26Q3';
 
   const imageOptions = useCallback(() => {
     const ov = overlayDescriptor(overlay, data, selectedDrug);

@@ -2,12 +2,12 @@
 """
 Build CRISPR dependency data for the BCL Oncoprint.
 
-Downloads DepMap 24Q4 CRISPRGeneDependency.csv (gene-level dependency probabilities
-from Chronos) and extracts data for NHL cell lines in our panel.
+Reads DepMap CRISPRGeneDependency.csv (gene-level dependency probabilities from
+Chronos; release in config.RELEASES) and extracts data for NHL cell lines in our panel.
 
 Output: public/data/crispr_dependency.json
 
-Source: DepMap 24Q4 (2024-Q4) CRISPR Genome-Wide Knockout Screens
+Source: DepMap CRISPR Genome-Wide Knockout Screens
   Probability that knocking out the gene has a cell growth effect.
   Values near 1 = strongly dependent; near 0 = not dependent.
 """
@@ -21,16 +21,16 @@ import urllib.request
 from pathlib import Path
 
 # Paths
-from config import CACHE_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
+from config import CACHE_DIR, DEPMAP_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
 SCRIPT_DIR = Path(__file__).parent
 CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 GENES_JSON = OUTPUT_DIR / "genes.json"
 
-# DepMap 24Q4 CRISPRGeneDependency.csv (~421 MB)
-# Gene-level dependency probability (Chronos)
-# File ID 51064631 from Figshare article 27993248 (DepMap 24Q4 Public)
+# CRISPRGeneDependency.csv from the release folder (26Q3 and later are portal-only
+# downloads). The figshare URL is the 24Q4 file, used only when no local copy exists.
 DEPMAP_URL = "https://ndownloader.figshare.com/files/51064631"
-LOCAL_CACHE = CACHE_DIR / "CRISPRGeneDependency.csv"
+LOCAL_CACHE = next((d / "CRISPRGeneDependency.csv" for d in (DEPMAP_DIR, CACHE_DIR)
+                    if (d / "CRISPRGeneDependency.csv").exists()), CACHE_DIR / "CRISPRGeneDependency.csv")
 
 
 def download_if_needed():
@@ -152,7 +152,7 @@ def build_crispr_data():
     # Build output JSON
     output = {
         "meta": {
-            "source": "DepMap 24Q4 Chronos",
+            "source": f"{RELEASES['depmap']['label']} Chronos",
             "release": RELEASES["depmap"]["label"],
             "doi": RELEASES["depmap"]["doi"],
             "license": RELEASES["depmap"]["license"],

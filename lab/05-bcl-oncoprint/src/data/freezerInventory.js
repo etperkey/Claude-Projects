@@ -16,7 +16,7 @@ const FREEZER_INVENTORY = {
     { color: '#92400e', label: 'Top Box — Raji, Brown cap' },
     { color: '#d4a574', label: 'Top Box — Raji Luc, Tan cap' }
   ],
-  'OCI-Ly8':    [{ color: '#eab308', label: 'Bottom Box — Yellow cap' }],
+  'OCI-LY8':    [{ color: '#eab308', label: 'Bottom Box — Yellow cap' }],
   'HBL-1':      [{ color: '#f97316', label: 'Bottom Box — Orange cap' }],
   'HT':         [{ color: '#3b82f6', label: 'Bottom Box — Blue cap' }],
   'VAL':        [{ color: '#ec4899', label: 'Bottom Box — Pink cap' }],

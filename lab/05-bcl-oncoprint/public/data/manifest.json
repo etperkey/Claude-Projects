@@ -1,14 +1,14 @@
 {
-  "version": "0.5.0",
-  "builtAt": "2026-10-18",
-  "nLines": 97,
+  "version": "0.6.0",
+  "builtAt": "2026-10-20",
+  "nLines": 99,
   "releases": {
-    "depmap": "DepMap Public 24Q4",
+    "depmap": "DepMap Public 26Q3",
     "prism": "PRISM Repurposing Public 24Q2 (extended primary screen)",
     "rnai": "DEMETER2 combined RNAi (Achilles + DRIVE + Marcotte)",
     "proteomics": "ProCan-DepMapSanger proteomics",
-    "lymphgen": "LymphGen 2.0 (NCI), run on DepMap 24Q4 data",
-    "lgsig": "tLymphGen (pre-publication LymphGen-Sig model, 450 genes)"
+    "lymphgen": "LymphGen 2.0 (NCI), run on DepMap Public 26Q3 data",
+    "lgsig": "LymphGen-Sig (published 294-gene model)"
   },
   "profiled": {
     "mutations": [
@@ -95,6 +95,7 @@
       "ACH-002392",
       "ACH-002478",
       "ACH-002485",
+      "ACH-002498",
       "ACH-002500",
       "ACH-002677",
       "ACH-002678",
@@ -102,7 +103,10 @@
       "ACH-003106",
       "ACH-003107",
       "ACH-003108",
-      "ACH-003460"
+      "ACH-003460",
+      "ACH-003489",
+      "ACH-003490",
+      "ACH-003491"
     ],
     "cnv": [
       "ACH-000056",
@@ -188,6 +192,7 @@
       "ACH-002392",
       "ACH-002478",
       "ACH-002485",
+      "ACH-002498",
       "ACH-002500",
       "ACH-002677",
       "ACH-002678",
@@ -195,7 +200,10 @@
       "ACH-003106",
       "ACH-003107",
       "ACH-003108",
-      "ACH-003460"
+      "ACH-003460",
+      "ACH-003489",
+      "ACH-003490",
+      "ACH-003491"
     ],
     "fusions": [
       "ACH-000056",
@@ -222,7 +230,6 @@
       "ACH-000402",
       "ACH-000405",
       "ACH-000440",
-      "ACH-000534",
       "ACH-000567",
       "ACH-000583",
       "ACH-000611",
@@ -267,6 +274,7 @@
       "ACH-002215",
       "ACH-002478",
       "ACH-002485",
+      "ACH-002498",
       "ACH-002500",
       "ACH-002677",
       "ACH-002678",
@@ -274,7 +282,10 @@
       "ACH-003106",
       "ACH-003107",
       "ACH-003108",
-      "ACH-003460"
+      "ACH-003460",
+      "ACH-003489",
+      "ACH-003490",
+      "ACH-003491"
     ],
     "expression": [
       "ACH-000056",
@@ -301,7 +312,6 @@
       "ACH-000402",
       "ACH-000405",
       "ACH-000440",
-      "ACH-000534",
       "ACH-000567",
       "ACH-000583",
       "ACH-000611",
@@ -346,6 +356,7 @@
       "ACH-002215",
       "ACH-002478",
       "ACH-002485",
+      "ACH-002498",
       "ACH-002500",
       "ACH-002677",
       "ACH-002678",
@@ -353,12 +364,16 @@
       "ACH-003106",
       "ACH-003107",
       "ACH-003108",
-      "ACH-003460"
+      "ACH-003460",
+      "ACH-003489",
+      "ACH-003490",
+      "ACH-003491"
     ],
     "crispr": [
       "ACH-000106",
       "ACH-000124",
       "ACH-000271",
+      "ACH-000287",
       "ACH-000315",
       "ACH-000334",
       "ACH-000365",
@@ -517,19 +532,23 @@
       "ACH-001703",
       "ACH-001709",
       "ACH-002255",
+      "ACH-002498",
       "ACH-002677",
       "ACH-003100",
       "ACH-003106",
       "ACH-003108",
+      "ACH-003490",
+      "ACH-003491",
       "KLINE-003"
     ]
   },
   "sources": [
     {
       "id": "depmap",
-      "label": "DepMap Public 24Q4",
-      "citation": "DepMap, Broad (2024). DepMap 24Q4 Public. Figshare+. Dataset.",
-      "doi": "10.25452/figshare.plus.27993248.v1",
+      "label": "DepMap Public 26Q3",
+      "citation": "DepMap, Broad (2026). DepMap Public 26Q3. Dataset. depmap.org",
+      "doi": "",
+      "url": "https://depmap.org/portal/data_page/?tab=allData",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "usedFor": "Mutations, copy number, RNA-seq fusions and expression, CRISPR (Chronos), cell-line annotations"
@@ -587,11 +606,11 @@
     },
     {
       "id": "lgsig",
-      "label": "tLymphGen / LymphGen-Sig (Kline lab)",
-      "citation": "Tumuluru S, Cooper A, et al. LymphGen-Sig: integrating genetic and transcriptional states to predict therapeutic response in diffuse large B-cell lymphoma. J Clin Oncol 2026. The calls shown here come from the pre-publication 450-gene nearest-centroid version; the published model uses 294 genes.",
+      "label": "LymphGen-Sig (Kline lab)",
+      "citation": "Tumuluru S, Cooper A, et al. LymphGen-Sig: integrating genetic and transcriptional states to predict therapeutic response in diffuse large B-cell lymphoma. J Clin Oncol 2026. Published 294-gene nearest shrunken centroid model, applied to DepMap expected counts after a DESeq2-style variance-stabilising transform (the model was trained on VST data).",
       "doi": "10.1200/JCO-26-00451",
       "pmid": "42715516",
-      "usedFor": "Expression-based subtype scores (secondary)"
+      "usedFor": "Expression-based subtype calls (secondary)"
     },
     {
       "id": "cellosaurus",
@@ -623,13 +642,13 @@
   "caveats": [
     {
       "id": "myd88",
-      "title": "MYD88 L265P",
-      "text": "DepMap 24Q4 annotates MYD88 L265P (chr3:38141150 T>C) to the neighbouring gene ACAA1, so it is missing from DepMap's MYD88 calls. It is re-assigned to MYD88 here by coordinate (OCI-LY3, KARPAS-1718). OCI-Ly10, HBL-1 and SU-DHL-2 were not sequenced by DepMap; their MYD88 variants come from Cellosaurus (citing Ngo et al., Nature 2011)."
+      "title": "MYD88 numbering",
+      "text": "DepMap 26Q3 names MYD88 variants on MANE Select NM_002468.5, which is 13 residues shorter at the N-terminus than NM_002468.4, the reference the lymphoma literature uses. The hotspot L265P therefore appears in DepMap as p.L252P, S222R as p.S209R and S219C as p.S206C. They are shown here in the literature numbering, with DepMap's name kept in the variant details. (DepMap 24Q4 instead annotated L265P to the neighbouring gene ACAA1.) OCI-Ly10 and HBL-1 were not sequenced by DepMap; their MYD88 variants come from Cellosaurus (citing Ngo et al., Nature 2011)."
     },
     {
       "id": "notprofiled",
       "title": "Not profiled ≠ wild-type",
-      "text": "OCI-Ly10, BCP-1 and MEC2 have no DepMap mutation or copy-number data, and the KLINE-* lab lines are not DepMap models. They are hatched, and frequencies use profiled lines as the denominator."
+      "text": "OCI-Ly10, BCP-1 and MEC2 have no DepMap mutation or copy-number data, and HBL-1 (KLINE-003) is not a DepMap model. They are hatched, and frequencies use profiled lines as the denominator."
     },
     {
       "id": "nonormal",
@@ -644,7 +663,7 @@
     {
       "id": "cnv",
       "title": "Copy number",
-      "text": "Copy number is relative to each line's ploidy (1.0 = neutral). Amplification = relative CN > 1.75, gain > 1.25, loss < 0.75, deep deletion < 0.25."
+      "text": "Copy number is relative to each line's ploidy (1.0 = neutral). Amplification = relative CN > 1.75, gain > 1.25, loss < 0.75, deep deletion < 0.25. DepMap now profiles copy number by WGS only. Lines without WGS keep their DepMap 24Q4 copy number (mostly WES), because the 26Q3 gene-level WES file is no longer maintained and shows gene-specific bias. The source of each line is listed in cnv.json (meta.lineAssay)."
     },
     {
       "id": "drug",
@@ -652,5 +671,5 @@
       "text": "PRISM values are single-dose (2.5 µM) log2 fold-change in viability, not AUC. NHL lines were screened only in the REP.1M and REP.300 sets; many lymphoma drugs (venetoclax, ibrutinib, lenalidomide) were not tested on them in this release."
     }
   ],
-  "modifications": "Data were filtered to 94 non-Hodgkin lymphoma models and the panel genes. Copy number was converted from log2(relative CN + 1) to relative CN and classified with fixed thresholds. Two mutation calls were re-annotated by coordinate (MYD88 L265P), published variants and translocations were added with sources, RNA-seq fusion calls were filtered, proteomics was z-scored within NHL lines, and cell-line metadata were corrected where DepMap describes a different line (EJ-1 = MDA-EJ-1)."
+  "modifications": "Data were filtered to the B-cell non-Hodgkin lymphoma models (98 in 26Q3) and the panel genes, using DepMap's default sequencing for each model. Copy number (relative CN, WGS or else WES) was classified with fixed thresholds. MYD88 variants were renumbered to the literature reference (NM_002468.4), published variants and translocations were added with sources, RNA-seq fusion calls were filtered and IG-segment calls summed per partner, proteomics was z-scored within NHL lines, and cell-line metadata were corrected where DepMap describes a different line (EJ-1 = MDA-EJ-1)."
 }

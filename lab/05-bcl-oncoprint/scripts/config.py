@@ -3,13 +3,20 @@ Paths for the build scripts, in one place.
 
 Set these environment variables to build from another machine or folder:
 
-  ONCOPRINT_DEPMAP_DIR   folder with the DepMap release files (NHL_*.csv, Model_24Q4.csv,
-                         OmicsFusionFiltered.csv, OmicsProfiles.csv, …)
-  ONCOPRINT_CACHE_DIR    folder with the large per-assay downloads (CRISPR, expression,
-                         DEMETER2, ProCan, PRISM); defaults to scripts/
+  ONCOPRINT_DEPMAP_DIR   folder with the DepMap release files (Model.csv, OmicsSomaticMutations.csv,
+                         OmicsCNGeneWGS.csv, OmicsCNGeneMC_WES.csv, OmicsFusionFiltered.csv,
+                         OmicsProfiles.csv, CRISPR and expression matrices) and the NHL_*.csv
+                         subsets that filter_nhl.py writes there
+  ONCOPRINT_CACHE_DIR    folder with the non-DepMap downloads (DEMETER2, ProCan, PRISM, HGNC);
+                         defaults to scripts/
   ONCOPRINT_OUTPUT_DIR   where the JSON is written; defaults to public/data/
 
 Without ONCOPRINT_DEPMAP_DIR the first existing folder below is used.
+
+Since 25Q2 DepMap release files are only on the portal (depmap.org/portal/data_page,
+behind a browser check), not figshare, so they are downloaded by hand into
+ONCOPRINT_DEPMAP_DIR. Omics files from 26Q3 have one row per sequencing; the
+builders keep the row DepMap marks IsDefaultEntryForModel == "Yes".
 """
 import os
 from pathlib import Path
@@ -44,8 +51,11 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # Release metadata shown in the app and written into every meta block
 RELEASES = {
     "depmap": {
-        "label": "DepMap Public 24Q4",
-        "doi": "10.25452/figshare.plus.27993248.v1",
+        "label": "DepMap Public 26Q3",
+        "doi": "",  # releases after 24Q4 have no figshare DOI; cite as below
+        "url": "https://depmap.org/portal/data_page/?tab=allData",
+        "citation": "DepMap, Broad (2026). DepMap Public 26Q3. Dataset. depmap.org",
+        "released": "2026-09-30",
         "license": "CC BY 4.0",
     },
     "prism": {
@@ -87,3 +97,55 @@ def read_json(name):
 def n_lines_total():
     """Number of lines in the app (the denominator every meta block reports)."""
     return len(read_json("cell_lines.json"))
+
+
+def depmap_file(*names):
+    """First of the given DepMap file names that exists in DEPMAP_DIR (then CACHE_DIR)."""
+    for name in names:
+        for folder in (DEPMAP_DIR, CACHE_DIR):
+            if (folder / name).exists():
+                return folder / name
+    raise SystemExit(f"None of {names} found in {DEPMAP_DIR} or {CACHE_DIR}")
+
+
+def model_csv():
+    return depmap_file("Model.csv", "Model_24Q4.csv")
+
+
+def expression_csv():
+    """26Q3 name first, then the 24Q4 name."""
+    return depmap_file("OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv",
+                       "OmicsExpressionProteinCodingGenesTPMLogp1.csv")
+
+
+def read_model_matrix(path, keep=None):
+    """Read a DepMap model-by-gene matrix into ({ModelID: row}, header, first_gene_col).
+
+    Handles both layouts: 24Q4 (first column = ModelID) and 26Q3 (one row per
+    sequencing, with SequencingID/ModelID/IsDefaultEntryForModel columns, of which
+    only the default row per model is kept). keep restricts to a set of ModelIDs.
+    """
+    import csv
+    csv.field_size_limit(2 ** 30)
+    out = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        if "ModelID" in header:
+            mi = header.index("ModelID")
+            di = header.index("IsDefaultEntryForModel") if "IsDefaultEntryForModel" in header else None
+            meta = {"", "SequencingID", "ModelConditionID", "ModelID", "IsDefaultEntryForMC",
+                    "IsDefaultEntryForModel", "ProfileID", "is_default_entry"}
+            first = max(i for i, h in enumerate(header) if h in meta) + 1
+            for row in reader:
+                if keep is not None and row[mi] not in keep:
+                    continue
+                if di is not None and row[di] != "Yes":
+                    continue
+                out[row[mi]] = row
+        else:
+            first = 1
+            for row in reader:
+                if keep is None or row[0] in keep:
+                    out[row[0]] = row
+    return out, header, first

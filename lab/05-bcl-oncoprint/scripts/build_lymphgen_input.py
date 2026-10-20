@@ -7,12 +7,13 @@ Reads mutations.json, cnv.json, fusions.json and cell_lines.json from the output
 folder and writes scripts/lymphgen_input/. Submit with submit_lymphgen.py.
 
 v0.5 inputs differ from v0.4 in ways that change LymphGen calls:
-- MYD88 L265P is present (re-annotated from ACAA1), sent as type "L265P".
+- MYD88 L265P is present (re-annotated from ACAA1 in 24Q4, renamed from DepMap 26Q3's
+  p.L252P on NM_002468.5), sent as type "L265P".
 - Copy-number statuses come from correctly converted relative CN.
 - Mutation types come from the VEP consequence (VariantInfo): truncating and
   splice-site = TRUNC, missense/in-frame = MUTATION, synonymous = Synon.
 - Only DLBCL lines that DepMap sequenced are submitted. Lines with literature-only
-  data (OCI-Ly10, the KLINE-* lines) are classified from the literature instead.
+  data (OCI-Ly10, HBL-1) are classified from the literature instead.
 - BCL2/BCL6 translocation flags use curated events as well as RNA-seq calls.
 
 The Location column is omitted: the tool filters some hotspots by hg19 position

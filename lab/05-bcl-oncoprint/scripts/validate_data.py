@@ -42,6 +42,16 @@ def main():
     for line in ("ACH-000158", "ACH-001533"):
         check((line, "p.L265P") in myd88, f"MYD88 L265P missing for {line}")
     check(not any(m["gene"] == "ACAA1" and m["pos"] == "38141150" for m in muts), "L265P still filed under ACAA1")
+    # 26Q3 numbers MYD88 on NM_002468.5 (L265P = p.L252P); every MYD88 call must be renumbered
+    check(not any(m["gene"] == "MYD88" and m["proteinChange"] in ("p.L252P", "p.S209R", "p.S206C") for m in muts),
+          "MYD88 variant left in NM_002468.5 numbering")
+    if "TMD8" in by_name:
+        check((by_name["TMD8"]["id"], "p.L265P") in myd88, "MYD88 L265P missing for TMD8")
+    for name in ("Raji", "Ramos"):
+        check(name in by_name, f"{name} dropped (DepMap 26Q3 moved it to Non-Hodgkin Lymphoma)")
+    for name in ("SU-DHL-2", "OCI-LY8"):
+        if name in by_name:
+            check(by_name[name]["id"].startswith("ACH-"), f"{name} is in DepMap now but kept a KLINE id")
 
     cnv = read_json("cnv.json")
     th = {"D": lambda r: r < 0.25, "L": lambda r: 0.25 <= r < 0.75, "N": lambda r: 0.75 <= r <= 1.25,
@@ -58,6 +68,12 @@ def main():
     check(bad == 0, f"{bad} CNV statuses disagree with their relative CN")
     myc = cnv["genes"].index("MYC")
     check(sum(s[myc] == "A" for s in cnv["status"]) >= 5, "MYC amplification count implausibly low (log2 read as linear?)")
+    assays = set(cnv["meta"].get("lineAssay", {}).values())
+    check(assays <= {"WGS", "24Q4"}, f"CNV from an unexpected source {assays - {'WGS', '24Q4'}} (26Q3 WES is biased)")
+    if "KNTC1" in cnv["genes"]:
+        k = cnv["genes"].index("KNTC1")
+        check(sum(s[k] == "A" for s in cnv["status"]) < 0.1 * len(cnv["lines"]),
+              "KNTC1 amplified in >10% of lines: 26Q3 WES gene-level bias is back")
 
     genes = read_json("genes.json")
     check("Contaminated" not in genes["subtypeColors"], "Contaminated colour still present")

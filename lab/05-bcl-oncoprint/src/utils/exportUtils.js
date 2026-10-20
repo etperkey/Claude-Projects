@@ -48,11 +48,11 @@ export function orderGenesForDisplay(selectedGenes, selectedPanels, getPanel) {
 export function overlayDescriptor(overlay, data, selectedDrug) {
   switch (overlay) {
     case 'crispr':
-      return { name: 'CRISPR gene effect (Chronos, DepMap 24Q4)', units: 'Chronos score (−1 ≈ common essential)', layer: 'crispr', value: (id, g) => data.getCrisprEffect(id, g) };
+      return { name: 'CRISPR gene effect (Chronos, DepMap 26Q3)', units: 'Chronos score (−1 ≈ common essential)', layer: 'crispr', value: (id, g) => data.getCrisprEffect(id, g) };
     case 'rnai':
       return { name: 'RNAi gene effect (DEMETER2)', units: 'DEMETER2 score', layer: 'rnai', value: (id, g) => data.getRnaiEffect(id, g) };
     case 'expression':
-      return { name: 'Expression (DepMap 24Q4 RNA-seq)', units: 'log2(TPM+1)', layer: 'expression', value: (id, g) => data.getExpression(id, g) };
+      return { name: 'Expression (DepMap 26Q3 RNA-seq)', units: 'log2(TPM+1)', layer: 'expression', value: (id, g) => data.getExpression(id, g) };
     case 'proteomics':
       return { name: 'Protein (ProCan-DepMapSanger)', units: 'z-score among lymphoma lines', layer: 'proteomics', value: (id, g) => data.getProteomics(id, g) };
     case 'drug':
@@ -74,7 +74,7 @@ function lymphgenFields(lg) {
   let source;
   if (lg.c === 'lit') source = lg.src || 'published call';
   else if (lg.c === 'lg2') source = `LymphGen 2.0 (confidence ${lg.p?.toFixed(2)})`;
-  else if (lg.c === 'tlg') { call = ''; source = 'no genetic call (tLymphGen only)'; }
+  else if (lg.c === 'tlg') { call = ''; source = 'no genetic call (LymphGen-Sig only)'; }
   else source = `heuristic${lg.d?.length ? `: ${lg.d.join('; ')}` : ''}`;
   return [call, source, lg.tl || '', lg.tlp != null ? lg.tlp.toFixed(3) : ''];
 }
@@ -93,7 +93,7 @@ export function buildLongCSVRows({ lines, genes, data, overlay = null, selectedD
   const ov = overlayDescriptor(overlay, data, selectedDrug);
   const header = [
     'cell_line', 'depmap_id', 'subtype',
-    'lymphgen', 'lymphgen_source', 'tlymphgen', 'tlymphgen_score',
+    'lymphgen', 'lymphgen_source', 'lgsig', 'lgsig_score',
     'gene',
     'mutations_profiled', 'protein_changes', 'mutation_classes', 'driver_or_vus', 'vaf', 'mutation_sources',
     'cnv_profiled', 'cnv_status', 'relative_copy_number',
@@ -130,7 +130,7 @@ export function buildLongCSVRows({ lines, genes, data, overlay = null, selectedD
         muts.map(m => mutationClass(m)).join('; '),
         muts.map(m => (isLikelyDriver(m, role) ? 'driver' : 'VUS')).join('; '),
         muts.map(m => (typeof m.af === 'number' ? m.af.toFixed(3) : '')).join('; '),
-        muts.map(m => m.source || 'DepMap 24Q4').join('; '),
+        muts.map(m => m.source || 'DepMap').join('; '),
         yesNo(cnvProfiled),
         cnvProfiled ? (cnv?.status || '') : '',
         cnvProfiled && typeof cnv?.copyRatio === 'number' ? cnv.copyRatio.toFixed(3) : '',

@@ -22,13 +22,14 @@ v0.5 changes, each fixing an audit finding:
 - LymphGen panel rebuilt from Wright 2020 Fig. 2; other panel fixes.
 """
 import csv
+import json
 import math
 import re
 from collections import defaultdict
 
 from config import DEPMAP_DIR, RELEASES, read_json, write_json
 from curation import (BOTH_ROLES, COORDINATE_RESCUES, LITERATURE_MUTATIONS, NOISE_GENE_PATTERNS, NOISE_GENES,
-                      ONCOGENES, REFS, TUMOR_SUPPRESSORS)
+                      ONCOGENES, REFS, TRANSCRIPT_RENUMBERING, TUMOR_SUPPRESSORS)
 
 GENE_ALIASES = {
     "BCL2L11": {"display": "BCL2L11 (BIM)", "aliases": ["BIM", "BCL2L11"]},
@@ -232,10 +233,15 @@ def clean_float_id(value):
 
 
 def dbsnp(value):
-    v = clean_float_id(value)
-    if not v:
-        return ""
-    return v if v.startswith("rs") else f"rs{v}"
+    """First dbSNP id. 24Q4 gave a bare number or rs id; 26Q3 joins co-located ids with "&"
+    (e.g. "rs767947415&COSV50016468", or COSMIC/HGMD ids only), which are not dbSNP ids."""
+    for token in re.split(r"[,&]", value or ""):
+        v = clean_float_id(token.strip())
+        if re.fullmatch(r"rs\d+", v):
+            return v
+        if re.fullmatch(r"\d+", v):
+            return f"rs{v}"
+    return ""
 
 
 def cosmic_ids(existing_variation):
@@ -243,6 +249,13 @@ def cosmic_ids(existing_variation):
     tokens = re.split(r"[,&]", existing_variation or "")
     ids = [t.strip() for t in tokens if t.strip().startswith(("COSV", "COSM"))]
     return ",".join(dict.fromkeys(ids))
+
+
+def shift_protein(change, offset):
+    """Shift every residue number in an HGVS-p string: p.L252P -> p.L265P, p.S206_K210del -> p.S219_K223del."""
+    if not change.startswith("p."):
+        return change
+    return "p." + re.sub(r"(?<=[A-Z*])(\d+)", lambda m: str(int(m.group(1)) + offset), change[2:])
 
 
 def is_protein_altering(consequence):
@@ -268,7 +281,7 @@ def mutation_record(row, gene):
         "af": round(float(row.get("AF", 0) or 0), 3),
         "hotspot": row.get("Hotspot", "False") == "True",
         "dbsnpId": dbsnp(row.get("DbsnpRsID", "")),
-        "cosmicId": cosmic_ids(row.get("VepExistingVariation", "")),
+        "cosmicId": cosmic_ids(row.get("VepExistingVariation", "") + "&" + row.get("DbsnpRsID", "")),
         "civicId": clean_float_id(row.get("CivicID", "")),
         "civicDescription": row.get("CivicDescription", ""),
         "civicScore": row.get("CivicScore", ""),
@@ -292,6 +305,7 @@ def load_mutations(cell_lines):
     by_gene = defaultdict(list)
     rescued = []
     rescue_index = {(r["chrom"], r["pos"], r["ref"], r["alt"]): r for r in COORDINATE_RESCUES}
+    renumber_index = {r["gene"]: r for r in TRANSCRIPT_RENUMBERING}
     with open(DEPMAP_DIR / "NHL_mutations.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             gene = row.get("HugoSymbol", "")
@@ -299,14 +313,34 @@ def load_mutations(cell_lines):
                 continue
             key = (row.get("Chrom"), row.get("Pos"), row.get("Ref"), row.get("Alt"))
             fix = rescue_index.get(key)
-            if fix:
+            renum = renumber_index.get(gene)
+            if renum and row.get("EnsemblFeatureID", "").split(".")[0] == renum["transcript"]:
+                rec = mutation_record(row, gene)
+                legacy = shift_protein(row.get("ProteinChange", ""), renum["offset"])
+                rec.update({
+                    "proteinChange": legacy, "originalProteinChange": row.get("ProteinChange", ""),
+                    "source": "DepMap (re-annotated)",
+                    "annotationNote": renum["note"].format(
+                        release=RELEASES["depmap"]["label"], protein=row.get("ProteinChange", ""),
+                        transcript=row.get("EnsemblFeatureID", ""), legacy_protein=legacy),
+                    "references": [dict(REFS[k]) for k in renum["refs"]],
+                })
+                if gene == "MYD88" and legacy == "p.L265P":
+                    rec["hotspot"] = True
+                by_gene[gene].append(rec)
+                rescued.append(rec)
+                continue
+            if fix and gene != fix["gene"]:
                 rec = mutation_record(row, fix["gene"])
+                note = fix["noteWrongGene"].format(release=RELEASES["depmap"]["label"], gene=gene,
+                                                   consequence=row.get("VariantInfo", ""))
                 rec.update({
                     "proteinChange": fix["proteinChange"], "dnaChange": fix["dnaChange"],
                     "consequence": fix["consequence"], "impact": fix["impact"], "hotspot": fix["hotspot"],
                     "entrezGeneId": fix["entrezGeneId"], "uniprotId": fix["uniprotId"],
-                    "source": "DepMap (re-annotated)", "annotationNote": fix["note"],
-                    "originalGene": gene, "references": [dict(REFS[k]) for k in fix["refs"]],
+                    "source": "DepMap (re-annotated)", "annotationNote": note,
+                    "originalGene": gene, "originalProteinChange": row.get("ProteinChange", ""),
+                    "references": [dict(REFS[k]) for k in fix["refs"]],
                 })
                 by_gene[fix["gene"]].append(rec)
                 rescued.append(rec)
@@ -338,8 +372,19 @@ def load_mutations(cell_lines):
     return by_gene, rescued, literature
 
 
+def cnv_meta():
+    """Scale and per-line assay written by filter_nhl.py (24Q4 builds had no meta file)."""
+    path = DEPMAP_DIR / "NHL_cnv_meta.json"
+    if not path.exists():
+        return {"scale": "log2p1", "files": ["OmicsCNGeneLog2.csv"], "source": {}}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_cnv(genes_set):
-    """Columnar CNV for the requested genes: relative CN (2^x − 1) and status codes."""
+    """Columnar CNV for the requested genes: relative CN and status codes."""
+    meta_in = cnv_meta()
+    log_scale = meta_in["scale"] == "log2p1"
     with open(DEPMAP_DIR / "NHL_cnv.csv", encoding="utf-8") as f:
         reader = csv.reader(f)
         header = next(reader)
@@ -365,7 +410,9 @@ def load_cnv(genes_set):
                     r_row.append(None)
                     s_row.append("-")
                     continue
-                r = round(2 ** x - 1, 3)  # OmicsCNGeneLog2 = log2(relative CN + 1); classify the shipped value
+                # OmicsCNGeneLog2 (24Q4) = log2(relative CN + 1); 26Q3 files are linear.
+                # Classify the shipped (rounded) value.
+                r = round(2 ** x - 1, 3) if log_scale else round(x, 3)
                 st = cnv_status(r)
                 counts[st] += 1
                 r_row.append(r)
@@ -373,11 +420,18 @@ def load_cnv(genes_set):
             rel.append(r_row)
             status.append("".join(s_row))
     order = sorted(range(len(lines)), key=lambda i: lines[i])
+    if log_scale:
+        transform = "rel = 2^x − 1, where x = log2(relative CN + 1) as released; rel = CN / ploidy (1.0 = neutral)"
+    else:
+        transform = ("rel = relative copy ratio (linear; 1.0 = neutral). WGS where this release has it; other "
+                     "lines as listed in lineAssay (24Q4 = carried over from DepMap 24Q4, converted from log2).")
     return {
         "meta": {
-            "source": RELEASES["depmap"]["label"] + " OmicsCNGeneLog2",
+            "source": RELEASES["depmap"]["label"] + " " + " + ".join(meta_in["files"]),
             "doi": RELEASES["depmap"]["doi"],
-            "transform": "rel = 2^x − 1, where x = log2(relative CN + 1) as released; rel = CN / ploidy (1.0 = neutral)",
+            "url": RELEASES["depmap"].get("url", ""),
+            "transform": transform,
+            "lineAssay": {k: v["assay"] for k, v in sorted(meta_in["source"].items())},
             "thresholds": {"hom_del": "rel < 0.25", "het_loss": "rel < 0.75", "gain": "rel > 1.25", "amp": "rel > 1.75"},
             "statusCodes": {"D": "hom_del", "L": "het_loss", "N": "neutral", "G": "gain", "A": "amp", "-": "missing"},
             "counts": dict(counts),

@@ -216,7 +216,7 @@ function MutationDetailModal() {
   if (cls.cnvAltered) summaryParts.push(CNV_LABELS[cls.cnvStatus]);
   let summaryText;
   if (summaryParts.length > 0) summaryText = summaryParts.join(' · ');
-  else if (!cls.mutProfiled && !cls.cnvProfiled) summaryText = 'Not profiled: DepMap 24Q4 has no mutation or copy-number data for this line.';
+  else if (!cls.mutProfiled && !cls.cnvProfiled) summaryText = 'Not profiled: DepMap has no mutation or copy-number data for this line.';
   else if (!cls.mutProfiled) summaryText = 'No copy-number change; mutations not profiled.';
   else if (!cls.cnvProfiled) summaryText = 'No protein-altering mutation detected; copy number not profiled.';
   else summaryText = 'No protein-altering mutation, fusion or copy-number change detected.';
@@ -264,11 +264,11 @@ function MutationDetailModal() {
         <div className="section profile-section" aria-label="Profiling status">
           <p className={`cell-summary ${cls.notProfiled ? 'not-profiled' : ''}`}>{summaryText}</p>
           <div className="profile-chips">
-            {chip('Mutations', profiled.mutations, 'DepMap 24Q4 whole-exome / whole-genome calls')}
-            {chip('Copy number', profiled.cnv, 'DepMap 24Q4 gene-level copy number')}
+            {chip('Mutations', profiled.mutations, 'DepMap whole-exome / whole-genome calls')}
+            {chip('Copy number', profiled.cnv, 'DepMap gene-level copy number (WGS, or 24Q4 where there is no WGS)')}
             {chip('Fusions', profiled.fusions, 'DepMap RNA-seq fusion calls (plus curated karyotype / FISH)')}
-            {chip('Expression', profiled.expression, 'DepMap 24Q4 RNA-seq')}
-            {chip('CRISPR', profiled.crispr, 'DepMap 24Q4 Chronos')}
+            {chip('Expression', profiled.expression, 'DepMap RNA-seq')}
+            {chip('CRISPR', profiled.crispr, 'DepMap Chronos')}
             {chip('RNAi', profiled.rnai, 'DEMETER2')}
             {chip('Proteomics', profiled.proteomics, 'ProCan-DepMapSanger')}
             {chip('Drugs', profiled.drug, 'PRISM Repurposing 24Q2')}
@@ -344,7 +344,7 @@ function MutationDetailModal() {
                   )}
                   <div className="detail-row">
                     <span className="label">Detection:</span>
-                    <span className="value">{isCurated ? `Curated (${srcInfo.label})` : 'RNA-seq (STAR-Fusion, DepMap 24Q4)'}</span>
+                    <span className="value">{isCurated ? `Curated (${srcInfo.label})` : 'RNA-seq (DepMap fusion calls)'}</span>
                   </div>
                   {fu.ffpm > 0 && (
                     <div className="detail-row">
@@ -391,13 +391,13 @@ function MutationDetailModal() {
           {!cls.mutProfiled && (
             <NotProfiled>
               {inDepMap
-                ? 'Not profiled: DepMap 24Q4 has no mutation calls for this line.'
+                ? 'Not profiled: DepMap has no mutation calls for this line.'
                 : notInDepMapText}
               {cls.coding.length > 0 && ' The variants below come from the literature, not from DepMap.'}
             </NotProfiled>
           )}
           {cls.mutProfiled && cls.coding.length === 0 && (
-            <p className="no-data-note">No protein-altering mutation detected in {gene} (DepMap 24Q4 WES/WGS).</p>
+            <p className="no-data-note">No protein-altering mutation detected in {gene} (DepMap WES/WGS).</p>
           )}
           {cls.coding.length > 0 && (
             <div className="mutations-list">
@@ -536,7 +536,7 @@ function MutationDetailModal() {
         <div className="section cnv-section">
           <h3>Copy Number</h3>
           {!cls.cnvProfiled && (
-            <NotProfiled>{inDepMap ? 'Not profiled: DepMap 24Q4 has no copy-number data for this line.' : notInDepMapText}</NotProfiled>
+            <NotProfiled>{inDepMap ? 'Not profiled: DepMap has no copy-number data for this line.' : notInDepMapText}</NotProfiled>
           )}
           {cls.cnvProfiled && !cnvData && <p className="no-data-note">No copy-number value for {gene} in this line.</p>}
           {cls.cnvProfiled && cnvData && typeof cnvData.copyRatio === 'number' && (() => {
@@ -648,7 +648,7 @@ function MutationDetailModal() {
                     </div>
                   )}
                 </div>
-                <p className="no-data-note small">DepMap 24Q4 Chronos. −1 ≈ median common-essential gene; 0 = no effect.</p>
+                <p className="no-data-note small">DepMap Chronos. −1 ≈ median common-essential gene; 0 = no effect.</p>
                 <div className="mutation-links">
                   <span className="links-label">DepMap:</span>
                   <div className="db-links">
@@ -949,7 +949,7 @@ function MutationDetailModal() {
                     )}
                     {lg.c === 'lg2' && (
                       <>
-                        <strong className="lg-call">{lg.s}</strong> — LymphGen 2.0 (NCI) on DepMap 24Q4 mutations and copy number, confidence {lg.p?.toFixed(2)}
+                        <strong className="lg-call">{lg.s}</strong> — LymphGen 2.0 (NCI) on DepMap mutations and copy number, confidence {lg.p?.toFixed(2)}
                         {' '}(<a href={doiUrl(LYMPHGEN_DOI)} target="_blank" rel="noopener noreferrer">Wright 2020 ↗</a>)
                       </>
                     )}
@@ -960,11 +960,11 @@ function MutationDetailModal() {
                     {lg.d?.length > 0 && lg.c === 'lg2' && <span className="muted"> · features: {lg.d.join(', ')}</span>}
                     {lg.tl && (
                       <span className="tlg-line">
-                        tLymphGen: <strong className="tlg-call">{lg.tl}</strong> (score {lg.tlp?.toFixed(2)}; chance = 0.25{nearTie ? '; near-tie with the next class' : ''})
+                        LymphGen-Sig: <strong className="tlg-call">{lg.tl}sig</strong> (score {lg.tlp?.toFixed(2)}; chance = 0.25{nearTie ? '; near-tie with the next class' : ''})
                         {scores && <span className="muted"> · {scores.map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')}</span>}
                         <br />
                         <span className="muted small">
-                          Expression-based, pre-publication version (450 genes) of LymphGen-Sig
+                          Expression-based LymphGen-Sig, the published 294-gene model, applied to variance-stabilised DepMap RNA-seq counts
                           {' '}(<a href={doiUrl(LGSIG_DOI)} target="_blank" rel="noopener noreferrer">Tumuluru S et al., J Clin Oncol 2026 ↗</a>).
                           Scores are normalised nearest-centroid distances, not calibrated probabilities.
                         </span>

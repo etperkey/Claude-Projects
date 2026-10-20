@@ -15,13 +15,13 @@ const CC_BY = { license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/l
 
 // Used only if manifest.json is missing (older data builds)
 const FALLBACK_SOURCES = [
-  { id: 'depmap', label: 'DepMap Public 24Q4', citation: 'DepMap, Broad Institute (2024). DepMap 24Q4 Public.', doi: '10.25452/figshare.plus.27993248.v1', usedFor: 'mutations, copy number, fusions, expression, CRISPR, model annotations', ...CC_BY },
+  { id: 'depmap', label: 'DepMap Public 26Q3', citation: 'DepMap, Broad (2026). DepMap Public 26Q3. Dataset. depmap.org', url: 'https://depmap.org/portal/data_page/?tab=allData', usedFor: 'mutations, copy number, fusions, expression, CRISPR, model annotations', ...CC_BY },
   { id: 'prism', label: 'PRISM Repurposing Public 24Q2', citation: 'DepMap, Broad Institute (2024). Repurposing Public 24Q2.', doi: '10.6084/m9.figshare.25917643.v1', usedFor: 'drug response', ...CC_BY },
   { id: 'demeter2', label: 'DEMETER2 combined RNAi', citation: 'DepMap, Broad Institute (2019). DEMETER2 Data v6.', doi: '10.6084/m9.figshare.9170975.v1', usedFor: 'RNAi dependency', ...CC_BY },
   { id: 'procan', label: 'ProCan-DepMapSanger proteomics', citation: 'Gonçalves E, et al. Pan-cancer proteomic map of 949 human cell lines. Cancer Cell 2022.', doi: '10.1016/j.ccell.2022.06.010', usedFor: 'protein abundance', ...CC_BY },
   { id: 'cellosaurus', label: 'Cellosaurus', citation: 'Bairoch A. The Cellosaurus, a cell-line knowledge resource. J Biomol Tech 2018.', url: 'https://www.cellosaurus.org/', usedFor: 'cell-line identifiers and links', ...CC_BY },
   { id: 'lymphgen', label: 'LymphGen 2.0 (NCI)', citation: 'Wright GW, et al. A probabilistic classification tool for genetic subtypes of diffuse large B cell lymphoma with therapeutic implications. Cancer Cell 2020.', doi: '10.1016/j.ccell.2020.03.015', usedFor: 'genetic subtype calls', license: 'NCI LymphGen terms (non-commercial)', licenseUrl: 'https://llmpp.ccr.cancer.gov/lymphgen/disclaimer.html' },
-  { id: 'lgsig', label: 'LymphGen-Sig (tLymphGen)', citation: 'Tumuluru S, Cooper A, et al. LymphGen-Sig: integrating genetic and transcriptional states to predict therapeutic response in DLBCL. J Clin Oncol 2026.', doi: '10.1200/JCO-26-00451', usedFor: 'expression-based subtype calls (pre-publication 450-gene model)' },
+  { id: 'lgsig', label: 'LymphGen-Sig', citation: 'Tumuluru S, Cooper A, et al. LymphGen-Sig: integrating genetic and transcriptional states to predict therapeutic response in DLBCL. J Clin Oncol 2026.', doi: '10.1200/JCO-26-00451', usedFor: 'expression-based subtype calls (published 294-gene model)' },
 ];
 
 function SourceList({ sources }) {
@@ -76,7 +76,7 @@ function App() {
   }
 
   const version = manifest?.version ? manifest.version.replace(/\.0$/, '') : '0.5';
-  const release = manifest?.releases?.depmap || 'DepMap Public 24Q4';
+  const release = manifest?.releases?.depmap || 'DepMap Public 26Q3';
   const sources = manifest?.sources?.length ? manifest.sources : FALLBACK_SOURCES;
   const caveats = manifest?.caveats || [];
   const modifications = manifest?.modifications

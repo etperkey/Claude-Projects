@@ -715,105 +715,105 @@
           "KMT2D",
           "DDX3X",
           "CREBBP",
-          "BCL2",
-          "GNA13",
           "ARID1A",
+          "BCL2",
           "CCND3",
+          "GNA13",
           "EZH2",
-          "SALL3",
-          "SMARCA4",
-          "FOXO1",
-          "PKD1",
-          "PTEN",
-          "EP300",
           "FAT1",
-          "GNAI2",
           "ID3",
-          "TYRO3"
+          "KMT2B",
+          "PTEN",
+          "PKD1",
+          "EP300",
+          "FBXO11",
+          "LILRB3",
+          "SALL3",
+          "FOXO1"
         ],
         "top_50": [
-          "FBXO11",
-          "LRRIQ1",
+          "SMARCA4",
           "BCL6",
-          "DOCK2",
           "GLI2",
-          "KMT2B",
-          "LILRB1",
+          "GNAI2",
+          "LRRIQ1",
+          "MYO15B",
+          "SCN5A",
+          "WNK1",
+          "ARID1B",
+          "BLTP1",
+          "COL7A1",
+          "DMXL1",
+          "DOCK2",
+          "MYH8",
+          "NBEA",
           "ROBO1",
           "SIPA1L2",
           "TSHZ3",
-          "WNK1",
-          "ZNF292",
-          "BCOR",
-          "BLTP1",
-          "DMXL1",
-          "DYNC2H1",
-          "HIVEP3",
-          "IGSF10",
-          "IRS2",
-          "LILRB3",
-          "MYH8",
-          "PCDH10",
-          "ROS1",
+          "TYRO3",
           "VCAN",
           "ZFHX4",
-          "ZNF208",
-          "ANKRD17",
-          "ARID1B",
-          "BCL9",
-          "BOD1L1"
-        ],
-        "next_50": [
-          "C2orf16",
+          "ZNF292",
+          "BCOR",
+          "BOD1L1",
+          "CACNA1A",
           "CAMTA1",
           "CARD11",
-          "COL7A1",
-          "CPS1",
-          "EP400",
+          "CDKN2A",
+          "DYNC2H1",
+          "EP400"
+        ],
+        "next_50": [
           "ERBB4",
-          "FMN1",
-          "FMN2",
-          "GLI3",
-          "H1-2",
           "H1-4",
-          "HECW2",
-          "IGFN1",
-          "IRF8",
-          "NBEA",
-          "NOTCH1",
-          "NRK",
-          "PCBP1",
-          "PKD1L2",
-          "PLXNA2",
-          "PPFIA2",
-          "PSG3",
-          "SIN3A",
+          "IGSF10",
+          "IRS2",
+          "MPDZ",
+          "PCDH10",
+          "ROS1",
           "SPAG17",
-          "SVIL",
-          "THSD7B",
-          "ZNF536",
-          "ZNF729",
+          "SPATA31H1",
+          "ZFHX3",
+          "ABCA2",
           "ADAMTS20",
           "ANK2",
           "ANK3",
-          "APC2",
-          "ASPM",
-          "ATM",
+          "ANKRD17",
+          "BCL9",
           "BIRC6",
-          "BLTP3B",
           "BRCA2",
-          "CD5",
-          "CDH10",
-          "CDKN2A",
+          "CEP295",
           "CHD7",
-          "DCHS2",
-          "DGKH",
-          "DLC1",
-          "EDIL3",
-          "EPHA6",
-          "EVPL",
+          "COL6A5",
+          "CPS1",
+          "CRYBG3",
+          "FAM83H",
           "FANCM",
-          "FRAS1"
+          "GLI3",
+          "H1-2",
+          "HIVEP3",
+          "IRF8",
+          "LCOR",
+          "NCOR2",
+          "NOTCH1",
+          "NRK",
+          "NRXN3",
+          "OBSL1",
+          "PCBP1",
+          "PKD1L1",
+          "PPFIA2",
+          "PRRC2C",
+          "PSG3",
+          "PTPRD",
+          "RECQL4",
+          "SIN3A",
+          "SVIL",
+          "THSD7B",
+          "TNXB",
+          "ZFP36L1",
+          "ZNF208",
+          "ZNF729",
+          "ADGRL2"
         ]
       },
       "allGenes": [
@@ -822,101 +822,101 @@
         "KMT2D",
         "DDX3X",
         "CREBBP",
-        "BCL2",
-        "GNA13",
         "ARID1A",
+        "BCL2",
         "CCND3",
+        "GNA13",
         "EZH2",
-        "SALL3",
-        "SMARCA4",
-        "FOXO1",
-        "PKD1",
-        "PTEN",
-        "EP300",
         "FAT1",
-        "GNAI2",
         "ID3",
-        "TYRO3",
-        "FBXO11",
-        "LRRIQ1",
-        "BCL6",
-        "DOCK2",
-        "GLI2",
         "KMT2B",
-        "LILRB1",
+        "PTEN",
+        "PKD1",
+        "EP300",
+        "FBXO11",
+        "LILRB3",
+        "SALL3",
+        "FOXO1",
+        "SMARCA4",
+        "BCL6",
+        "GLI2",
+        "GNAI2",
+        "LRRIQ1",
+        "MYO15B",
+        "SCN5A",
+        "WNK1",
+        "ARID1B",
+        "BLTP1",
+        "COL7A1",
+        "DMXL1",
+        "DOCK2",
+        "MYH8",
+        "NBEA",
         "ROBO1",
         "SIPA1L2",
         "TSHZ3",
-        "WNK1",
-        "ZNF292",
-        "BCOR",
-        "BLTP1",
-        "DMXL1",
-        "DYNC2H1",
-        "HIVEP3",
-        "IGSF10",
-        "IRS2",
-        "LILRB3",
-        "MYH8",
-        "PCDH10",
-        "ROS1",
+        "TYRO3",
         "VCAN",
         "ZFHX4",
-        "ZNF208",
-        "ANKRD17",
-        "ARID1B",
-        "BCL9",
+        "ZNF292",
+        "BCOR",
         "BOD1L1",
-        "C2orf16",
+        "CACNA1A",
         "CAMTA1",
         "CARD11",
-        "COL7A1",
-        "CPS1",
+        "CDKN2A",
+        "DYNC2H1",
         "EP400",
         "ERBB4",
-        "FMN1",
-        "FMN2",
-        "GLI3",
-        "H1-2",
         "H1-4",
-        "HECW2",
-        "IGFN1",
-        "IRF8",
-        "NBEA",
-        "NOTCH1",
-        "NRK",
-        "PCBP1",
-        "PKD1L2",
-        "PLXNA2",
-        "PPFIA2",
-        "PSG3",
-        "SIN3A",
+        "IGSF10",
+        "IRS2",
+        "MPDZ",
+        "PCDH10",
+        "ROS1",
         "SPAG17",
-        "SVIL",
-        "THSD7B",
-        "ZNF536",
-        "ZNF729",
+        "SPATA31H1",
+        "ZFHX3",
+        "ABCA2",
         "ADAMTS20",
         "ANK2",
         "ANK3",
-        "APC2",
-        "ASPM",
-        "ATM",
+        "ANKRD17",
+        "BCL9",
         "BIRC6",
-        "BLTP3B",
         "BRCA2",
-        "CD5",
-        "CDH10",
-        "CDKN2A",
+        "CEP295",
         "CHD7",
-        "DCHS2",
-        "DGKH",
-        "DLC1",
-        "EDIL3",
-        "EPHA6",
-        "EVPL",
+        "COL6A5",
+        "CPS1",
+        "CRYBG3",
+        "FAM83H",
         "FANCM",
-        "FRAS1"
+        "GLI3",
+        "H1-2",
+        "HIVEP3",
+        "IRF8",
+        "LCOR",
+        "NCOR2",
+        "NOTCH1",
+        "NRK",
+        "NRXN3",
+        "OBSL1",
+        "PCBP1",
+        "PKD1L1",
+        "PPFIA2",
+        "PRRC2C",
+        "PSG3",
+        "PTPRD",
+        "RECQL4",
+        "SIN3A",
+        "SVIL",
+        "THSD7B",
+        "TNXB",
+        "ZFP36L1",
+        "ZNF208",
+        "ZNF729",
+        "ADGRL2"
       ]
     }
   },
@@ -928,13 +928,8 @@
       "hasCNV": true
     },
     "AASS": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "ABCA1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ABCA10": {
@@ -943,22 +938,32 @@
       "hasCNV": true
     },
     "ABCA13": {
-      "mutatedLines": 14,
-      "totalMutations": 17,
+      "mutatedLines": 15,
+      "totalMutations": 18,
       "hasCNV": true,
       "noise": true
     },
     "ABCA2": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "ABCA4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ABCA7": {
       "mutatedLines": 7,
-      "totalMutations": 9,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ABCB11": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ABCB4": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
@@ -968,7 +973,7 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ABTB3": {
+    "ABI3BP": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
@@ -980,15 +985,10 @@
     },
     "ACACB": {
       "mutatedLines": 5,
-      "totalMutations": 7,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ACADVL": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "ACE": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -999,8 +999,18 @@
       "hasCNV": true
     },
     "ACTG1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ACTN2": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ADAM12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADAM28": {
@@ -1013,14 +1023,19 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "ADAMTS10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "ADAMTS19": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADAMTS20": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "ADAMTS3": {
@@ -1028,19 +1043,19 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ADAMTS7": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "ADAMTS9": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "ADAR": {
+      "mutatedLines": 6,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ADCY10": {
       "mutatedLines": 5,
-      "totalMutations": 7,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADCY2": {
@@ -1049,8 +1064,8 @@
       "hasCNV": true
     },
     "ADCY5": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "ADCY6": {
@@ -1064,8 +1079,8 @@
       "hasCNV": true
     },
     "ADD2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ADGB": {
@@ -1074,8 +1089,8 @@
       "hasCNV": true
     },
     "ADGRA2": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADGRB1": {
@@ -1084,13 +1099,18 @@
       "hasCNV": true
     },
     "ADGRB2": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADGRB3": {
       "mutatedLines": 6,
       "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ADGRD2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADGRF5": {
@@ -1099,18 +1119,18 @@
       "hasCNV": true
     },
     "ADGRG4": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ADGRL1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ADGRL2": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "ADGRL4": {
@@ -1144,21 +1164,26 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "AGL": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "AHNAK": {
-      "mutatedLines": 13,
-      "totalMutations": 14,
+      "mutatedLines": 12,
+      "totalMutations": 13,
       "hasCNV": true,
       "noise": true
     },
     "AHNAK2": {
-      "mutatedLines": 24,
-      "totalMutations": 31,
+      "mutatedLines": 14,
+      "totalMutations": 18,
       "hasCNV": true,
       "noise": true
     },
     "AK9": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "AKAP6": {
@@ -1167,8 +1192,8 @@
       "hasCNV": true
     },
     "AKAP9": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "AKT1": {
@@ -1177,8 +1202,8 @@
       "hasCNV": true
     },
     "AKT2": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 2,
       "hasCNV": true
     },
     "ALK": {
@@ -1186,7 +1211,7 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "ALOXE3": {
+    "ALS2": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -1197,18 +1222,18 @@
       "hasCNV": true
     },
     "ANK2": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
-      "hasCNV": true
-    },
-    "ANK3": {
-      "mutatedLines": 8,
+      "mutatedLines": 9,
       "totalMutations": 9,
       "hasCNV": true
     },
+    "ANK3": {
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
     "ANKHD1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ANKIB1": {
@@ -1217,8 +1242,8 @@
       "hasCNV": true
     },
     "ANKRD11": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ANKRD17": {
@@ -1227,14 +1252,14 @@
       "hasCNV": true
     },
     "ANKRD30A": {
-      "mutatedLines": 11,
-      "totalMutations": 11,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true,
       "noise": true
     },
     "ANKRD31": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ANKRD50": {
@@ -1247,19 +1272,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ANO8": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "ANXA4": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "APC2": {
-      "mutatedLines": 8,
-      "totalMutations": 12,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "APOB": {
@@ -1268,14 +1288,29 @@
       "hasCNV": true,
       "noise": true
     },
+    "ARFGEF1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
     "ARFGEF3": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "ARHGAP29": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ARHGAP45": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ARHGAP5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ARHGAP6": {
@@ -1284,13 +1319,13 @@
       "hasCNV": true
     },
     "ARHGEF1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ARHGEF12": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ARHGEF18": {
@@ -1299,13 +1334,23 @@
       "hasCNV": true
     },
     "ARID1A": {
-      "mutatedLines": 20,
-      "totalMutations": 23,
+      "mutatedLines": 23,
+      "totalMutations": 33,
       "hasCNV": true
     },
     "ARID1B": {
-      "mutatedLines": 9,
-      "totalMutations": 16,
+      "mutatedLines": 11,
+      "totalMutations": 17,
+      "hasCNV": true
+    },
+    "ARID2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ARID4A": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ARID5B": {
@@ -1313,27 +1358,42 @@
       "totalMutations": 8,
       "hasCNV": true
     },
+    "ARPP21": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "ASB14": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "ASCC3": {
       "mutatedLines": 7,
       "totalMutations": 8,
       "hasCNV": true
     },
-    "ASPM": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
-      "hasCNV": true
-    },
-    "ATL2": {
+    "ASIC2": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ATM": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+    "ASPM": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
-    "ATP13A2": {
+    "ATM": {
+      "mutatedLines": 8,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "ATP10A": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ATP10D": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -1341,6 +1401,11 @@
     "ATP13A4": {
       "mutatedLines": 6,
       "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ATP8A1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ATP8A2": {
@@ -1360,32 +1425,37 @@
     },
     "ATRNL1": {
       "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "ATRX": {
-      "mutatedLines": 7,
-      "totalMutations": 10,
-      "hasCNV": true
-    },
-    "AUTS2": {
-      "mutatedLines": 6,
       "totalMutations": 8,
       "hasCNV": true
     },
-    "B2M": {
-      "mutatedLines": 4,
+    "ATRX": {
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "AUTS2": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "AXIN1": {
+      "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
+    "B2M": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "BACH2": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "BAHCC1": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "BAK1": {
@@ -1405,12 +1475,12 @@
     },
     "BAZ2B": {
       "mutatedLines": 5,
-      "totalMutations": 7,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "BBC3": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 0,
+      "totalMutations": 0,
       "hasCNV": true,
       "displayName": "BBC3 (PUMA)",
       "aliases": [
@@ -1424,13 +1494,13 @@
       "hasCNV": true
     },
     "BCL11B": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "BCL2": {
-      "mutatedLines": 21,
-      "totalMutations": 41,
+      "mutatedLines": 23,
+      "totalMutations": 37,
       "hasCNV": true
     },
     "BCL2L1": {
@@ -1439,8 +1509,8 @@
       "hasCNV": true
     },
     "BCL2L11": {
-      "mutatedLines": 4,
-      "totalMutations": 5,
+      "mutatedLines": 5,
+      "totalMutations": 8,
       "hasCNV": true,
       "displayName": "BCL2L11 (BIM)",
       "aliases": [
@@ -1449,33 +1519,33 @@
       ]
     },
     "BCL6": {
-      "mutatedLines": 11,
-      "totalMutations": 13,
+      "mutatedLines": 12,
+      "totalMutations": 14,
+      "hasCNV": true
+    },
+    "BCL7A": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "BCL9": {
       "mutatedLines": 9,
-      "totalMutations": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "BCL9L": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "BCOR": {
       "mutatedLines": 10,
-      "totalMutations": 10,
-      "hasCNV": true
-    },
-    "BCORL1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 21,
       "hasCNV": true
     },
     "BCR": {
       "mutatedLines": 6,
       "totalMutations": 12,
-      "hasCNV": true
-    },
-    "BEGAIN": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
       "hasCNV": true
     },
     "BICD1": {
@@ -1489,18 +1559,18 @@
       "hasCNV": true
     },
     "BIRC6": {
-      "mutatedLines": 8,
-      "totalMutations": 11,
+      "mutatedLines": 9,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "BLNK": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "BLTP1": {
-      "mutatedLines": 10,
-      "totalMutations": 12,
+      "mutatedLines": 11,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "BLTP3B": {
@@ -1508,9 +1578,14 @@
       "totalMutations": 8,
       "hasCNV": true
     },
+    "BNC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "BOD1L1": {
-      "mutatedLines": 9,
-      "totalMutations": 12,
+      "mutatedLines": 10,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "BPTF": {
@@ -1519,8 +1594,8 @@
       "hasCNV": true
     },
     "BRCA2": {
-      "mutatedLines": 8,
-      "totalMutations": 12,
+      "mutatedLines": 9,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "BRD2": {
@@ -1530,7 +1605,7 @@
     },
     "BRD4": {
       "mutatedLines": 3,
-      "totalMutations": 4,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "BRINP3": {
@@ -1538,15 +1613,20 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "BRSK1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "BSN": {
-      "mutatedLines": 6,
-      "totalMutations": 9,
+      "mutatedLines": 5,
+      "totalMutations": 8,
       "hasCNV": true,
       "noise": true
     },
     "BTAF1": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "BTG1": {
@@ -1560,8 +1640,13 @@
       "hasCNV": true
     },
     "BTK": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "C1orf167": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "C2CD5": {
@@ -1572,11 +1657,6 @@
     "C2CD6": {
       "mutatedLines": 5,
       "totalMutations": 6,
-      "hasCNV": true
-    },
-    "C2orf16": {
-      "mutatedLines": 9,
-      "totalMutations": 10,
       "hasCNV": false
     },
     "CABLES1": {
@@ -1585,8 +1665,18 @@
       "hasCNV": true
     },
     "CACHD1": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CACNA1A": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "CACNA1D": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "CACNA1E": {
@@ -1606,23 +1696,28 @@
       "hasCNV": true
     },
     "CACNA1I": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "CACNA2D1": {
+    "CAMTA1": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "CAPN10": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "CAMTA1": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+    "CARD11": {
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true
     },
-    "CARD11": {
-      "mutatedLines": 9,
-      "totalMutations": 11,
+    "CASP8": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "CASZ1": {
@@ -1636,19 +1731,24 @@
       "hasCNV": true
     },
     "CCDC168": {
-      "mutatedLines": 10,
-      "totalMutations": 10,
-      "hasCNV": true,
+      "mutatedLines": 12,
+      "totalMutations": 12,
+      "hasCNV": false,
       "noise": true
     },
+    "CCDC40": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "CCDC88B": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "CCDC88C": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "CCL26": {
@@ -1662,18 +1762,28 @@
       "hasCNV": true
     },
     "CCND2": {
-      "mutatedLines": 0,
-      "totalMutations": 0,
+      "mutatedLines": 1,
+      "totalMutations": 2,
       "hasCNV": true
     },
     "CCND3": {
-      "mutatedLines": 20,
-      "totalMutations": 22,
+      "mutatedLines": 22,
+      "totalMutations": 24,
       "hasCNV": true
     },
     "CCNE1": {
       "mutatedLines": 0,
       "totalMutations": 0,
+      "hasCNV": true
+    },
+    "CCNI": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "CD109": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CD163L1": {
@@ -1697,8 +1807,8 @@
       "hasCNV": true
     },
     "CD70": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "CD74": {
@@ -1712,8 +1822,13 @@
       "hasCNV": true
     },
     "CD79B": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "CDC40": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CDC42": {
@@ -1722,8 +1837,13 @@
       "hasCNV": true
     },
     "CDC42BPA": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CDC42BPB": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CDC7": {
@@ -1736,14 +1856,9 @@
       "totalMutations": 9,
       "hasCNV": true
     },
-    "CDH12": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "CDH23": {
       "mutatedLines": 7,
-      "totalMutations": 9,
+      "totalMutations": 10,
       "hasCNV": true,
       "noise": true
     },
@@ -1752,19 +1867,19 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "CDH9": {
+    "CDK12": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "CDK13": {
       "mutatedLines": 7,
-      "totalMutations": 9,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "CDK4": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "CDK6": {
@@ -1778,13 +1893,13 @@
       "hasCNV": true
     },
     "CDKN1B": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 2,
       "hasCNV": true
     },
     "CDKN2A": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 10,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "CDKN2B": {
@@ -1792,9 +1907,19 @@
       "totalMutations": 0,
       "hasCNV": true
     },
+    "CDT1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "CELSR2": {
       "mutatedLines": 7,
       "totalMutations": 8,
+      "hasCNV": true
+    },
+    "CENPB": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "CENPF": {
@@ -1803,42 +1928,37 @@
       "hasCNV": true
     },
     "CEP131": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "CEP290": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "CEP295": {
       "mutatedLines": 7,
       "totalMutations": 7,
       "hasCNV": true
     },
-    "CEP350": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "CFAP46": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+    "CEP295": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "CFAP47": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "CFAP54": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "CFAP92": {
-      "mutatedLines": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CFHR4": {
+      "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
@@ -1848,13 +1968,13 @@
       "hasCNV": true
     },
     "CHD7": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 9,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "CHD8": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "CHD9": {
@@ -1863,8 +1983,8 @@
       "hasCNV": true
     },
     "CHDH": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "CHEK1": {
@@ -1873,8 +1993,13 @@
       "hasCNV": true
     },
     "CHEK2": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "CIC": {
+      "mutatedLines": 8,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "CIITA": {
@@ -1882,19 +2007,14 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "CILK1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "CILP2": {
+    "CLINT1": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "CLIP2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "CLUH": {
@@ -1903,13 +2023,23 @@
       "hasCNV": true
     },
     "CMYA5": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CNGB3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CNTLN": {
       "mutatedLines": 6,
       "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CNTN4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CNTN5": {
@@ -1918,33 +2048,33 @@
       "hasCNV": true
     },
     "CNTN6": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "CNTNAP2": {
-      "mutatedLines": 7,
+      "mutatedLines": 6,
       "totalMutations": 7,
       "hasCNV": true
     },
+    "CNTNAP2": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
     "COL11A1": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "COL14A1": {
-      "mutatedLines": 7,
+      "mutatedLines": 8,
       "totalMutations": 8,
       "hasCNV": true
     },
     "COL17A1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "COL1A1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "COL24A1": {
@@ -1953,8 +2083,8 @@
       "hasCNV": true
     },
     "COL27A1": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "COL4A1": {
@@ -1962,19 +2092,9 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "COL4A2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "COL4A5": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "COL4A6": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "COL6A3": {
@@ -1984,8 +2104,8 @@
       "noise": true
     },
     "COL6A5": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "COL6A6": {
@@ -1994,8 +2114,8 @@
       "hasCNV": true
     },
     "COL7A1": {
-      "mutatedLines": 9,
-      "totalMutations": 11,
+      "mutatedLines": 11,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "COL9A1": {
@@ -2008,9 +2128,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "COLGALT1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "COPG1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "CPLANE1": {
@@ -2024,35 +2149,40 @@
       "hasCNV": true
     },
     "CR1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "CRB1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "CREBBP": {
-      "mutatedLines": 25,
-      "totalMutations": 31,
+      "mutatedLines": 26,
+      "totalMutations": 35,
       "hasCNV": true
     },
     "CRYBG3": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "CSMD1": {
-      "mutatedLines": 16,
-      "totalMutations": 19,
+      "mutatedLines": 17,
+      "totalMutations": 20,
       "hasCNV": true,
       "noise": true
     },
     "CSMD2": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true,
       "noise": true
     },
     "CSMD3": {
-      "mutatedLines": 19,
-      "totalMutations": 25,
+      "mutatedLines": 20,
+      "totalMutations": 26,
       "hasCNV": true,
       "noise": true
     },
@@ -2072,15 +2202,25 @@
       "hasCNV": true
     },
     "CTTNBP2": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "CUBN": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true,
       "noise": true
+    },
+    "CUL9": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "CUX1": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
     },
     "CXCR4": {
       "mutatedLines": 4,
@@ -2092,39 +2232,34 @@
       "totalMutations": 1,
       "hasCNV": true
     },
-    "CYLC1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "DACH2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "CYP11A1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "DCC": {
+    "DBF4B": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "DCHS1": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "DCHS2": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "DDX3X": {
-      "mutatedLines": 28,
-      "totalMutations": 29,
+      "mutatedLines": 31,
+      "totalMutations": 33,
       "hasCNV": true
     },
-    "DDX51": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+    "DENND1A": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "DENND2C": {
@@ -2132,14 +2267,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "DEPDC5": {
+    "DENND4C": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "DGKH": {
-      "mutatedLines": 8,
-      "totalMutations": 10,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "DHRS13": {
@@ -2148,8 +2283,8 @@
       "hasCNV": true
     },
     "DIAPH3": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "DIDO1": {
@@ -2157,9 +2292,9 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "DIP2A": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+    "DLAT": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "DLC1": {
@@ -2183,8 +2318,8 @@
       "hasCNV": true
     },
     "DLL1": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "DLL3": {
@@ -2199,13 +2334,13 @@
     },
     "DMD": {
       "mutatedLines": 12,
-      "totalMutations": 17,
+      "totalMutations": 16,
       "hasCNV": true,
       "noise": true
     },
     "DMXL1": {
-      "mutatedLines": 10,
-      "totalMutations": 12,
+      "mutatedLines": 11,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "DMXL2": {
@@ -2226,8 +2361,8 @@
       "noise": true
     },
     "DNAH11": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true,
       "noise": true
     },
@@ -2238,38 +2373,32 @@
       "noise": true
     },
     "DNAH14": {
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true,
+      "noise": true
+    },
+    "DNAH5": {
       "mutatedLines": 11,
       "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
-    "DNAH2": {
-      "mutatedLines": 5,
-      "totalMutations": 7,
-      "hasCNV": true,
-      "noise": true
-    },
-    "DNAH3": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
-      "hasCNV": true,
-      "noise": true
-    },
-    "DNAH5": {
-      "mutatedLines": 13,
-      "totalMutations": 13,
-      "hasCNV": true,
-      "noise": true
-    },
     "DNAH6": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true,
       "noise": true
     },
     "DNAH7": {
-      "mutatedLines": 8,
-      "totalMutations": 10,
+      "mutatedLines": 9,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
@@ -2280,14 +2409,19 @@
       "noise": true
     },
     "DNAH9": {
-      "mutatedLines": 12,
-      "totalMutations": 15,
+      "mutatedLines": 11,
+      "totalMutations": 13,
       "hasCNV": true,
       "noise": true
     },
     "DNAJC13": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "DNAJC16": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "DNHD1": {
@@ -2305,9 +2439,19 @@
       "totalMutations": 13,
       "hasCNV": true
     },
-    "DOCK5": {
+    "DOCK3": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "DOCK4": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "DOCK5": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "DOT1L": {
@@ -2318,7 +2462,7 @@
     "DPY19L2": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
+      "hasCNV": false
     },
     "DPYD": {
       "mutatedLines": 5,
@@ -2332,12 +2476,12 @@
     },
     "DSCAML1": {
       "mutatedLines": 6,
-      "totalMutations": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "DSG3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "DSP": {
@@ -2345,31 +2489,25 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "DSPP": {
-      "mutatedLines": 10,
-      "totalMutations": 10,
-      "hasCNV": true,
-      "noise": true
-    },
     "DST": {
-      "mutatedLines": 11,
-      "totalMutations": 13,
+      "mutatedLines": 15,
+      "totalMutations": 17,
       "hasCNV": true,
       "noise": true
     },
     "DTX1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "DUSP2": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 4,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "DYNC1H1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "DYNC2H1": {
@@ -2388,8 +2526,8 @@
       "hasCNV": true
     },
     "EBF1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "ECT2L": {
@@ -2402,14 +2540,14 @@
       "totalMutations": 8,
       "hasCNV": true
     },
-    "EEF2": {
+    "EEA1": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "EIF2AK3": {
+    "EEF2": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "EIF4A1": {
@@ -2418,8 +2556,8 @@
       "hasCNV": true
     },
     "EIF4G3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ELP1": {
@@ -2427,27 +2565,37 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "EML5": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "EML6": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "EP300": {
-      "mutatedLines": 13,
-      "totalMutations": 18,
+      "mutatedLines": 14,
+      "totalMutations": 19,
       "hasCNV": true
     },
     "EP400": {
-      "mutatedLines": 9,
-      "totalMutations": 11,
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "EPB41L2": {
-      "mutatedLines": 6,
-      "totalMutations": 9,
+      "mutatedLines": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "EPHA10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EPHA3": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
@@ -2455,11 +2603,6 @@
     "EPHA6": {
       "mutatedLines": 8,
       "totalMutations": 8,
-      "hasCNV": true
-    },
-    "EPHB6": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
       "hasCNV": true
     },
     "EPPK1": {
@@ -2472,19 +2615,19 @@
       "totalMutations": 7,
       "hasCNV": true
     },
-    "EPS8L3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "ERBB3": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "ERBB4": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 10,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "ERBIN": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ERICH3": {
@@ -2493,8 +2636,8 @@
       "hasCNV": true
     },
     "ETV6": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "EVC2": {
@@ -2505,6 +2648,16 @@
     "EVPL": {
       "mutatedLines": 8,
       "totalMutations": 9,
+      "hasCNV": true
+    },
+    "EVX2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "EXPH5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "EYS": {
@@ -2534,44 +2687,34 @@
       "totalMutations": 7,
       "hasCNV": true
     },
-    "FAM117B": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "FAM151A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "FAM184B": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "FAM186A": {
+    "FAM47B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": false
+    },
+    "FAM47C": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
-    },
-    "FAM47B": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
       "hasCNV": true
     },
     "FAM83B": {
       "mutatedLines": 7,
       "totalMutations": 8,
-      "hasCNV": true
+      "hasCNV": false
     },
     "FAM83H": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": false
     },
     "FANCM": {
-      "mutatedLines": 8,
-      "totalMutations": 10,
+      "mutatedLines": 9,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "FAP": {
@@ -2591,22 +2734,22 @@
     },
     "FASN": {
       "mutatedLines": 7,
-      "totalMutations": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "FAT1": {
-      "mutatedLines": 13,
-      "totalMutations": 14,
+      "mutatedLines": 16,
+      "totalMutations": 17,
       "hasCNV": true
     },
     "FAT2": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "FAT3": {
-      "mutatedLines": 20,
-      "totalMutations": 25,
+      "mutatedLines": 26,
+      "totalMutations": 33,
       "hasCNV": true,
       "noise": true
     },
@@ -2618,7 +2761,7 @@
     },
     "FBF1": {
       "mutatedLines": 7,
-      "totalMutations": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "FBN2": {
@@ -2634,8 +2777,8 @@
       "noise": true
     },
     "FBXO11": {
-      "mutatedLines": 12,
-      "totalMutations": 12,
+      "mutatedLines": 14,
+      "totalMutations": 14,
       "hasCNV": true
     },
     "FBXW7": {
@@ -2644,8 +2787,8 @@
       "hasCNV": true
     },
     "FCGBP": {
-      "mutatedLines": 16,
-      "totalMutations": 25,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true,
       "noise": true
     },
@@ -2655,28 +2798,18 @@
       "hasCNV": true
     },
     "FGD5": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "FGFR3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "FHOD3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "FIGN": {
       "mutatedLines": 6,
       "totalMutations": 8,
-      "hasCNV": true
-    },
-    "FILIP1": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
       "hasCNV": true
     },
     "FKBP15": {
@@ -2685,14 +2818,14 @@
       "hasCNV": true
     },
     "FLG": {
-      "mutatedLines": 12,
-      "totalMutations": 14,
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
     "FLG2": {
       "mutatedLines": 6,
-      "totalMutations": 8,
+      "totalMutations": 7,
       "hasCNV": true,
       "noise": true
     },
@@ -2702,8 +2835,8 @@
       "hasCNV": true
     },
     "FLNC": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "FLRT3": {
@@ -2711,23 +2844,33 @@
       "totalMutations": 7,
       "hasCNV": true
     },
+    "FLT4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "FMN1": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "FMN2": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
-      "hasCNV": true
-    },
-    "FOXG1": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
+    "FNDC10": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "FOXG1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "FOXO1": {
-      "mutatedLines": 14,
+      "mutatedLines": 13,
       "totalMutations": 17,
       "hasCNV": true
     },
@@ -2737,13 +2880,13 @@
       "hasCNV": true
     },
     "FRAS1": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "FREM2": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "FREM3": {
@@ -2757,7 +2900,7 @@
       "hasCNV": true
     },
     "FSIP2": {
-      "mutatedLines": 15,
+      "mutatedLines": 16,
       "totalMutations": 21,
       "hasCNV": true,
       "noise": true
@@ -2767,7 +2910,12 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "GAS2L1": {
+    "FUT7": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "GAB2": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
@@ -2787,9 +2935,19 @@
       "totalMutations": 2,
       "hasCNV": true
     },
+    "GIGYF1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "GLI1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "GLI2": {
-      "mutatedLines": 11,
-      "totalMutations": 13,
+      "mutatedLines": 12,
+      "totalMutations": 14,
       "hasCNV": true
     },
     "GLI3": {
@@ -2798,21 +2956,21 @@
       "hasCNV": true
     },
     "GNA13": {
-      "mutatedLines": 21,
-      "totalMutations": 31,
+      "mutatedLines": 22,
+      "totalMutations": 32,
       "hasCNV": true
     },
     "GNAI2": {
-      "mutatedLines": 13,
-      "totalMutations": 13,
+      "mutatedLines": 12,
+      "totalMutations": 12,
       "hasCNV": true
     },
-    "GOLGA3": {
+    "GNAS": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "GOLGA6L2": {
+    "GOLGA3": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -2824,7 +2982,7 @@
     },
     "GPHN": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "GPR183": {
@@ -2843,13 +3001,23 @@
       "hasCNV": true
     },
     "GRID2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "GRIK2": {
       "mutatedLines": 7,
       "totalMutations": 7,
+      "hasCNV": true
+    },
+    "GRIN2A": {
+      "mutatedLines": 5,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "GRM5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "GRM7": {
@@ -2867,9 +3035,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "GTF2IRD1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "H1-2": {
       "mutatedLines": 9,
-      "totalMutations": 13,
+      "totalMutations": 14,
       "hasCNV": true,
       "displayName": "H1-2 (HIST1H1C)",
       "aliases": [
@@ -2888,8 +3061,8 @@
       ]
     },
     "H1-4": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 10,
+      "totalMutations": 11,
       "hasCNV": true,
       "displayName": "H1-4 (HIST1H1E)",
       "aliases": [
@@ -2905,7 +3078,7 @@
     "H2BC12": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
+      "hasCNV": false
     },
     "H3-3A": {
       "mutatedLines": 1,
@@ -2932,19 +3105,24 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "H4C16": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "HAPLN4": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "HCFC1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "HCG22": {
+    "HASPIN": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "HCFC1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "HCN2": {
@@ -2953,8 +3131,8 @@
       "hasCNV": true
     },
     "HDAC1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 4,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "HDAC2": {
@@ -2963,22 +3141,27 @@
       "hasCNV": true
     },
     "HDAC7": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
+      "hasCNV": true
+    },
+    "HECTD1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "HECTD4": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "HECW1": {
-      "mutatedLines": 5,
+      "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
     "HECW2": {
-      "mutatedLines": 9,
+      "mutatedLines": 8,
       "totalMutations": 9,
       "hasCNV": true
     },
@@ -2988,11 +3171,11 @@
       "hasCNV": true
     },
     "HERC2": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
-    "HIP1R": {
+    "HIF1A": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -3003,37 +3186,31 @@
       "hasCNV": true
     },
     "HIVEP3": {
-      "mutatedLines": 10,
-      "totalMutations": 10,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "HLA-A": {
-      "mutatedLines": 14,
-      "totalMutations": 14,
+      "mutatedLines": 33,
+      "totalMutations": 38,
       "hasCNV": true,
       "noise": true
     },
     "HLA-B": {
-      "mutatedLines": 12,
-      "totalMutations": 15,
+      "mutatedLines": 17,
+      "totalMutations": 20,
       "hasCNV": true,
       "noise": true
     },
     "HLA-C": {
-      "mutatedLines": 14,
-      "totalMutations": 17,
+      "mutatedLines": 8,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
     "HLA-DMB": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true,
-      "noise": true
-    },
-    "HLA-DQB1": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
       "hasCNV": true,
       "noise": true
     },
@@ -3044,14 +3221,14 @@
       "noise": true
     },
     "HLA-DRB1": {
-      "mutatedLines": 16,
-      "totalMutations": 17,
+      "mutatedLines": 10,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
     "HLA-DRB5": {
-      "mutatedLines": 15,
-      "totalMutations": 16,
+      "mutatedLines": 9,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
@@ -3062,10 +3239,15 @@
       "noise": true
     },
     "HMCN2": {
-      "mutatedLines": 13,
-      "totalMutations": 14,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true,
       "noise": true
+    },
+    "HNRNPM": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
     },
     "HNRNPU": {
       "mutatedLines": 7,
@@ -3077,19 +3259,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "HPS4": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "HRH1": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
     "HSPG2": {
-      "mutatedLines": 8,
-      "totalMutations": 11,
+      "mutatedLines": 7,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "HTR1B": {
@@ -3098,8 +3275,8 @@
       "hasCNV": true
     },
     "HUWE1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true,
       "noise": true
     },
@@ -3109,8 +3286,8 @@
       "hasCNV": true
     },
     "ID3": {
-      "mutatedLines": 13,
-      "totalMutations": 19,
+      "mutatedLines": 16,
+      "totalMutations": 25,
       "hasCNV": true
     },
     "IFNG": {
@@ -3129,91 +3306,67 @@
       "hasCNV": true
     },
     "IGFN1": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "IGHA2": {
-      "mutatedLines": 6,
+      "mutatedLines": 7,
       "totalMutations": 9,
-      "hasCNV": true,
+      "hasCNV": false,
       "noise": true
     },
     "IGHE": {
-      "mutatedLines": 5,
-      "totalMutations": 30,
-      "hasCNV": true,
+      "mutatedLines": 6,
+      "totalMutations": 28,
+      "hasCNV": false,
       "noise": true
     },
     "IGHG1": {
-      "mutatedLines": 10,
-      "totalMutations": 15,
-      "hasCNV": true,
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": false,
       "noise": true
     },
     "IGHG2": {
-      "mutatedLines": 9,
-      "totalMutations": 12,
-      "hasCNV": true,
+      "mutatedLines": 7,
+      "totalMutations": 10,
+      "hasCNV": false,
       "noise": true
     },
     "IGHM": {
-      "mutatedLines": 5,
-      "totalMutations": 7,
-      "hasCNV": true,
-      "noise": true
-    },
-    "IGHV2-70D": {
-      "mutatedLines": 9,
-      "totalMutations": 12,
-      "hasCNV": true,
+      "mutatedLines": 6,
+      "totalMutations": 9,
+      "hasCNV": false,
       "noise": true
     },
     "IGHV3-21": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
-      "hasCNV": true,
-      "noise": true
-    },
-    "IGHV3-64D": {
-      "mutatedLines": 10,
-      "totalMutations": 14,
-      "hasCNV": true,
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": false,
       "noise": true
     },
     "IGKJ1": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true,
-      "noise": true
-    },
-    "IGLC2": {
       "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true,
+      "totalMutations": 6,
+      "hasCNV": false,
       "noise": true
     },
     "IGLL5": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
-      "hasCNV": true
-    },
-    "IGLV2-14": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
-      "hasCNV": true,
-      "noise": true
-    },
-    "IGLV4-3": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true,
+      "hasCNV": true
+    },
+    "IGLV4-3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": false,
       "noise": true
     },
     "IGLV4-60": {
-      "mutatedLines": 8,
-      "totalMutations": 10,
-      "hasCNV": true,
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": false,
       "noise": true
     },
     "IGSF1": {
@@ -3226,19 +3379,19 @@
       "totalMutations": 10,
       "hasCNV": true
     },
-    "IGSF9": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "IKBKB": {
       "mutatedLines": 1,
       "totalMutations": 1,
       "hasCNV": true
     },
-    "IKZF3": {
-      "mutatedLines": 6,
+    "IKZF1": {
+      "mutatedLines": 5,
       "totalMutations": 6,
+      "hasCNV": true
+    },
+    "IKZF3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "IL10": {
@@ -3247,8 +3400,8 @@
       "hasCNV": true
     },
     "IL16": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "IL1RAPL1": {
@@ -3266,25 +3419,25 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "ILDR2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "INO80": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
     "INPP4B": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
-      "hasCNV": true
-    },
-    "INTS1": {
-      "mutatedLines": 5,
-      "totalMutations": 8,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "IQCA1": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
+      "hasCNV": false
     },
     "IRAK1": {
       "mutatedLines": 0,
@@ -3322,8 +3475,8 @@
       "hasCNV": true
     },
     "IRX4": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "IRX5": {
@@ -3332,8 +3485,8 @@
       "hasCNV": true
     },
     "ISM1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ITGA1": {
@@ -3342,23 +3495,33 @@
       "hasCNV": true
     },
     "ITGA9": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "ITGAX": {
-      "mutatedLines": 6,
+      "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "ITPKB": {
+    "ITGAX": {
       "mutatedLines": 5,
-      "totalMutations": 9,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "ITPKB": {
+      "mutatedLines": 7,
+      "totalMutations": 14,
+      "hasCNV": true
+    },
+    "ITPR1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ITSN1": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "JADE1": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "JAG1": {
@@ -3367,8 +3530,8 @@
       "hasCNV": true
     },
     "JAG2": {
-      "mutatedLines": 3,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "JAK1": {
@@ -3386,7 +3549,12 @@
       "totalMutations": 1,
       "hasCNV": true
     },
-    "JAKMIP2": {
+    "JAKMIP3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "JCAD": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -3397,23 +3565,33 @@
       "hasCNV": true
     },
     "JPH2": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "JUNB": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KALRN": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "KANSL3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KAT6A": {
       "mutatedLines": 4,
       "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KCNC2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KCNH3": {
@@ -3422,8 +3600,8 @@
       "hasCNV": true
     },
     "KCNH7": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "KCNH8": {
@@ -3437,13 +3615,13 @@
       "hasCNV": true
     },
     "KCNN3": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
-    "KCP": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+    "KCNU1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KDM2B": {
@@ -3458,12 +3636,27 @@
     },
     "KDM5C": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "KDM6A": {
-      "mutatedLines": 7,
-      "totalMutations": 11,
+      "mutatedLines": 6,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "KDM6B": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIAA0232": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "KIAA1217": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "KIAA1549": {
@@ -3477,8 +3670,8 @@
       "hasCNV": true
     },
     "KIAA1671": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KIAA1755": {
@@ -3487,11 +3680,16 @@
       "hasCNV": true
     },
     "KIF13A": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KIF14": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "KIF19": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -3508,7 +3706,7 @@
     },
     "KIF21A": {
       "mutatedLines": 7,
-      "totalMutations": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "KIF26A": {
@@ -3522,13 +3720,18 @@
       "hasCNV": true
     },
     "KIF7": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "KIFC3": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KL": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "KLB": {
@@ -3542,43 +3745,43 @@
       "hasCNV": true
     },
     "KLF2": {
-      "mutatedLines": 7,
+      "mutatedLines": 8,
       "totalMutations": 11,
       "hasCNV": true
     },
     "KLHL1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "KLHL14": {
       "mutatedLines": 4,
-      "totalMutations": 7,
+      "totalMutations": 4,
       "hasCNV": true
     },
     "KMT2A": {
       "mutatedLines": 8,
-      "totalMutations": 8,
+      "totalMutations": 14,
       "hasCNV": true
     },
     "KMT2B": {
-      "mutatedLines": 11,
-      "totalMutations": 11,
+      "mutatedLines": 16,
+      "totalMutations": 17,
       "hasCNV": true
     },
     "KMT2C": {
       "mutatedLines": 8,
-      "totalMutations": 10,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "KMT2D": {
-      "mutatedLines": 33,
-      "totalMutations": 49,
+      "mutatedLines": 38,
+      "totalMutations": 63,
       "hasCNV": true
     },
     "KNDC1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "KNL1": {
@@ -3601,9 +3804,9 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "KSR1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "KTN1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "L3MBTL4": {
@@ -3628,8 +3831,8 @@
       "hasCNV": true
     },
     "LAMA5": {
-      "mutatedLines": 13,
-      "totalMutations": 17,
+      "mutatedLines": 12,
+      "totalMutations": 16,
       "hasCNV": true,
       "noise": true
     },
@@ -3638,24 +3841,19 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "LAMC3": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "LARP1": {
       "mutatedLines": 7,
       "totalMutations": 7,
       "hasCNV": true
     },
     "LATS2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "LCOR": {
-      "mutatedLines": 8,
-      "totalMutations": 11,
+      "mutatedLines": 9,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "LEMD3": {
@@ -3668,30 +3866,30 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "LIFR": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "LILRA2": {
+    "LILRB1": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "LILRB1": {
-      "mutatedLines": 11,
-      "totalMutations": 11,
-      "hasCNV": true
-    },
     "LILRB3": {
-      "mutatedLines": 10,
-      "totalMutations": 13,
+      "mutatedLines": 14,
+      "totalMutations": 15,
       "hasCNV": true
     },
     "LILRB4": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
+    },
+    "LIMCH1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "LINC02900": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": false
     },
     "LLGL2": {
       "mutatedLines": 6,
@@ -3719,25 +3917,30 @@
       "hasCNV": true
     },
     "LRP1B": {
-      "mutatedLines": 19,
-      "totalMutations": 21,
+      "mutatedLines": 20,
+      "totalMutations": 22,
       "hasCNV": true,
       "noise": true
     },
     "LRP2": {
-      "mutatedLines": 9,
+      "mutatedLines": 10,
       "totalMutations": 13,
       "hasCNV": true,
       "noise": true
     },
-    "LRP5": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "LRP4": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
-    "LRRC56": {
+    "LRP5": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "LRP6": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "LRRIQ1": {
@@ -3755,12 +3958,22 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "LTBP3": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "LTBP4": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "LYST": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "LZTS3": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -3776,16 +3989,6 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "MAF": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "MAGEC1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "MAGEL2": {
       "mutatedLines": 7,
       "totalMutations": 7,
@@ -3796,14 +3999,19 @@
       "totalMutations": 7,
       "hasCNV": true
     },
+    "MAGI3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "MALT1": {
       "mutatedLines": 0,
       "totalMutations": 0,
       "hasCNV": true
     },
     "MAML1": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 2,
       "hasCNV": true
     },
     "MAP1A": {
@@ -3812,18 +4020,28 @@
       "hasCNV": true
     },
     "MAP3K1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "MAP3K10": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "MAP3K4": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MAP4K4": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MAST2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "MAST4": {
@@ -3851,14 +4069,24 @@
       "totalMutations": 4,
       "hasCNV": true
     },
-    "MCM10": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "MCM3AP": {
       "mutatedLines": 6,
       "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MCTP2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MCTS2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MDGA2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "MDM2": {
@@ -3871,64 +4099,69 @@
       "totalMutations": 2,
       "hasCNV": true
     },
-    "MDN1": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "MECOM": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "MED1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "MED12": {
-      "mutatedLines": 6,
+      "mutatedLines": 5,
       "totalMutations": 7,
       "hasCNV": true
     },
     "MED13": {
-      "mutatedLines": 8,
-      "totalMutations": 12,
+      "mutatedLines": 7,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "MEF2B": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "MEF2C": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MEGF11": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
-    "MEF2C": {
-      "mutatedLines": 5,
+    "MEGF8": {
+      "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
     "MFHAS1": {
       "mutatedLines": 5,
-      "totalMutations": 14,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "MFSD4B": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
+      "hasCNV": false
     },
     "MGA": {
       "mutatedLines": 8,
-      "totalMutations": 9,
+      "totalMutations": 15,
       "hasCNV": true
     },
     "MGAM": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "MGAM2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "MIA2": {
@@ -3941,14 +4174,9 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "MICAL2": {
+    "MIDEAS": {
       "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "MICAL3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "MISP": {
@@ -3962,18 +4190,8 @@
       "hasCNV": true
     },
     "MLLT1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "MMP28": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
-    },
-    "MMP9": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
       "hasCNV": true
     },
     "MN1": {
@@ -3992,13 +4210,13 @@
       "hasCNV": true
     },
     "MPDZ": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 10,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "MRC1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "MRC2": {
@@ -4006,54 +4224,48 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "MROH2B": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "MSH6": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "MSI1": {
+    "MSH3": {
       "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "MT-CYB": {
-      "mutatedLines": 31,
-      "totalMutations": 38,
-      "hasCNV": false,
-      "noise": true
-    },
-    "MT-ND1": {
+    "MSH6": {
       "mutatedLines": 7,
       "totalMutations": 7,
-      "hasCNV": false,
+      "hasCNV": true
+    },
+    "MSI1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MT-CYB": {
+      "mutatedLines": 17,
+      "totalMutations": 22,
+      "hasCNV": true,
       "noise": true
     },
     "MT-ND4": {
-      "mutatedLines": 16,
-      "totalMutations": 21,
-      "hasCNV": false,
+      "mutatedLines": 7,
+      "totalMutations": 9,
+      "hasCNV": true,
       "noise": true
     },
     "MT-ND5": {
-      "mutatedLines": 37,
-      "totalMutations": 45,
-      "hasCNV": false,
+      "mutatedLines": 14,
+      "totalMutations": 15,
+      "hasCNV": true,
       "noise": true
     },
     "MT-ND6": {
-      "mutatedLines": 12,
-      "totalMutations": 12,
-      "hasCNV": false,
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true,
       "noise": true
     },
     "MTCL1": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "MTMR1": {
@@ -4067,56 +4279,50 @@
       "hasCNV": true
     },
     "MUC12": {
-      "mutatedLines": 6,
+      "mutatedLines": 5,
       "totalMutations": 7,
       "hasCNV": true,
       "noise": true
     },
     "MUC16": {
-      "mutatedLines": 30,
-      "totalMutations": 42,
+      "mutatedLines": 27,
+      "totalMutations": 37,
       "hasCNV": true,
       "noise": true
     },
     "MUC17": {
-      "mutatedLines": 11,
-      "totalMutations": 13,
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
     "MUC19": {
-      "mutatedLines": 19,
-      "totalMutations": 27,
+      "mutatedLines": 24,
+      "totalMutations": 28,
       "hasCNV": true,
       "noise": true
     },
     "MUC2": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true,
-      "noise": true
-    },
-    "MUC21": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true,
       "noise": true
     },
     "MUC3A": {
-      "mutatedLines": 32,
-      "totalMutations": 44,
+      "mutatedLines": 22,
+      "totalMutations": 29,
       "hasCNV": true,
       "noise": true
     },
     "MUC4": {
-      "mutatedLines": 58,
-      "totalMutations": 103,
+      "mutatedLines": 35,
+      "totalMutations": 43,
       "hasCNV": true,
       "noise": true
     },
     "MUC5AC": {
-      "mutatedLines": 17,
-      "totalMutations": 18,
+      "mutatedLines": 16,
+      "totalMutations": 16,
       "hasCNV": true,
       "noise": true
     },
@@ -4127,8 +4333,8 @@
       "noise": true
     },
     "MUC6": {
-      "mutatedLines": 10,
-      "totalMutations": 10,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true,
       "noise": true
     },
@@ -4137,25 +4343,14 @@
       "totalMutations": 1,
       "hasCNV": true
     },
-    "MXRA5": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
-      "hasCNV": true,
-      "noise": true
-    },
-    "MYBPC2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "MYC": {
-      "mutatedLines": 36,
-      "totalMutations": 78,
+      "mutatedLines": 41,
+      "totalMutations": 82,
       "hasCNV": true
     },
     "MYCBP2": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "MYCN": {
@@ -4164,8 +4359,8 @@
       "hasCNV": true
     },
     "MYD88": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "MYH1": {
@@ -4179,8 +4374,8 @@
       "hasCNV": true
     },
     "MYH14": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "MYH15": {
@@ -4193,14 +4388,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "MYH4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYH6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "MYH7": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "MYH8": {
-      "mutatedLines": 10,
-      "totalMutations": 12,
+      "mutatedLines": 11,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "MYH9": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "MYO10": {
@@ -4214,38 +4424,38 @@
       "hasCNV": true
     },
     "MYO15B": {
-      "mutatedLines": 6,
+      "mutatedLines": 12,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "MYO16": {
+      "mutatedLines": 7,
       "totalMutations": 8,
       "hasCNV": true
     },
     "MYO18A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "MYO18B": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
-      "hasCNV": true
-    },
-    "MYO3A": {
-      "mutatedLines": 5,
+      "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "MYO9B": {
+    "MYO18B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "MYO5B": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "MYO9B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "MYOM1": {
       "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "MYRF": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "NAT10": {
@@ -4253,19 +4463,19 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "NAV1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "NAV3": {
-      "mutatedLines": 7,
-      "totalMutations": 10,
+      "mutatedLines": 8,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "NBEA": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 11,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "NBEAL1": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "NCAM1": {
@@ -4278,35 +4488,35 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "NCKAP5L": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "NCOA6": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "NCOR2": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 9,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "NEB": {
-      "mutatedLines": 10,
-      "totalMutations": 10,
+      "mutatedLines": 11,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
-    },
-    "NEDD4": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
     },
     "NEFM": {
       "mutatedLines": 6,
       "totalMutations": 6,
+      "hasCNV": true
+    },
+    "NEK1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "NEXMIF": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "NF1": {
@@ -4330,8 +4540,8 @@
       "hasCNV": true
     },
     "NFKB2": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 3,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "NFKBIA": {
@@ -4354,44 +4564,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "NHERF4": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "NIPA1": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
-      "hasCNV": true
-    },
-    "NIPBL": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "NKX2-5": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "NLRC5": {
-      "mutatedLines": 4,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "NLRP1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "NLRP7": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "NNT": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "NOL6": {
@@ -4401,7 +4596,7 @@
     },
     "NOTCH1": {
       "mutatedLines": 9,
-      "totalMutations": 12,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "NOTCH2": {
@@ -4410,13 +4605,13 @@
       "hasCNV": true
     },
     "NOTCH3": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "NOTCH4": {
-      "mutatedLines": 0,
-      "totalMutations": 0,
+      "mutatedLines": 2,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "NOX4": {
@@ -4424,7 +4619,7 @@
       "totalMutations": 8,
       "hasCNV": true
     },
-    "NPC1L1": {
+    "NRAP": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -4445,22 +4640,27 @@
       "hasCNV": true
     },
     "NRXN2": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "NRXN3": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "NSD1": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "NSD2": {
-      "mutatedLines": 4,
+      "mutatedLines": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "NUP155": {
+      "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
@@ -4469,15 +4669,30 @@
       "totalMutations": 6,
       "hasCNV": true
     },
+    "NYAP2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "OBSCN": {
-      "mutatedLines": 18,
-      "totalMutations": 22,
+      "mutatedLines": 16,
+      "totalMutations": 20,
       "hasCNV": true,
       "noise": true
     },
     "OBSL1": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 9,
+      "totalMutations": 10,
+      "hasCNV": true
+    },
+    "OCA2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "OGFR": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "OR10K1": {
@@ -4492,16 +4707,10 @@
       "hasCNV": true,
       "noise": true
     },
-    "OR4A16": {
-      "mutatedLines": 5,
-      "totalMutations": 14,
-      "hasCNV": true,
-      "noise": true
-    },
     "OR4C45": {
       "mutatedLines": 5,
       "totalMutations": 6,
-      "hasCNV": true,
+      "hasCNV": false,
       "noise": true
     },
     "OR4Q3": {
@@ -4511,16 +4720,11 @@
       "noise": true
     },
     "OSBPL10": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 4,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "OSBPL1A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "OSBPL6": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -4541,8 +4745,8 @@
       "hasCNV": true
     },
     "OTOGL": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "OTUD7A": {
@@ -4553,7 +4757,7 @@
     "P2RY8": {
       "mutatedLines": 5,
       "totalMutations": 5,
-      "hasCNV": true
+      "hasCNV": false
     },
     "PALLD": {
       "mutatedLines": 5,
@@ -4561,6 +4765,11 @@
       "hasCNV": true
     },
     "PAPLN": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PARD3": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -4596,9 +4805,14 @@
       "totalMutations": 9,
       "hasCNV": true
     },
+    "PCDH18": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "PCDH19": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PCDH20": {
@@ -4607,8 +4821,8 @@
       "hasCNV": true
     },
     "PCDH7": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "PCDH9": {
@@ -4621,7 +4835,7 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "PCDHA4": {
+    "PCDHB1": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -4642,8 +4856,8 @@
       "hasCNV": true
     },
     "PCDHB3": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PCDHB6": {
@@ -4656,45 +4870,50 @@
       "totalMutations": 7,
       "hasCNV": true
     },
-    "PCDHGA12": {
+    "PCDHGA8": {
       "mutatedLines": 5,
-      "totalMutations": 7,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PCDHGB2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PCLO": {
-      "mutatedLines": 20,
-      "totalMutations": 30,
+      "mutatedLines": 19,
+      "totalMutations": 29,
       "hasCNV": true,
       "noise": true
     },
     "PCM1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PCNT": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PCNX1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "PCSK5": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "PCNX3": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PDCD1LG2": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "PDS5B": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "PEBP4": {
@@ -4708,8 +4927,8 @@
       "hasCNV": true
     },
     "PGR": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PHC2": {
@@ -4722,9 +4941,24 @@
       "totalMutations": 8,
       "hasCNV": true
     },
+    "PHF6": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PHLDB3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "PHLPP1": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "PHOX2B": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "PIBF1": {
@@ -4733,8 +4967,8 @@
       "hasCNV": true
     },
     "PIEZO1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PIK3AP1": {
@@ -4758,8 +4992,13 @@
       "hasCNV": true
     },
     "PIK3CD": {
-      "mutatedLines": 0,
-      "totalMutations": 0,
+      "mutatedLines": 1,
+      "totalMutations": 1,
+      "hasCNV": true
+    },
+    "PIK3CG": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PIK3R1": {
@@ -4768,8 +5007,8 @@
       "hasCNV": true
     },
     "PIK3R2": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 4,
+      "totalMutations": 4,
       "hasCNV": true
     },
     "PIKFYVE": {
@@ -4778,24 +5017,24 @@
       "hasCNV": true
     },
     "PIM1": {
-      "mutatedLines": 3,
-      "totalMutations": 7,
+      "mutatedLines": 4,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "PKD1": {
-      "mutatedLines": 14,
-      "totalMutations": 15,
+      "mutatedLines": 15,
+      "totalMutations": 16,
       "hasCNV": true
     },
     "PKD1L1": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
-      "hasCNV": true
-    },
-    "PKD1L2": {
       "mutatedLines": 9,
       "totalMutations": 9,
       "hasCNV": true
+    },
+    "PKD1L2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": false
     },
     "PKHD1": {
       "mutatedLines": 14,
@@ -4810,18 +5049,18 @@
       "noise": true
     },
     "PLCB1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PLCE1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "PLCG2": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 4,
       "hasCNV": true
     },
     "PLEC": {
@@ -4829,11 +5068,6 @@
       "totalMutations": 15,
       "hasCNV": true,
       "noise": true
-    },
-    "PLEKHG4B": {
-      "mutatedLines": 5,
-      "totalMutations": 7,
-      "hasCNV": true
     },
     "PLEKHH1": {
       "mutatedLines": 5,
@@ -4851,29 +5085,24 @@
       "hasCNV": true
     },
     "PLXNA2": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PLXNA4": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PMAIP1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 2,
+      "totalMutations": 2,
       "hasCNV": true,
       "displayName": "PMAIP1 (NOXA)",
       "aliases": [
         "NOXA",
         "PMAIP1"
       ]
-    },
-    "PODXL2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
     },
     "POT1": {
       "mutatedLines": 5,
@@ -4885,9 +5114,9 @@
       "totalMutations": 9,
       "hasCNV": true
     },
-    "PPIP5K2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "PPFIA3": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PPP1R9A": {
@@ -4901,8 +5130,8 @@
       "hasCNV": true
     },
     "PRDM1": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 5,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "PRDM15": {
@@ -4916,13 +5145,13 @@
       "hasCNV": true
     },
     "PRDM9": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PREX1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "PREX2": {
@@ -4931,8 +5160,8 @@
       "hasCNV": true
     },
     "PRKCB": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "PRKD1": {
@@ -4946,8 +5175,8 @@
       "hasCNV": true
     },
     "PRKDC": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "PRPF8": {
@@ -4955,29 +5184,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "PRR14L": {
+    "PRR12": {
       "mutatedLines": 5,
-      "totalMutations": 7,
+      "totalMutations": 5,
       "hasCNV": true
     },
-    "PRRC2A": {
+    "PRR14L": {
       "mutatedLines": 6,
       "totalMutations": 8,
       "hasCNV": true
     },
-    "PRRC2C": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+    "PRRC2A": {
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
-    "PRRT4": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "PRRC2C": {
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "PRUNE2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PSD3": {
@@ -4988,7 +5217,7 @@
     "PSG3": {
       "mutatedLines": 9,
       "totalMutations": 9,
-      "hasCNV": true
+      "hasCNV": false
     },
     "PSMD1": {
       "mutatedLines": 5,
@@ -4997,17 +5226,22 @@
     },
     "PTCH1": {
       "mutatedLines": 6,
-      "totalMutations": 6,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "PTEN": {
-      "mutatedLines": 14,
-      "totalMutations": 17,
+      "mutatedLines": 16,
+      "totalMutations": 20,
+      "hasCNV": true
+    },
+    "PTGER2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "PTPN1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 4,
+      "totalMutations": 4,
       "hasCNV": true
     },
     "PTPN11": {
@@ -5021,8 +5255,8 @@
       "hasCNV": true
     },
     "PTPN14": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PTPN21": {
@@ -5036,13 +5270,13 @@
       "hasCNV": true
     },
     "PTPRC": {
-      "mutatedLines": 6,
-      "totalMutations": 9,
+      "mutatedLines": 7,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "PTPRD": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 9,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "PTPRK": {
@@ -5051,18 +5285,23 @@
       "hasCNV": true
     },
     "PTPRQ": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "PTPRT": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "PTPRZ1": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "RAB11FIP4": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "RAB40A": {
@@ -5086,8 +5325,8 @@
       "hasCNV": true
     },
     "RAC2": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "RALGAPB": {
@@ -5106,8 +5345,8 @@
       "hasCNV": true
     },
     "RASAL2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "RB1": {
@@ -5122,10 +5361,20 @@
     },
     "RBM38": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "RBM6": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RBMXL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "RBP3": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -5136,18 +5385,18 @@
       "hasCNV": true
     },
     "RECQL4": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "REL": {
       "mutatedLines": 3,
-      "totalMutations": 4,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "RELA": {
-      "mutatedLines": 1,
-      "totalMutations": 1,
+      "mutatedLines": 2,
+      "totalMutations": 2,
       "hasCNV": true
     },
     "RELB": {
@@ -5155,20 +5404,25 @@
       "totalMutations": 3,
       "hasCNV": true
     },
+    "RELCH": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "RELN": {
-      "mutatedLines": 11,
-      "totalMutations": 13,
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
     "REV3L": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "RFX7": {
-      "mutatedLines": 5,
-      "totalMutations": 8,
+      "mutatedLines": 6,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "RGS22": {
@@ -5182,8 +5436,8 @@
       "hasCNV": true
     },
     "RICTOR": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "RIMS1": {
@@ -5194,6 +5448,11 @@
     "RIMS2": {
       "mutatedLines": 6,
       "totalMutations": 7,
+      "hasCNV": true
+    },
+    "RNF126": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "RNF128": {
@@ -5207,18 +5466,23 @@
       "hasCNV": true
     },
     "RNF213": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ROBO1": {
       "mutatedLines": 11,
-      "totalMutations": 13,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "ROBO2": {
       "mutatedLines": 8,
       "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ROR2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ROS1": {
@@ -5232,18 +5496,18 @@
       "hasCNV": true
     },
     "RP1L1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "RPN2": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "RPTOR": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 1,
+      "totalMutations": 1,
       "hasCNV": true
     },
     "RSBN1": {
@@ -5251,31 +5515,36 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "RTL1": {
+    "RSF1": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
+    "RTL1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "RTTN": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "RYR1": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true,
       "noise": true
     },
     "RYR2": {
-      "mutatedLines": 13,
-      "totalMutations": 19,
+      "mutatedLines": 11,
+      "totalMutations": 17,
       "hasCNV": true,
       "noise": true
     },
     "RYR3": {
-      "mutatedLines": 11,
-      "totalMutations": 11,
+      "mutatedLines": 12,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
@@ -5297,22 +5566,27 @@
     },
     "SALL1": {
       "mutatedLines": 6,
-      "totalMutations": 7,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SALL3": {
-      "mutatedLines": 15,
-      "totalMutations": 15,
+      "mutatedLines": 14,
+      "totalMutations": 14,
       "hasCNV": true
     },
     "SAMD9L": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
-    "SCAF11": {
+    "SATL1": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SBF1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "SCN10A": {
@@ -5331,18 +5605,18 @@
       "hasCNV": true
     },
     "SCN5A": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 12,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "SCN7A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SCN8A": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SCNN1A": {
@@ -5350,25 +5624,20 @@
       "totalMutations": 6,
       "hasCNV": true
     },
-    "SCYGR2": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
     "SDK1": {
-      "mutatedLines": 18,
-      "totalMutations": 18,
+      "mutatedLines": 14,
+      "totalMutations": 14,
       "hasCNV": true,
       "noise": true
     },
     "SDK2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "SEMA3E": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "SEC24A": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "SEMA5A": {
@@ -5377,8 +5646,8 @@
       "hasCNV": true
     },
     "SETBP1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "SETD1A": {
@@ -5386,9 +5655,14 @@
       "totalMutations": 6,
       "hasCNV": true
     },
+    "SETD1B": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "SETD2": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 4,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "SF3B1": {
@@ -5397,18 +5671,23 @@
       "hasCNV": true
     },
     "SGK1": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "SH2B2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SH3PXD2B": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "SHANK3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+    "SHPRH": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "SHROOM2": {
@@ -5417,8 +5696,8 @@
       "hasCNV": true
     },
     "SI": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "SIN3A": {
@@ -5436,11 +5715,6 @@
       "totalMutations": 12,
       "hasCNV": true
     },
-    "SIPA1L3": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "SIX4": {
       "mutatedLines": 5,
       "totalMutations": 5,
@@ -5451,28 +5725,18 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "SLC25A5": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
     "SLC4A3": {
       "mutatedLines": 7,
       "totalMutations": 7,
       "hasCNV": true
     },
     "SLC8A2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "SLCO6A1": {
       "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
-    "SLFN12L": {
-      "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
@@ -5487,8 +5751,13 @@
       "hasCNV": true
     },
     "SLITRK5": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SLK": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "SLX4": {
@@ -5497,23 +5766,28 @@
       "hasCNV": true
     },
     "SMARCA4": {
-      "mutatedLines": 15,
-      "totalMutations": 15,
+      "mutatedLines": 13,
+      "totalMutations": 13,
       "hasCNV": true
     },
     "SMARCB1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SMG1": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "SNAPC4": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
     "SOCS1": {
-      "mutatedLines": 4,
-      "totalMutations": 9,
+      "mutatedLines": 5,
+      "totalMutations": 11,
       "hasCNV": true
     },
     "SOCS3": {
@@ -5522,11 +5796,16 @@
       "hasCNV": true
     },
     "SORCS1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "SOX1": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
+    "SOX5": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -5537,13 +5816,13 @@
       "hasCNV": true
     },
     "SPAG17": {
-      "mutatedLines": 9,
-      "totalMutations": 9,
+      "mutatedLines": 10,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "SPATA31D1": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SPATA31E1": {
@@ -5551,14 +5830,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "SPATA31H1": {
+      "mutatedLines": 10,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
     "SPEF2": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "SPEG": {
+      "mutatedLines": 5,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "SPEN": {
       "mutatedLines": 7,
       "totalMutations": 8,
+      "hasCNV": true
+    },
+    "SPG11": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SPI1": {
@@ -5582,13 +5876,13 @@
       "hasCNV": true
     },
     "SPTBN2": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "SPTBN4": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "SPTBN5": {
@@ -5601,14 +5895,19 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "SRRM3": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "SRSF2": {
       "mutatedLines": 1,
       "totalMutations": 1,
       "hasCNV": true
     },
     "STAB2": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "STAG1": {
@@ -5627,8 +5926,8 @@
       "hasCNV": true
     },
     "STARD9": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "STAT3": {
@@ -5647,8 +5946,8 @@
       "hasCNV": true
     },
     "STAT6": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "STK10": {
@@ -5657,19 +5956,14 @@
       "hasCNV": true
     },
     "SVEP1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true,
       "noise": true
     },
     "SVIL": {
       "mutatedLines": 9,
       "totalMutations": 10,
-      "hasCNV": true
-    },
-    "SYCP2": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
       "hasCNV": true
     },
     "SYK": {
@@ -5688,28 +5982,38 @@
       "hasCNV": true
     },
     "SYNE1": {
-      "mutatedLines": 9,
-      "totalMutations": 11,
+      "mutatedLines": 10,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
     "SYNE2": {
-      "mutatedLines": 13,
-      "totalMutations": 14,
+      "mutatedLines": 15,
+      "totalMutations": 16,
       "hasCNV": true,
       "noise": true
     },
+    "SYTL2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "SYVN1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "SZT2": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "TACC2": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
-    "TAF1B": {
+    "TAF1L": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -5719,9 +6023,14 @@
       "totalMutations": 7,
       "hasCNV": true
     },
-    "TANC2": {
+    "TAL1": {
       "mutatedLines": 5,
       "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TANC2": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "TAP1": {
@@ -5734,7 +6043,7 @@
       "totalMutations": 1,
       "hasCNV": true
     },
-    "TAS2R43": {
+    "TASOR": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -5766,7 +6075,7 @@
     },
     "TDRD6": {
       "mutatedLines": 8,
-      "totalMutations": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "TDRD9": {
@@ -5780,8 +6089,8 @@
       "hasCNV": true
     },
     "TECTA": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "TELO2": {
@@ -5790,8 +6099,8 @@
       "hasCNV": true
     },
     "TENM1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true,
       "noise": true
     },
@@ -5802,8 +6111,8 @@
       "noise": true
     },
     "TENM3": {
-      "mutatedLines": 7,
-      "totalMutations": 9,
+      "mutatedLines": 6,
+      "totalMutations": 8,
       "hasCNV": true,
       "noise": true
     },
@@ -5818,19 +6127,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "TET1": {
+      "mutatedLines": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
     "TET2": {
       "mutatedLines": 2,
       "totalMutations": 2,
       "hasCNV": true
     },
     "TEX15": {
-      "mutatedLines": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TFAP2B": {
+      "mutatedLines": 5,
       "totalMutations": 6,
       "hasCNV": true
     },
     "TGFB1": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 1,
+      "totalMutations": 1,
       "hasCNV": true
     },
     "THADA": {
@@ -5843,9 +6162,19 @@
       "totalMutations": 9,
       "hasCNV": true
     },
+    "TIAM2": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TIE1": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "TJP1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "TLE2": {
@@ -5855,7 +6184,7 @@
     },
     "TLN2": {
       "mutatedLines": 8,
-      "totalMutations": 10,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "TMEM131": {
@@ -5863,19 +6192,29 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "TNFAIP3": {
-      "mutatedLines": 2,
-      "totalMutations": 3,
-      "hasCNV": true
-    },
-    "TNFRSF14": {
-      "mutatedLines": 7,
+    "TMEM132A": {
+      "mutatedLines": 6,
       "totalMutations": 7,
       "hasCNV": true
     },
-    "TNIK": {
+    "TMTC2": {
       "mutatedLines": 6,
-      "totalMutations": 6,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "TNFAIP3": {
+      "mutatedLines": 3,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TNFRSF14": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TNIK": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "TNIP1": {
@@ -5888,14 +6227,19 @@
       "totalMutations": 6,
       "hasCNV": true
     },
+    "TNR": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
+      "hasCNV": true
+    },
     "TNRC18": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "TNRC6B": {
-      "mutatedLines": 5,
-      "totalMutations": 6,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "TNRC6C": {
@@ -5904,13 +6248,18 @@
       "hasCNV": true
     },
     "TNXB": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 9,
+      "totalMutations": 9,
+      "hasCNV": true
+    },
+    "TOP2A": {
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "TOX": {
-      "mutatedLines": 2,
-      "totalMutations": 2,
+      "mutatedLines": 3,
+      "totalMutations": 3,
       "hasCNV": true
     },
     "TOX3": {
@@ -5919,13 +6268,13 @@
       "hasCNV": true
     },
     "TP53": {
-      "mutatedLines": 56,
-      "totalMutations": 70,
+      "mutatedLines": 59,
+      "totalMutations": 74,
       "hasCNV": true
     },
     "TP53BP1": {
-      "mutatedLines": 6,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 10,
       "hasCNV": true
     },
     "TRAF2": {
@@ -5943,14 +6292,29 @@
       "totalMutations": 0,
       "hasCNV": true
     },
+    "TRAPPC12": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "TRIM4": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "TRIO": {
       "mutatedLines": 6,
       "totalMutations": 8,
       "hasCNV": true
     },
     "TRIOBP": {
-      "mutatedLines": 6,
-      "totalMutations": 7,
+      "mutatedLines": 7,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "TRPM3": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "TRPM6": {
@@ -5968,14 +6332,9 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "TRRAP": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "TSC1": {
-      "mutatedLines": 3,
-      "totalMutations": 3,
+      "mutatedLines": 4,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "TSC2": {
@@ -5988,23 +6347,23 @@
       "totalMutations": 11,
       "hasCNV": true
     },
+    "TTC28": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "TTC6": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
     "TTN": {
-      "mutatedLines": 35,
-      "totalMutations": 62,
+      "mutatedLines": 38,
+      "totalMutations": 68,
       "hasCNV": true,
       "noise": true
     },
     "TTYH2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "TUT4": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
@@ -6014,9 +6373,14 @@
       "totalMutations": 1,
       "hasCNV": true
     },
+    "TYR": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "TYRO3": {
-      "mutatedLines": 13,
-      "totalMutations": 24,
+      "mutatedLines": 11,
+      "totalMutations": 18,
       "hasCNV": true
     },
     "TYSND1": {
@@ -6027,7 +6391,7 @@
     "U2AF1": {
       "mutatedLines": 0,
       "totalMutations": 0,
-      "hasCNV": true
+      "hasCNV": false
     },
     "UBE2A": {
       "mutatedLines": 2,
@@ -6036,7 +6400,7 @@
     },
     "UBR3": {
       "mutatedLines": 6,
-      "totalMutations": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "UBR4": {
@@ -6044,14 +6408,24 @@
       "totalMutations": 7,
       "hasCNV": true
     },
-    "UNC13A": {
+    "ULK1": {
       "mutatedLines": 5,
-      "totalMutations": 5,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ULK2": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "UNC13B": {
       "mutatedLines": 7,
       "totalMutations": 8,
+      "hasCNV": true
+    },
+    "UNC5C": {
+      "mutatedLines": 5,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "UNC79": {
@@ -6060,13 +6434,13 @@
       "hasCNV": true
     },
     "UNC80": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 8,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "UNCX": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "URB1": {
@@ -6080,45 +6454,45 @@
       "hasCNV": true
     },
     "USH2A": {
-      "mutatedLines": 21,
-      "totalMutations": 29,
+      "mutatedLines": 23,
+      "totalMutations": 31,
       "hasCNV": true,
       "noise": true
     },
     "USP34": {
-      "mutatedLines": 7,
-      "totalMutations": 13,
+      "mutatedLines": 8,
+      "totalMutations": 14,
       "hasCNV": true
     },
     "USP42": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "UTP20": {
+    "UTP4": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "UTRN": {
-      "mutatedLines": 10,
-      "totalMutations": 11,
+      "mutatedLines": 11,
+      "totalMutations": 12,
       "hasCNV": true,
       "noise": true
     },
     "VCAN": {
-      "mutatedLines": 10,
-      "totalMutations": 11,
+      "mutatedLines": 11,
+      "totalMutations": 12,
       "hasCNV": true
     },
     "VPS13A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "VPS13B": {
-      "mutatedLines": 13,
-      "totalMutations": 13,
+      "mutatedLines": 11,
+      "totalMutations": 11,
       "hasCNV": true,
       "noise": true
     },
@@ -6128,18 +6502,23 @@
       "hasCNV": true
     },
     "VPS35L": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
-    "VWA7": {
+    "VWA8": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "VWF": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "WAPL": {
       "mutatedLines": 6,
-      "totalMutations": 6,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "WASHC4": {
@@ -6157,39 +6536,34 @@
       "totalMutations": 8,
       "hasCNV": true
     },
-    "WDR27": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
-      "hasCNV": true
-    },
     "WDR36": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "WDR87": {
-      "mutatedLines": 8,
-      "totalMutations": 8,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "WIZ": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
+    "WNK1": {
+      "mutatedLines": 12,
+      "totalMutations": 13,
+      "hasCNV": true
+    },
+    "WWC2": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "WNK1": {
-      "mutatedLines": 11,
-      "totalMutations": 12,
-      "hasCNV": true
-    },
-    "WWC2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
     "WWP1": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "XBP1": {
@@ -6203,8 +6577,8 @@
       "hasCNV": true
     },
     "XIRP2": {
-      "mutatedLines": 12,
-      "totalMutations": 14,
+      "mutatedLines": 13,
+      "totalMutations": 15,
       "hasCNV": true,
       "noise": true
     },
@@ -6214,8 +6588,8 @@
       "hasCNV": true
     },
     "YLPM1": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "YTHDC1": {
@@ -6223,19 +6597,14 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ZC3H14": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+    "ZC3H13": {
+      "mutatedLines": 7,
+      "totalMutations": 8,
       "hasCNV": true
     },
     "ZCCHC14": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "ZDBF2": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ZEB1": {
@@ -6253,34 +6622,44 @@
       "totalMutations": 5,
       "hasCNV": true
     },
-    "ZFHX3": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
-      "hasCNV": true
-    },
-    "ZFHX4": {
-      "mutatedLines": 10,
-      "totalMutations": 13,
-      "hasCNV": true
-    },
-    "ZFP36L1": {
-      "mutatedLines": 8,
-      "totalMutations": 9,
-      "hasCNV": true
-    },
-    "ZFP62": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
-      "hasCNV": true
-    },
-    "ZFPM1": {
+    "ZFHX2": {
       "mutatedLines": 6,
       "totalMutations": 6,
       "hasCNV": true
     },
-    "ZMAT1": {
+    "ZFHX3": {
+      "mutatedLines": 10,
+      "totalMutations": 16,
+      "hasCNV": true
+    },
+    "ZFHX4": {
+      "mutatedLines": 11,
+      "totalMutations": 14,
+      "hasCNV": true
+    },
+    "ZFP36": {
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZFP36L1": {
+      "mutatedLines": 9,
+      "totalMutations": 11,
+      "hasCNV": true
+    },
+    "ZFP36L2": {
       "mutatedLines": 5,
-      "totalMutations": 6,
+      "totalMutations": 12,
+      "hasCNV": true
+    },
+    "ZFPM1": {
+      "mutatedLines": 8,
+      "totalMutations": 8,
+      "hasCNV": true
+    },
+    "ZIC5": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ZNF106": {
@@ -6304,8 +6683,8 @@
       "hasCNV": true
     },
     "ZNF208": {
-      "mutatedLines": 10,
-      "totalMutations": 11,
+      "mutatedLines": 9,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "ZNF236": {
@@ -6320,12 +6699,17 @@
     },
     "ZNF292": {
       "mutatedLines": 11,
-      "totalMutations": 12,
+      "totalMutations": 16,
       "hasCNV": true
     },
     "ZNF296": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
+      "hasCNV": true
+    },
+    "ZNF439": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ZNF462": {
@@ -6334,14 +6718,14 @@
       "hasCNV": true
     },
     "ZNF469": {
-      "mutatedLines": 12,
-      "totalMutations": 15,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true,
       "noise": true
     },
     "ZNF536": {
-      "mutatedLines": 9,
-      "totalMutations": 10,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "ZNF559": {
@@ -6349,19 +6733,19 @@
       "totalMutations": 5,
       "hasCNV": true
     },
+    "ZNF568": {
+      "mutatedLines": 5,
+      "totalMutations": 5,
+      "hasCNV": true
+    },
     "ZNF608": {
       "mutatedLines": 6,
-      "totalMutations": 7,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ZNF66": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "ZNF676": {
-      "mutatedLines": 7,
-      "totalMutations": 7,
+      "mutatedLines": 5,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ZNF714": {
@@ -6374,14 +6758,14 @@
       "totalMutations": 9,
       "hasCNV": true
     },
-    "ZNF735": {
+    "ZNF774": {
       "mutatedLines": 5,
       "totalMutations": 5,
       "hasCNV": true
     },
     "ZNF804A": {
-      "mutatedLines": 5,
-      "totalMutations": 5,
+      "mutatedLines": 6,
+      "totalMutations": 6,
       "hasCNV": true
     },
     "ZNF804B": {
@@ -6390,8 +6774,8 @@
       "hasCNV": true
     },
     "ZNF831": {
-      "mutatedLines": 7,
-      "totalMutations": 8,
+      "mutatedLines": 8,
+      "totalMutations": 9,
       "hasCNV": true
     },
     "ZNF836": {
@@ -6400,8 +6784,8 @@
       "hasCNV": true
     },
     "ZNRF3": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "mutatedLines": 7,
+      "totalMutations": 7,
       "hasCNV": true
     },
     "ZRSR2": {
@@ -6409,19 +6793,14 @@
       "totalMutations": 2,
       "hasCNV": true
     },
-    "ZSWIM6": {
+    "ZYX": {
       "mutatedLines": 5,
-      "totalMutations": 7,
-      "hasCNV": true
-    },
-    "ZXDA": {
-      "mutatedLines": 6,
-      "totalMutations": 6,
+      "totalMutations": 5,
       "hasCNV": true
     },
     "ZZEF1": {
       "mutatedLines": 6,
-      "totalMutations": 6,
+      "totalMutations": 7,
       "hasCNV": true
     }
   },

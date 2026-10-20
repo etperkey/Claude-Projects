@@ -212,14 +212,14 @@ function OncoprintLegend() {
               <rect x="0" y="0" width="14" height="12" fill="url(#lg-tlg-hatch)" />
               <rect x="0.5" y="0.5" width="13" height="11" fill="none" stroke="#111827" strokeDasharray="2,1" />
             </svg>
-            <span className="legend-label">tLymphGen only (expression-based)</span>
+            <span className="legend-label">LymphGen-Sig only (expression-based)</span>
           </div>
           <div className="legend-item">
             <svg className="legend-swatch" width="16" height="14" viewBox="0 0 14 12" aria-hidden="true">
               <rect x="0" y="0" width="14" height="12" fill={lgColor('ST2')} />
               <path d="M9,12 L14,12 L14,7 Z" fill="#111827" />
             </svg>
-            <span className="legend-label">tLymphGen disagrees</span>
+            <span className="legend-label">LymphGen-Sig disagrees</span>
           </div>
         </div>
       </div>
@@ -265,7 +265,7 @@ function OncoprintLegend() {
             loss; in an oncogene it means homozygous or LOH.
           </li>
           <li>
-            <strong>Copy number</strong> is relative copy number (CN ÷ ploidy; 1.0 = neutral) from DepMap 24Q4: deep deletion &lt; 0.25,
+            <strong>Copy number</strong> is relative copy number (CN ÷ ploidy; 1.0 = neutral) from DepMap (WGS, or 24Q4 for lines without WGS): deep deletion &lt; 0.25,
             shallow loss &lt; 0.75, gain &gt; 1.25, amplification &gt; 1.75.
           </li>
           <li>
@@ -276,11 +276,11 @@ function OncoprintLegend() {
             <strong>Hatched cells</strong> were not profiled, or have no value for that gene. They never mean wild-type.
           </li>
           <li>
-            <strong>LymphGen:</strong> genetic calls are LymphGen 2.0 (NCI) run on DepMap data, or published calls. tLymphGen is the
-            pre-publication 450-gene version of the expression classifier published as LymphGen-Sig ({TLYMPHGEN_CITATION.text},{' '}
+            <strong>LymphGen:</strong> genetic calls are LymphGen 2.0 (NCI) run on DepMap data, or published calls. LymphGen-Sig is the
+            Kline lab's published 294-gene expression classifier ({TLYMPHGEN_CITATION.text},{' '}
             <a href={`https://doi.org/${TLYMPHGEN_CITATION.doi}`} target="_blank" rel="noopener noreferrer">doi:{TLYMPHGEN_CITATION.doi}</a>).
-            It assigns only EZB, MCD, BN2 or ST2; its scores are nearest-centroid scores (chance = 0.25) and it was trained on patient
-            tumours, not cell lines.
+            It assigns only EZBsig, MCDsig, BN2sig or ST2sig; its scores are nearest-centroid scores (chance = 0.25), applied here to
+            variance-stabilised DepMap RNA-seq counts, and it was trained on patient tumours, not cell lines.
           </li>
           {overlay && (
             <li>

@@ -22,7 +22,7 @@ import csv
 import re
 from collections import defaultdict
 
-from config import DEPMAP_DIR, read_json, write_json
+from config import depmap_file, read_json, write_json
 from curation import (CURATED_FUSIONS, HOUSEKEEPING_PARTNERS, IG_OTHER_MIN_READS, IG_PARTNER_GENES,
                       LOCUS_NEIGHBOURS, NOISE_FUSION_PARTNER, REFS)
 
@@ -36,9 +36,59 @@ DOUBLE_HIT = "HGBL with MYC and BCL2 rearrangements"
 
 def ig_locus(gene):
     for p in ("IGH", "IGK", "IGL"):
-        if gene.startswith(p) and not gene.startswith("IGHMBP") and not gene.startswith("IGLL"):
+        if gene.startswith(p) and not gene.startswith(("IGHMBP", "IGLL", "IGLON")):
             return p
     return None
+
+
+def parse_rows(path, line_ids):
+    """Yield one dict per fusion call in either release layout.
+
+    24Q4 (STAR-Fusion columns): one row per breakpoint pair, with annots.
+    26Q3 (CanonicalFusionName, Gene1/Gene2 "SYMBOL (ENSG)"): one row per gene pair and
+    sequencing, breakpoints averaged away; only the model's default sequencing is used.
+    IG partners come as individual segments (IGHJ3, IGHG1, ...), so calls with the same
+    partner and IG locus are summed into one event, keeping the segment names.
+    """
+    with open(path, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        new_layout = "Gene1" in reader.fieldnames
+        grouped = {}
+        for row in reader:
+            mid = row["ModelID"]
+            if mid not in line_ids:
+                continue
+            if not new_layout:
+                yield mid, {
+                    "left": row["LeftGene"].split(" ")[0], "right": row["RightGene"].split(" ")[0],
+                    "leftBreakpoint": row["LeftBreakpoint"], "rightBreakpoint": row["RightBreakpoint"],
+                    "junction": int(row["JunctionReadCount"]), "spanning": int(row["SpanningFragCount"]),
+                    "ffpm": float(row["FFPM"]), "name": row["FusionName"],
+                    "intra": "INTRACHROMOSOMAL" in row.get("annots", ""),
+                }
+                continue
+            if row.get("IsDefaultEntryForModel", "Yes") != "Yes":
+                continue
+            left, right = row["Gene1"].split(" (")[0], row["Gene2"].split(" (")[0]
+            rec = {"left": left, "right": right, "leftBreakpoint": "", "rightBreakpoint": "",
+                   "junction": int(row["SplitReads1"]) + int(row["SplitReads2"]),
+                   "spanning": int(row["DiscordantMates"]), "ffpm": float(row["FFPM"]),
+                   "name": f"{left}--{right}", "intra": False}
+            l_ig, r_ig = ig_locus(left), ig_locus(right)
+            if bool(l_ig) != bool(r_ig):
+                partner, locus, segment = (right, l_ig, left) if l_ig else (left, r_ig, right)
+                key = (mid, partner, locus)
+                g = grouped.setdefault(key, {**rec, "left": partner, "right": locus, "segments": [],
+                                             "junction": 0, "spanning": 0, "ffpm": 0.0})
+                g["junction"] += rec["junction"]
+                g["spanning"] += rec["spanning"]
+                g["ffpm"] += rec["ffpm"]
+                g["segments"].append(segment)
+                continue
+            yield mid, rec
+        for (mid, _, _), g in grouped.items():
+            g["segments"] = sorted(set(g["segments"]))
+            yield mid, g
 
 
 def resolve_source(src, line):
@@ -54,60 +104,62 @@ def resolve_source(src, line):
 def load_rnaseq(line_ids):
     by_line = defaultdict(list)
     dropped = defaultdict(int)
-    with open(DEPMAP_DIR / "OmicsFusionFiltered.csv", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            mid = row["ModelID"]
-            if mid not in line_ids:
+    for mid, row in parse_rows(depmap_file("OmicsFusionFiltered.csv"), line_ids):
+        left, right = row["left"], row["right"]
+        if left == right:
+            dropped["same gene on both sides"] += 1
+            continue
+        l_ig, r_ig = ig_locus(left), ig_locus(right)
+        rec = {
+            "leftGene": left, "rightGene": right,
+            "junctionReadCount": row["junction"],
+            "spanningFragCount": row["spanning"],
+            "ffpm": round(row["ffpm"], 4),
+            "source": "RNA-seq",
+        }
+        if row["leftBreakpoint"]:
+            rec["leftBreakpoint"], rec["rightBreakpoint"] = row["leftBreakpoint"], row["rightBreakpoint"]
+        if row.get("segments"):
+            rec["igSegments"] = row["segments"]
+        if l_ig or r_ig:
+            if l_ig and r_ig:
+                dropped["IG-IG"] += 1
                 continue
-            left = row["LeftGene"].split(" ")[0]
-            right = row["RightGene"].split(" ")[0]
-            l_ig, r_ig = ig_locus(left), ig_locus(right)
-            rec = {
-                "leftGene": left, "rightGene": right,
-                "leftBreakpoint": row["LeftBreakpoint"], "rightBreakpoint": row["RightBreakpoint"],
-                "junctionReadCount": int(row["JunctionReadCount"]),
-                "spanningFragCount": int(row["SpanningFragCount"]),
-                "ffpm": round(float(row["FFPM"]), 4),
-                "source": "RNA-seq",
-            }
-            if l_ig or r_ig:
-                if l_ig and r_ig:
-                    dropped["IG-IG"] += 1
+            partner = right if l_ig else left
+            locus = l_ig or r_ig
+            if row["intra"]:
+                dropped["local rearrangement inside an IG locus"] += 1
+                continue
+            if partner not in IG_PARTNER_GENES:
+                support = rec["junctionReadCount"] + rec["spanningFragCount"]
+                # An unannotated (lncRNA-named) partner is kept only with very strong support
+                if (support < IG_OTHER_MIN_READS or partner in HOUSEKEEPING_PARTNERS
+                        or (re.search(NOISE_FUSION_PARTNER, partner) and support < 10 * IG_OTHER_MIN_READS)):
+                    dropped["IG with weak or artefact-prone partner"] += 1
                     continue
-                partner = right if l_ig else left
-                locus = l_ig or r_ig
-                if "INTRACHROMOSOMAL" in row.get("annots", ""):
-                    dropped["local rearrangement inside an IG locus"] += 1
-                    continue
-                if partner not in IG_PARTNER_GENES:
-                    support = rec["junctionReadCount"] + rec["spanningFragCount"]
-                    # An unannotated (lncRNA-named) partner is kept only with very strong support
-                    if (support < IG_OTHER_MIN_READS or partner in HOUSEKEEPING_PARTNERS
-                            or (re.search(NOISE_FUSION_PARTNER, partner) and support < 10 * IG_OTHER_MIN_READS)):
-                        dropped["IG with weak or artefact-prone partner"] += 1
-                        continue
-                    rec["significance"] = "partner of unknown significance"
-                rec["fusionName"] = f"{partner}--{locus}"
-                rec["igLocus"] = locus
-                if partner in LOCUS_NEIGHBOURS:
-                    rec["locusGene"] = LOCUS_NEIGHBOURS[partner]
-                    rec["locusNote"] = (f"Breakpoint in {partner} at 8q24.21, next to {LOCUS_NEIGHBOURS[partner]}: "
-                                        f"read as a {LOCUS_NEIGHBOURS[partner]}-locus rearrangement")
-            else:
-                if left not in KEY_GENES and right not in KEY_GENES:
-                    continue
-                if re.search(NOISE_FUSION_PARTNER, left) or re.search(NOISE_FUSION_PARTNER, right):
-                    dropped["non-IG with mito/ribosomal/lncRNA partner"] += 1
-                    continue
-                rec["fusionName"] = row["FusionName"]
-            by_line[mid].append(rec)
+                rec["significance"] = "partner of unknown significance"
+            rec["fusionName"] = f"{partner}--{locus}"
+            rec["igLocus"] = locus
+            if partner in LOCUS_NEIGHBOURS:
+                rec["locusGene"] = LOCUS_NEIGHBOURS[partner]
+                rec["locusNote"] = (f"Breakpoint in {partner} at 8q24.21, next to {LOCUS_NEIGHBOURS[partner]}: "
+                                    f"read as a {LOCUS_NEIGHBOURS[partner]}-locus rearrangement")
+        else:
+            if left not in KEY_GENES and right not in KEY_GENES:
+                continue
+            if re.search(NOISE_FUSION_PARTNER, left) or re.search(NOISE_FUSION_PARTNER, right):
+                dropped["non-IG with mito/ribosomal/lncRNA/viral partner"] += 1
+                continue
+            rec["fusionName"] = row["name"]
+        by_line[mid].append(rec)
 
-    # Collapse calls that share a breakpoint pair (same junction reported under two names)
+    # Collapse calls that share a breakpoint pair (same junction reported under two names);
+    # 26Q3 calls have no breakpoints and go straight to the gene-pair step.
     out = {}
     for mid, recs in by_line.items():
         best = {}
-        for r in recs:
-            key = tuple(sorted((r["leftBreakpoint"], r["rightBreakpoint"])))
+        for i, r in enumerate(recs):
+            key = tuple(sorted((r["leftBreakpoint"], r["rightBreakpoint"]))) if r.get("leftBreakpoint") else i
             prev = best.get(key)
             score = (r["leftGene"] in KEY_GENES or r["rightGene"] in KEY_GENES, r["ffpm"])
             if prev is None or score > prev[0]:

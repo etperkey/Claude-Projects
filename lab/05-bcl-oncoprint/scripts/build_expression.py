@@ -2,49 +2,26 @@
 """
 Build gene expression data for the BCL Oncoprint.
 
-Downloads DepMap 24Q4 OmicsExpressionProteinCodingGenesTPMLogp1.csv
-and extracts data for NHL cell lines in our panel.
+Reads DepMap protein-coding expression, log2(TPM + 1), and extracts data for
+NHL cell lines in our panel.
 
 Output: public/data/expression.json
 
-Source: DepMap 24Q4 RNA-seq (Figshare article 27993248)
-  OmicsExpressionProteinCodingGenesTPMLogp1.csv:
-    Values = log2(TPM + 1) for protein-coding genes.
-    Rows = cell lines (DepMap ACH- IDs), Columns = "GENE (entrez_id)"
+Source (config.expression_csv): 26Q3 OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv
+(one row per RNA profile; the model's default profile is used) or 24Q4
+OmicsExpressionProteinCodingGenesTPMLogp1.csv (one row per model). Columns are
+"GENE (entrez_id)".
 """
 
-import csv
 import json
-import urllib.request
 from pathlib import Path
 import statistics
 
 # Paths
-from config import CACHE_DIR, OUTPUT_DIR, RELEASES  # noqa: E402  (one configurable data root)
+from config import OUTPUT_DIR, RELEASES, expression_csv, read_model_matrix  # noqa: E402
 SCRIPT_DIR = Path(__file__).parent
 CELL_LINES_JSON = OUTPUT_DIR / "cell_lines.json"
 GENES_JSON = OUTPUT_DIR / "genes.json"
-
-# DepMap 24Q4 OmicsExpressionProteinCodingGenesTPMLogp1.csv (~506 MB)
-# File ID 51065489 from Figshare article 27993248 (DepMap 24Q4 Public)
-DEPMAP_URL = "https://ndownloader.figshare.com/files/51065489"
-LOCAL_CACHE = CACHE_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
-
-
-def download_if_needed():
-    """Download the expression file if not already cached."""
-    if LOCAL_CACHE.exists():
-        size_mb = LOCAL_CACHE.stat().st_size / (1024 * 1024)
-        print(f"  Using cached file: {LOCAL_CACHE.name} ({size_mb:.0f} MB)")
-        return
-
-    print(f"  Downloading OmicsExpressionProteinCodingGenesTPMLogp1.csv from DepMap 24Q4...")
-    print(f"  URL: {DEPMAP_URL}")
-    print(f"  This is ~506 MB and may take a few minutes.")
-
-    urllib.request.urlretrieve(DEPMAP_URL, LOCAL_CACHE)
-    size_mb = LOCAL_CACHE.stat().st_size / (1024 * 1024)
-    print(f"  Downloaded: {size_mb:.0f} MB")
 
 
 def load_our_cell_lines():
@@ -75,12 +52,11 @@ def build_expression_data():
     print(f"  Our cell lines: {len(our_lines)}")
     print(f"  Panel genes: {len(panel_genes)}")
 
-    download_if_needed()
-
-    print("  Parsing expression data...")
+    path = expression_csv()
+    print(f"  Parsing {path.name}...")
 
     # Gene alias mapping: DepMap name -> panel canonical name
-    # DepMap 24Q4 expression uses new HGNC symbols for most genes,
+    # DepMap expression uses new HGNC symbols for most genes,
     # but some histones may still use old names
     ALIAS_TO_CANONICAL = {
         "HIST1H1E": "H1-4",
@@ -90,14 +66,12 @@ def build_expression_data():
         "H3F3B": "H3-3B",
     }
 
-    with open(LOCAL_CACHE, "r", encoding="utf-8") as f:
-        reader = csv.reader(f)
-        header = next(reader)
+    rows, header, first = read_model_matrix(path, keep=set(our_lines))
 
-    # Header format: first column is ModelID, remaining are "GENE (entrez_id)"
+    # Gene columns are "GENE (entrez_id)" from index `first`
     gene_col_map = {}
     for i, col in enumerate(header):
-        if i == 0:
+        if i < first:
             continue
         gene_name = col.split(" (")[0].strip() if " (" in col else col.strip()
         gene_col_map[gene_name] = i
@@ -124,27 +98,20 @@ def build_expression_data():
     screened_lines = []
     entries = []
 
-    with open(LOCAL_CACHE, "r", encoding="utf-8") as f:
-        reader = csv.reader(f)
-        next(reader)  # skip header
+    for model_id in sorted(rows):
+        row = rows[model_id]
+        screened_lines.append(model_id)
 
-        for row in reader:
-            model_id = row[0]
-            if model_id not in our_lines:
+        for gene, col_idx in sorted(resolved.items()):
+            try:
+                value = float(row[col_idx])
+            except (ValueError, IndexError):
                 continue
-
-            screened_lines.append(model_id)
-
-            for gene, col_idx in resolved.items():
-                try:
-                    value = float(row[col_idx])
-                except (ValueError, IndexError):
-                    continue
-                entries.append({
-                    "c": model_id,
-                    "g": gene,
-                    "v": round(value, 3)
-                })
+            entries.append({
+                "c": model_id,
+                "g": gene,
+                "v": round(value, 3)
+            })
 
     print(f"  Screened NHL lines: {len(screened_lines)}/{len(our_lines)}")
     print(f"  Total expression entries: {len(entries)}")
@@ -180,7 +147,7 @@ def build_expression_data():
 
     output = {
         "meta": {
-            "source": "DepMap 24Q4 RNA-seq",
+            "source": f"{RELEASES['depmap']['label']} RNA-seq ({expression_csv().name})",
             "release": RELEASES["depmap"]["label"],
             "doi": RELEASES["depmap"]["doi"],
             "license": RELEASES["depmap"]["license"],

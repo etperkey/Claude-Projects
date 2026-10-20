@@ -72,7 +72,7 @@ function DisplayOptions() {
         {showCNV && (
           <>
             <br />
-            <strong>Copy number:</strong> relative CN (CN ÷ ploidy; 1.0 = neutral), DepMap 24Q4.
+            <strong>Copy number:</strong> relative CN (CN ÷ ploidy; 1.0 = neutral), DepMap WGS, or DepMap 24Q4 for lines without WGS.
           </>
         )}
         {overlay && (

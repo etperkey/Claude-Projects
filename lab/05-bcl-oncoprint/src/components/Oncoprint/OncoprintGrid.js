@@ -187,7 +187,7 @@ function OncoprintGrid() {
     if (cls.notProfiled && cls.coding.length === 0) {
       lines.push(cl.inDepMap === false || cl.id.startsWith('KLINE-')
         ? 'Not profiled: not a DepMap model (no sequencing data here)'
-        : 'Not profiled: DepMap 24Q4 has no mutation or copy-number data for this line');
+        : 'Not profiled: DepMap has no mutation or copy-number data for this line');
     } else if (!cls.mutProfiled) {
       lines.push('Mutations: not profiled');
     }

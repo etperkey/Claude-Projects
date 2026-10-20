@@ -11,13 +11,13 @@ import os
 
 from config import DEPMAP_DIR, RELEASES, read_json, write_json
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 
 SOURCES = [
     {"id": "depmap", "label": RELEASES["depmap"]["label"],
-     "citation": "DepMap, Broad (2024). DepMap 24Q4 Public. Figshare+. Dataset.",
-     "doi": RELEASES["depmap"]["doi"], "license": "CC BY 4.0", "licenseUrl": CC_BY,
+     "citation": RELEASES["depmap"]["citation"],
+     "doi": RELEASES["depmap"]["doi"], "url": RELEASES["depmap"]["url"], "license": "CC BY 4.0", "licenseUrl": CC_BY,
      "usedFor": "Mutations, copy number, RNA-seq fusions and expression, CRISPR (Chronos), cell-line annotations"},
     {"id": "chronos", "label": "Chronos (CRISPR gene effect)",
      "citation": "Dempster JM et al. Chronos: a cell population dynamics model of CRISPR experiments that improves "
@@ -43,11 +43,12 @@ SOURCES = [
      "doi": "10.1016/j.ccell.2020.03.015", "pmid": "32289277",
      "license": "NCI LymphGen terms of use (non-commercial)", "licenseUrl": "https://llmpp.ccr.cancer.gov/lymphgen/disclaimer.html",
      "usedFor": "Genetic subtype calls"},
-    {"id": "lgsig", "label": "tLymphGen / LymphGen-Sig (Kline lab)",
+    {"id": "lgsig", "label": "LymphGen-Sig (Kline lab)",
      "citation": "Tumuluru S, Cooper A, et al. LymphGen-Sig: integrating genetic and transcriptional states to predict "
-                 "therapeutic response in diffuse large B-cell lymphoma. J Clin Oncol 2026. The calls shown here come "
-                 "from the pre-publication 450-gene nearest-centroid version; the published model uses 294 genes.",
-     "doi": "10.1200/JCO-26-00451", "pmid": "42715516", "usedFor": "Expression-based subtype scores (secondary)"},
+                 "therapeutic response in diffuse large B-cell lymphoma. J Clin Oncol 2026. Published 294-gene "
+                 "nearest shrunken centroid model, applied to DepMap expected counts after a DESeq2-style variance-"
+                 "stabilising transform (the model was trained on VST data).",
+     "doi": "10.1200/JCO-26-00451", "pmid": "42715516", "usedFor": "Expression-based subtype calls (secondary)"},
     {"id": "cellosaurus", "label": "Cellosaurus",
      "citation": "Bairoch A. The Cellosaurus, a cell-line knowledge resource. J Biomol Tech 2018;29:25-38.",
      "doi": "10.7171/jbt.18-2902-002", "pmid": "29805321", "license": "CC BY 4.0", "licenseUrl": CC_BY,
@@ -60,14 +61,16 @@ SOURCES = [
 ]
 
 CAVEATS = [
-    {"id": "myd88", "title": "MYD88 L265P",
-     "text": "DepMap 24Q4 annotates MYD88 L265P (chr3:38141150 T>C) to the neighbouring gene ACAA1, so it is missing "
-             "from DepMap's MYD88 calls. It is re-assigned to MYD88 here by coordinate (OCI-LY3, KARPAS-1718). "
-             "OCI-Ly10, HBL-1 and SU-DHL-2 were not sequenced by DepMap; their MYD88 variants come from Cellosaurus "
-             "(citing Ngo et al., Nature 2011)."},
+    {"id": "myd88", "title": "MYD88 numbering",
+     "text": "DepMap 26Q3 names MYD88 variants on MANE Select NM_002468.5, which is 13 residues shorter at the "
+             "N-terminus than NM_002468.4, the reference the lymphoma literature uses. The hotspot L265P therefore "
+             "appears in DepMap as p.L252P, S222R as p.S209R and S219C as p.S206C. They are shown here in the "
+             "literature numbering, with DepMap's name kept in the variant details. (DepMap 24Q4 instead annotated "
+             "L265P to the neighbouring gene ACAA1.) OCI-Ly10 and HBL-1 were not sequenced by DepMap; their MYD88 "
+             "variants come from Cellosaurus (citing Ngo et al., Nature 2011)."},
     {"id": "notprofiled", "title": "Not profiled ≠ wild-type",
-     "text": "OCI-Ly10, BCP-1 and MEC2 have no DepMap mutation or copy-number data, and the KLINE-* lab lines are not "
-             "DepMap models. They are hatched, and frequencies use profiled lines as the denominator."},
+     "text": "OCI-Ly10, BCP-1 and MEC2 have no DepMap mutation or copy-number data, and HBL-1 (KLINE-003) is not a "
+             "DepMap model. They are hatched, and frequencies use profiled lines as the denominator."},
     {"id": "nonormal", "title": "No matched normal",
      "text": "DepMap calls come from tumour cell lines without matched normal DNA, so some variants (especially in "
              "HLA, mitochondrial and very long genes) are germline polymorphisms rather than somatic mutations."},
@@ -77,7 +80,10 @@ CAVEATS = [
              "No fusion shown does not mean no translocation."},
     {"id": "cnv", "title": "Copy number",
      "text": "Copy number is relative to each line's ploidy (1.0 = neutral). Amplification = relative CN > 1.75, "
-             "gain > 1.25, loss < 0.75, deep deletion < 0.25."},
+             "gain > 1.25, loss < 0.75, deep deletion < 0.25. DepMap now profiles copy number by WGS only. Lines "
+             "without WGS keep their DepMap 24Q4 copy number (mostly WES), because the 26Q3 gene-level WES file is "
+             "no longer maintained and shows gene-specific bias. The source of each line is listed in cnv.json "
+             "(meta.lineAssay)."},
     {"id": "drug", "title": "Drug sensitivity",
      "text": "PRISM values are single-dose (2.5 µM) log2 fold-change in viability, not AUC. NHL lines were screened only "
              "in the REP.1M and REP.300 sets; many lymphoma drugs (venetoclax, ibrutinib, lenalidomide) were not "
@@ -85,11 +91,12 @@ CAVEATS = [
 ]
 
 MODIFICATIONS = (
-    "Data were filtered to 94 non-Hodgkin lymphoma models and the panel genes. Copy number was converted from "
-    "log2(relative CN + 1) to relative CN and classified with fixed thresholds. Two mutation calls were re-annotated "
-    "by coordinate (MYD88 L265P), published variants and translocations were added with sources, RNA-seq fusion calls "
-    "were filtered, proteomics was z-scored within NHL lines, and cell-line metadata were corrected where DepMap "
-    "describes a different line (EJ-1 = MDA-EJ-1)."
+    "Data were filtered to the B-cell non-Hodgkin lymphoma models (98 in 26Q3) and the panel genes, using DepMap's "
+    "default sequencing for each model. Copy number (relative CN, WGS or else WES) was classified with fixed "
+    "thresholds. MYD88 variants were renumbered to the literature reference (NM_002468.4), published variants and "
+    "translocations were added with sources, RNA-seq fusion calls were filtered and IG-segment calls summed per "
+    "partner, proteomics was z-scored within NHL lines, and cell-line metadata were corrected where DepMap describes "
+    "a different line (EJ-1 = MDA-EJ-1)."
 )
 
 
@@ -103,7 +110,8 @@ def rna_lines(line_ids):
     if not path.exists():
         return None
     with open(path, encoding="utf-8") as f:
-        return sorted({r["ModelID"] for r in csv.DictReader(f) if r.get("Datatype") == "rna" and r["ModelID"] in line_ids})
+        return sorted({r["ModelID"] for r in csv.DictReader(f)
+                       if (r.get("DataType") or r.get("Datatype")) == "rna" and r["ModelID"] in line_ids})
 
 
 def screened(name):
@@ -129,8 +137,8 @@ def main():
             "prism": RELEASES["prism"]["label"],
             "rnai": RELEASES["rnai"]["label"],
             "proteomics": RELEASES["proteomics"]["label"],
-            "lymphgen": "LymphGen 2.0 (NCI), run on DepMap 24Q4 data",
-            "lgsig": "tLymphGen (pre-publication LymphGen-Sig model, 450 genes)",
+            "lymphgen": f"LymphGen 2.0 (NCI), run on {RELEASES['depmap']['label']} data",
+            "lgsig": "LymphGen-Sig (published 294-gene model)",
         },
         "profiled": {
             "mutations": profiled_dna_lines(),
