@@ -127,7 +127,7 @@ def build_crispr_data():
 
             # Panel genes: include ALL entries (even 0.0) to distinguish
             # "not dependent" from "not tested"
-            for gene in panel_genes_found:
+            for gene in sorted(panel_genes_found):
                 col_idx = gene_col_map[gene]
                 try:
                     prob = float(row[col_idx])

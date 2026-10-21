@@ -7,6 +7,7 @@ import re
 import sys
 
 from config import read_json
+from curation import lymphgen_eligible
 
 failures = []
 
@@ -101,7 +102,7 @@ def main():
 
     lgj = read_json("lymphgen.json")
     for lid, v in lgj.items():
-        check(by_id[lid]["subtype"] in ("DLBCL_GCB", "DLBCL_ABC"), f"LymphGen call for non-DLBCL line {lid}")
+        check(lymphgen_eligible(by_id[lid]), f"LymphGen call for non-DLBCL line {lid}")
         check(v["c"] in ("lit", "lg2", "tlg"), f"unknown LymphGen source {v['c']}")
     check(lgj.get(by_name["OCI-LY-19"]["id"], {}).get("c") != "lit", "OCI-LY-19 literature call (Wright names OCI-Ly1) is back")
 

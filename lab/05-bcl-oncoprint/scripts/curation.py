@@ -148,10 +148,29 @@ CELL_LINE_NOTES = {
                  ["li2019", "ngo2011"]),
     "OCI-LY8": "Ontario Cancer Institute GCB-DLBCL line. Added to DepMap after 24Q4.",
     "TMD8": "ABC-DLBCL. Added to DepMap after 24Q4; DepMap calls MYD88 L265P and CD79B Y196H.",
-    "OCI-LY4": "DepMap: DLBCL NOS. Added to DepMap after 24Q4; no COO assigned here.",
+    "OCI-LY4": ("DepMap: DLBCL NOS. Added to DepMap after 24Q4. No published COO classification; LymphGen "
+                "and LymphGen-Sig need none, so both are run.", []),
     "Raji": "Burkitt lymphoma. DepMap 26Q3 files it under Non-Hodgkin Lymphoma; kept here as Burkitt.",
     "Ramos": "Burkitt lymphoma. DepMap 26Q3 files it under Non-Hodgkin Lymphoma; kept here as Burkitt.",
 }
+
+# LymphGen 2.0 and LymphGen-Sig take no COO input, so both run on every large B-cell line,
+# including those without a COO call. "Other" lines must be DLBCL or HGBL by OncoTree.
+LYMPHGEN_SUBTYPES = ("DLBCL_GCB", "DLBCL_ABC")
+LYMPHGEN_OTHER_ONCOTREE = ("Diffuse Large B-Cell Lymphoma", "High-Grade B-Cell Lymphoma")
+LYMPHGEN_OTHER_NAMES = {"SU-DHL-16"}  # DepMap: Mature B-Cell Neoplasms; DSMZ: DLBCL NOS
+
+
+def lymphgen_eligible(cl):
+    if cl["subtype"] in LYMPHGEN_SUBTYPES:
+        return True
+    return cl["subtype"] == "Other" and (cl["name"] in LYMPHGEN_OTHER_NAMES or any(
+        t in (cl.get("oncotreeSubtype") or "") for t in LYMPHGEN_OTHER_ONCOTREE))
+
+
+def coo_label(cl):
+    return cl["subtype"][-3:] if cl["subtype"] in LYMPHGEN_SUBTYPES else "Unclassified"
+
 
 # Lines derived from the same patient (not independent models)
 SAME_DONOR_GROUPS = [

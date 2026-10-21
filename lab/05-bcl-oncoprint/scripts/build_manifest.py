@@ -11,7 +11,7 @@ import os
 
 from config import DEPMAP_DIR, RELEASES, read_json, write_json
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 
 SOURCES = [
@@ -84,6 +84,11 @@ CAVEATS = [
              "without WGS keep their DepMap 24Q4 copy number (mostly WES), because the 26Q3 gene-level WES file is "
              "no longer maintained and shows gene-specific bias. The source of each line is listed in cnv.json "
              "(meta.lineAssay)."},
+    {"id": "lymphgen", "title": "LymphGen calls",
+     "text": "LymphGen 2.0 and LymphGen-Sig take no cell-of-origin input, so both are run on every DLBCL and HGBL line, "
+             "including the ten without a published GCB/ABC call (subtype Other). LymphGen 2.0 calls are genetic and "
+             "depend on DepMap's variant calls: NU-DUL-1 was ST2 on 24Q4 data, but 26Q3 no longer reports its "
+             "DUSP2 V81I, so the tool now leaves it unclassified (ST2 0.26)."},
     {"id": "drug", "title": "Drug sensitivity",
      "text": "PRISM values are single-dose (2.5 µM) log2 fold-change in viability, not AUC. NHL lines were screened only "
              "in the REP.1M and REP.300 sets; many lymphoma drugs (venetoclax, ibrutinib, lenalidomide) were not "

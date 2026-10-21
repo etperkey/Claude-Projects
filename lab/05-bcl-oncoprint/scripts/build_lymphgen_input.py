@@ -12,7 +12,8 @@ v0.5 inputs differ from v0.4 in ways that change LymphGen calls:
 - Copy-number statuses come from correctly converted relative CN.
 - Mutation types come from the VEP consequence (VariantInfo): truncating and
   splice-site = TRUNC, missense/in-frame = MUTATION, synonymous = Synon.
-- Only DLBCL lines that DepMap sequenced are submitted. Lines with literature-only
+- Only DLBCL/HGBL lines (curation.lymphgen_eligible, with or without a COO call) that
+  DepMap sequenced are submitted. Lines with literature-only
   data (OCI-Ly10, HBL-1) are classified from the literature instead.
 - BCL2/BCL6 translocation flags use curated events as well as RNA-seq calls.
 
@@ -23,6 +24,7 @@ EZH2 Y646 calls.
 import re
 
 from config import SCRIPT_DIR, read_json
+from curation import lymphgen_eligible
 
 OUT = SCRIPT_DIR / "lymphgen_input"
 CNV_TYPE = {"A": "AMP", "G": "GAIN", "L": "HETLOSS", "D": "HOMDEL"}
@@ -64,7 +66,7 @@ def main():
     fusions = read_json("fusions.json")
 
     sequenced = {m["cellLineId"] for m in mutations if m.get("source") != "Literature"}
-    dlbcl = [cl for cl in cell_lines if cl["subtype"] in ("DLBCL_GCB", "DLBCL_ABC") and cl["id"] in sequenced]
+    dlbcl = [cl for cl in cell_lines if lymphgen_eligible(cl) and cl["id"] in sequenced]
     ids = {cl["id"] for cl in dlbcl}
 
     entrez = dict(ENTREZ_FALLBACK)

@@ -8,7 +8,7 @@ update this file in the same commit.
 
 ```json
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "builtAt": "YYYY-MM-DD",
   "nLines": 99,
   "releases": { "depmap": "DepMap Public 26Q3", "prism": "PRISM Repurposing Public 24Q2 (extended primary screen)",
@@ -121,6 +121,8 @@ four class scores.
 `lg2`: the LymphGen 2.0 confidence per class (also kept on literature calls, with `lg2Call` = the
 tool's own call); `ref` = `{label, pmid, doi}` for literature calls. A line LymphGen left
 unclassified is `{ s: "Other", c: "lg2" }`.
+Lines: every DLBCL or HGBL line (`curation.lymphgen_eligible`), whether or not it has a COO call;
+neither tool takes COO as input (since v0.6.1).
 LymphGen-Sig is the published 294-gene model (Tumuluru et al., J Clin Oncol 2026,
 doi:10.1200/JCO-26-00451), applied by `scripts/run_lgsig.py` to VST-transformed DepMap counts. (v0.5
 called the same model "pre-publication, 450 genes"; 450 was its starting feature set.) Its scores are

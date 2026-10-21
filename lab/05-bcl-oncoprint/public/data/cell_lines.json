@@ -1811,7 +1811,7 @@
     "inDepMap": true,
     "cellosaurusId": "CVCL_8801",
     "cellosaurusUrl": "https://www.cellosaurus.org/CVCL_8801",
-    "notes": "DepMap: DLBCL NOS. Added to DepMap after 24Q4; no COO assigned here."
+    "notes": "DepMap: DLBCL NOS. Added to DepMap after 24Q4. No published COO classification; LymphGen and LymphGen-Sig need none, so both are run."
   },
   {
     "id": "ACH-003490",

@@ -21,7 +21,7 @@ MYD88 L265P is now rescued, so the heuristic is gone.
 import csv
 
 from config import SCRIPT_DIR, read_json, write_json
-from curation import REFS
+from curation import REFS, lymphgen_eligible
 
 RESULT_FILE = SCRIPT_DIR / "lymphgen_input" / "results" / "BCL_Oncoprint" / "BCL_Oncoprint_Result.txt"
 TLG_FILE = SCRIPT_DIR / "lgsig_results.tsv"
@@ -67,7 +67,7 @@ def read_tlg():
 def main():
     cell_lines = read_json("cell_lines.json")
     by_name = {cl["name"]: cl for cl in cell_lines}
-    dlbcl = [cl for cl in cell_lines if cl["subtype"] in ("DLBCL_GCB", "DLBCL_ABC")]
+    dlbcl = [cl for cl in cell_lines if lymphgen_eligible(cl)]
     lg2 = read_lg2()
     tlg = read_tlg()
     result = {}

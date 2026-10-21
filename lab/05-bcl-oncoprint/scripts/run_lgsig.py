@@ -14,7 +14,8 @@ scripts/models/lgsig/, which is gitignored). The model files are not in this
 repository; copy them from the lab's shared classifier folder.
 
 Input: DepMap expected counts (OmicsExpressionExpectedCountHumanProteinCodingGenes.csv,
-default RNA profile per model) for the DLBCL lines (GCB/ABC in cell_lines.json).
+default RNA profile per model) for the DLBCL and HGBL lines (curation.lymphgen_eligible:
+GCB, ABC, or no COO call).
 Counts are rounded and variance-stabilised together (pydeseq2 VST, design ~1,
 all protein-coding genes), matching the model's training input. Features DepMap
 lacks are set to 0, as the lab's prediction notebook does.
@@ -38,6 +39,7 @@ import numpy as np
 import pandas as pd
 
 from config import SCRIPT_DIR, depmap_file, read_json, read_model_matrix
+from curation import coo_label, lymphgen_eligible
 
 MODEL_DIR = Path(os.environ.get("ONCOPRINT_LGSIG_DIR", SCRIPT_DIR / "models" / "lgsig"))
 MODEL_FILE = MODEL_DIR / "lymphgensig_nc_classifier.pkl"
@@ -77,7 +79,7 @@ def main():
           f"shrink_threshold {nc.get_params().get('shrink_threshold')}")
 
     cell_lines = read_json("cell_lines.json")
-    dlbcl = {cl["id"]: cl for cl in cell_lines if cl["subtype"] in ("DLBCL_GCB", "DLBCL_ABC")}
+    dlbcl = {cl["id"]: cl for cl in cell_lines if lymphgen_eligible(cl)}
     counts = load_counts(set(dlbcl))
     print(f"  {len(counts)}/{len(dlbcl)} DLBCL lines have RNA-seq counts")
     v = vst(counts)
@@ -95,7 +97,7 @@ def main():
         for i, mid in enumerate(v.index):
             p = probs[i]
             call = classes[int(p.argmax())]
-            row = [mid, dlbcl[mid]["name"], dlbcl[mid]["subtype"][-3:], call, f"{p.max():.3f}"] + [f"{x:.3f}" for x in p]
+            row = [mid, dlbcl[mid]["name"], coo_label(dlbcl[mid]), call, f"{p.max():.3f}"] + [f"{x:.3f}" for x in p]
             f.write("\t".join(row) + "\n")
             print(f"    {dlbcl[mid]['name']:14s} {call}sig  {p.max():.3f}")
     from collections import Counter

@@ -120,7 +120,7 @@ def build_gene_effect_data():
 
             screened_lines.append(model_id)
 
-            for gene in panel_genes_found:
+            for gene in sorted(panel_genes_found):
                 col_idx = gene_col_map[gene]
                 try:
                     effect = float(row[col_idx])
