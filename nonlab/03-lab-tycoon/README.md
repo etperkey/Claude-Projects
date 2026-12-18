@@ -63,10 +63,13 @@ npm run balance    # 300 games per bot: endings, papers, grants, score
 npm run build      # writes dist/
 ```
 
-`npm run build` produces `dist/index.html` and `dist/assets/lab-tycoon.js`. The
-fonts and the stylesheet are inside the script, so there is nothing else to
-deploy. To publish, copy both files into `public/games/LabTycoon/` of the
-website repository.
+`npm run build` produces `dist/index.html`, `dist/assets/lab-tycoon.js` and
+three font files. The stylesheet is inside the script. To publish, copy the
+contents of `dist/` into `public/games/LabTycoon/` of the website repository.
+
+The fonts are separate files because the website's Content-Security-Policy
+only allows fonts from its own origin. A font embedded in the script as a
+`data:` URI works locally and is refused on the live site.
 
 ## Changing the game
 

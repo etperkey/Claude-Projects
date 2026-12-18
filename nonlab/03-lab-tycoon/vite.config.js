@@ -19,21 +19,23 @@ function versionQuery() {
   };
 }
 
-// The whole game ships as index.html plus one script. Fonts and CSS are inlined
-// into that script, so it can be served from any path and from any cached copy
-// of the HTML shell.
+// The game ships as index.html, one script and three font files. The stylesheet
+// is inside the script. The fonts are separate files on purpose: the website's
+// Content-Security-Policy allows fonts from its own origin only, so a font
+// embedded in the script as a data: URI is refused there.
 export default defineConfig({
   base: './',
   plugins: [versionQuery()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    assetsInlineLimit: 400000,
+    assetsInlineLimit: 0,
     target: 'es2020',
     rollupOptions: {
-      output: { // A fixed name: the page is cached for a day, and a cached page must still
-        // find its script after the next deploy.
-        entryFileNames: 'assets/lab-tycoon.js' },
+      output: {
+        entryFileNames: 'assets/lab-tycoon.js',
+        assetFileNames: 'assets/[name][extname]',
+      },
     },
   },
 });

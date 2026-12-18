@@ -1,7 +1,7 @@
 /**
- * Entry point. The bundle carries its own styles and fonts and mounts itself,
- * so it works from any HTML shell that loads this one script (including an
- * older cached copy of the page).
+ * Entry point. The script carries its own stylesheet, finds its fonts next to
+ * itself, and mounts itself, so it works from any HTML shell that loads this
+ * one script (including an older cached copy of the page).
  */
 import css from './ui/styles.css?inline';
 import vt323 from '@fontsource/vt323/files/vt323-latin-400-normal.woff2';
