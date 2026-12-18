@@ -796,9 +796,12 @@ export function createScene(canvas) {
       lastMonth = -1;
       pi = { x: PI_AT.desk.x, y: PI_AT.desk.y };
     },
-    /** Pick the largest whole-number scale that fits `width` CSS pixels. */
-    fit(width, maxHeight = 1e9) {
-      const dpr = window.devicePixelRatio || 1;
+    /**
+     * Pick the largest whole number of screen pixels per art pixel that fits
+     * `width` CSS pixels. `zoom` is any CSS scale applied to the page around us.
+     */
+    fit(width, maxHeight = 1e9, zoom = 1) {
+      const dpr = (window.devicePixelRatio || 1) * zoom;
       const k = Math.max(1, Math.floor(Math.min((width * dpr) / W, (maxHeight * dpr) / H)));
       if (canvas.width !== W * k) {
         canvas.width = W * k;

@@ -185,7 +185,33 @@ export function mount(host) {
     fit();
   }
 
+  /**
+   * On a big screen the whole interface is enlarged, so it fills the window
+   * instead of sitting in a corner of it. Steps of one half keep the pixel
+   * fonts on their grid.
+   */
+  function uiScale(viewW) {
+    const z = Math.min(viewW / 1360, window.innerHeight / 720);
+    return z >= 2 ? 2 : z >= 1.5 ? 1.5 : 1;
+  }
+
   function fit() {
+    // Measure before touching any style: a half-applied scale overflows the
+    // window for a moment, and the scrollbar that causes would shrink the width.
+    const viewW = document.documentElement.clientWidth;
+    const z = uiScale(viewW);
+    const viewH = Math.floor(window.innerHeight / z);
+    if (z > 1) {
+      // The stylesheet's viewport heights have to shrink by the same factor.
+      root.style.setProperty('--lt-vh', `${viewH / 100}px`);
+      root.style.width = `${Math.floor(viewW / z)}px`;
+      root.style.transformOrigin = '0 0';
+      root.style.transform = `scale(${z})`;
+    } else {
+      root.style.transform = '';
+      root.style.width = '';
+      root.style.removeProperty('--lt-vh');
+    }
     if (!canvas) return;
     const title = ui.screen === 'title';
     const wide = window.innerWidth > 920;
@@ -195,15 +221,15 @@ export function mount(host) {
       // Beside the setup panel when there is room, above it when there is not.
       const twoCol = root.clientWidth >= 1180;
       width = twoCol ? 660 : root.clientWidth - 40;
-      maxH = Math.max(180, window.innerHeight - 330);
+      maxH = Math.max(180, viewH - 400);
     } else {
       const box = root.querySelector('#lt-left');
       width = (box ? box.clientWidth : 640) - 8;
       // Leave room for the HUD, the focus row and the ticker; on phones the page scrolls instead.
-      maxH = wide ? Math.max(180, window.innerHeight - 250) : 1e9;
+      maxH = wide ? Math.max(180, viewH - 250) : 1e9;
     }
     width = Math.max(320, width);
-    scene.fit(Math.min(width, 1280), maxH);
+    scene.fit(Math.min(width, 1280), maxH, z);
   }
 
   // ───────────────────────────── HUD
