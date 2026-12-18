@@ -11,7 +11,9 @@ export default defineConfig({
     assetsInlineLimit: 400000,
     target: 'es2020',
     rollupOptions: {
-      output: { entryFileNames: 'assets/lab-tycoon-[hash].js' },
+      output: { // A fixed name: the page is cached for a day, and a cached page must still
+        // find its script after the next deploy.
+        entryFileNames: 'assets/lab-tycoon.js' },
     },
   },
 });
