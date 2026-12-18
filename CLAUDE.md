@@ -25,7 +25,7 @@ Public-facing apps, demos, and tools.
 | # | Directory | Description | Type |
 |---|-----------|-------------|------|
 | 02 | `nonlab/02-kanlab-demo` | KanLab Demo: Public-facing version with sample data | React app |
-| 03 | `nonlab/03-lab-tycoon` | Lab Tycoon: Academic survival simulator (Phaser 3) | Game |
+| 03 | `nonlab/03-lab-tycoon` | Lab Tycoon: Academic survival simulator (vanilla JS, Vite) | Game |
 | 05 | `nonlab/05-tme-tamagotchi` | TME Tamagotchi: Tumor microenvironment virtual pet | Game |
 | 06 | `nonlab/06-gc-folk-song` | GC Folk Song: Lyrics and generation scripts for Udio | Creative |
 | 07 | `nonlab/07-nccn-guidelines` | NCCN Guidelines Viewer: Interactive lymphoma treatment explorer | React app |

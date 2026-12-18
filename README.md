@@ -20,7 +20,7 @@ part of this repo.
 | Folder | Description | Stack |
 |--------|-------------|-------|
 | **nonlab/02-kanlab-demo** | KanLab Demo — research project management dashboard (Kanban + ELN), shipped with sample data | React |
-| **nonlab/03-lab-tycoon** | Lab Tycoon — dark-satire academic survival simulator | Phaser 3 |
+| **nonlab/03-lab-tycoon** | Lab Tycoon — dark-satire academic survival simulator | Vanilla JS, Vite |
 | **nonlab/05-tme-tamagotchi** | TME Tamagotchi — tumor microenvironment virtual pet | Game |
 | **nonlab/06-gc-folk-song** | GC Folk Song — lyrics and generation scripts for the germinal center folk song | Creative |
 | **nonlab/07-nccn-guidelines** | NCCN Guidelines Viewer — interactive lymphoma treatment explorer | React |

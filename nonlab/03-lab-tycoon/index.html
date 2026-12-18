@@ -1,35 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab Tycoon</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #1a1a2e;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      overflow: hidden;
-    }
-
-    #game-container {
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(78, 205, 196, 0.3);
-    }
-  </style>
-</head>
-<body>
-  <div id="game-container"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab Tycoon: Academic Survival Simulator | Eric Perkey</title>
+    <meta
+      name="description"
+      content="A dark satire of running a research lab. Hire trainees, chase grants, answer Reviewer 2, argue with an AI that has 40,000 ideas and no hands, and try to get tenure in six years."
+    />
+    <link rel="canonical" href="https://eperkey.org/games/LabTycoon/" />
+    <meta property="og:title" content="Lab Tycoon: Academic Survival Simulator" />
+    <meta property="og:description" content="Six years, one tenure committee, and an inbox. A dark satire of academic science." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eperkey.org/games/LabTycoon/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <meta name="theme-color" content="#0d1422" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0d1422;
+        color: #e9eefb;
+      }
+      noscript {
+        display: block;
+        padding: 2rem;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <noscript>Lab Tycoon needs JavaScript. So, increasingly, does science.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
